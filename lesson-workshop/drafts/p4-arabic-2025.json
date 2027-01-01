@@ -1,0 +1,801 @@
+{
+ "level": "Primary 4",
+ "subject": "Arabic",
+ "names": [
+  "Arabic",
+  "Arabic Language",
+  "Arabic Studies",
+  "Arabic Lang",
+  "اللغة العربية"
+ ],
+ "curriculum": "2025",
+ "notes": [
+  {
+   "id": "p4-arabic-2025-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "حِوَارٌ: مِنْ أَيْنَ أَنْتَ؟",
+   "subtopic": "A dialogue: Who are you and where are you from?",
+   "minutes": 40,
+   "covers": [
+    "Conversation on family and environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask who somebody is\n2. ask and tell where somebody comes from\n3. say a dialogue of eight lines with a partner\n4. use the right words for a boy and for a girl",
+   "materials": "Figure 1, paper strips with names of towns, a simple map of Nigeria if there is one.",
+   "previous_knowledge": "Pupils can greet in Arabic and know \"anta\" and \"anti\". Some remember \"min ayna\" from Primary 2.",
+   "introduction": "Put on a hat or a scarf and come in as a stranger. Say, \"Ṣabāḥu l-khayr!\" and look about you. Ask the class in English, \"What would you like to know about a new child in our class?\" (name, town, age) Write the first two on the board.",
+   "presentation": "Step 1: Two questions. Say them and let the class repeat.\nWho are you? (to a boy), man anta? مَنْ أَنْتَ؟\nWho are you? (to a girl), man anti? مَنْ أَنْتِ؟\nWhere are you from? (to a boy), min ayna anta? مِنْ أَيْنَ أَنْتَ؟\nWhere are you from? (to a girl), min ayna anti? مِنْ أَيْنَ أَنْتِ؟\nMan, who, and min, from, look alike. The small sign tells them apart: a above, i below. \"Who are you?\" can sound sharp when it stands alone, so greet first and smile. The friendlier question is \"What is your name?\": mā smuka to a boy, mā smuki to a girl.\n\nStep 2: The answers. Two words begin every answer.\nI am ..., anā: أَنَا\nI am from Kano, anā min Kānū: أَنَا مِنْ كَانُو.‏\nOther towns: أَبُوجَا ، كَادُونَا ، لَاغُوسَ\nRead them together: Abūjā, Kādūnā, Lāghūsa.\n\nStep 3: Listen to the talk. Draw Figure 1. Read with two voices, then ask in English, \"Who comes from Kano? Who comes from Abuja?\"\nيُوسُفُ: صَبَاحُ الْخَيْرِ. مَنْ أَنْتِ؟\nمَرْيَمُ: صَبَاحُ النُّورِ. أَنَا مَرْيَمُ.‏\nيُوسُفُ: أَنَا يُوسُفُ.‏\nمَرْيَمُ: مِنْ أَيْنَ أَنْتَ يَا يُوسُفُ؟\nيُوسُفُ: أَنَا مِنْ أَبُوجَا. وَأَنْتِ؟\nمَرْيَمُ: أَنَا مِنْ كَانُو.‏\nيُوسُفُ: أَهْلًا وَسَهْلًا!‏\nمَرْيَمُ: شُكْرًا.‏\n\nStep 4: Repeat line by line. The class says each line after you. Then boys read Yusuf and girls read Maryam; then the other way round with other names. In pairs pupils read the talk two times.\n\nStep 5: Our own talk. Each pupil draws a strip with a town and plays a child from that town. Partners greet, ask \"man\" and \"min ayna\", and answer. If two boys talk, both say anta; two girls both say anti. Four pairs show it. Remind the class: we tell our name and town to a new classmate, but we do not tell a stranger where our house is.\n\nBoard summary:\nwho, man: مَنْ\nfrom, min: مِنْ\nwhere, ayna: أَيْنَ\nWho are you?\nمَنْ أَنْتَ؟ / مَنْ أَنْتِ؟\nI am Yusuf.\nأَنَا يُوسُفُ.‏\nWhere are you from?\nمِنْ أَيْنَ أَنْتَ؟ / مِنْ أَيْنَ أَنْتِ؟\nI am from Kano.\nأَنَا مِنْ كَانُو.‏\nAnd you?\nوَأَنْتَ؟ / وَأَنْتِ؟\nWelcome! أَهْلًا وَسَهْلًا!‏\nanta and wa anta: we speak to a boy. anti and wa anti: we speak to a girl. anā is the same for boys and girls.\nA name and a town are enough. We do not tell a stranger where our house is.",
+   "evaluation": "1. Ask a girl in Arabic who she is.\n2. What does this question mean? مِنْ أَيْنَ أَنْتَ؟\n3. Where does Maryam in the talk come from?\n4. Answer in Arabic: You are from Kaduna.\n5. Which word means \"from\": man or min?\n6. What does Yusuf say at last to welcome Maryam?\nAnswers:\n1. مَنْ أَنْتِ؟\n2. Where are you from? (said to a boy)\n3. From Kano\n4. أَنَا مِنْ كَادُونَا.‏\n5. min\n6. أَهْلًا وَسَهْلًا!‏",
+   "conclusion": "Walk through the class as the stranger. Stop at some desks and ask one of the two questions. The pupil answers with his or her real name or town.",
+   "assignment": "1. Copy the talk and read it with somebody.\n2. Write two sentences about yourself: anā ... and anā min ...\n3. Put the words in order: أَنْتَ ، أَيْنَ ، مِنْ\nAnswers:\n3. مِنْ أَيْنَ أَنْتَ؟",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Where are you from?",
+     "alt": "Two children talk. Yusuf, a boy at the right, asks a girl in Arabic where she is from. Maryam, at the left, answers that she is from Kano."
+    }
+   ],
+   "from": "p4-arabic-1-02"
+  },
+  {
+   "topic": "حِوَارٌ: أُسْرَتِي",
+   "subtopic": "A dialogue: my family in a picture",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four people of a family with \"my\"\n2. ask who somebody is and what his or her name is\n3. say a dialogue of eight lines with a partner\n4. tell two sentences about a family, real or invented",
+   "materials": "Figure 1, drawing paper, pencils.",
+   "previous_knowledge": "Pupils can ask \"man anta?\" and \"man anti?\" and use hādhā and hādhihi.",
+   "introduction": "Show a sheet with stick people of different size. Say, \"This is a picture from my desk. I drew it when I was six.\" Ask, \"What would you like to know about these people?\" (who they are, their names, what they do) \"In Arabic we need only two short questions for that.\"",
+   "presentation": "Step 1: My people. Say each word and lay a hand on the heart for \"my\". The ending -ī means \"my\".\nmy father, abī: أَبِي\nmy mother, ummī: أُمِّي\nmy brother, akhī: أَخِي\nmy sister, ukhtī: أُخْتِي\nPress the double m in ummī. Pupils repeat and show tall or small with the hand.\n\nStep 2: Two questions. For a man or boy we say hādhā, for a woman or girl hādhihi.\nWho is this? man hādhā? مَنْ هٰذَا؟\nWho is this? man hādhihi? مَنْ هٰذِهِ؟\nWhat is his name? ma smuhu? مَا اسْمُهُ؟\nWhat is her name? ma smuhā? مَا اسْمُهَا؟\nThe endings tell us: -hu is his, -hā is her.\n\nStep 3: Listen to the talk. Draw Figure 1. Ada shows Bilal her picture. Read with two voices and ask in English, \"Who is a teacher? Who is small?\"\nبِلَالٌ: مَنْ هٰذَا؟\nآدَا: هٰذَا أَبِي. هُوَ مُعَلِّمٌ.‏\nبِلَالٌ: وَمَنْ هٰذِهِ؟\nآدَا: هٰذِهِ أُمِّي. هِيَ تَاجِرَةٌ.‏\nبِلَالٌ: هَلْ عِنْدَكِ أَخٌ؟\nآدَا: نَعَمْ، عِنْدِي أَخٌ صَغِيرٌ.‏\nبِلَالٌ: مَا اسْمُهُ؟\nآدَا: اِسْمُهُ إِيمِيكَا.‏\nmuʿallim is a teacher, tājira a woman who trades. hal ʿindaki akhun? asks a girl, \"Do you have a brother?\" To a boy we say ʿindaka.\n\nStep 4: Say it by heart. The class repeats each line. Then one half is Bilal, the other Ada. Cover the board line by line, until only the first word of each line can be seen.\n\nStep 5: My picture. Pupils draw three or four people in five minutes: their family, people they live with, or a family they invent. Partners ask and answer with the two questions. Nobody is asked why a person is missing. At the end three pairs speak before the class.\n\nBoard summary:\nmy father, abī: أَبِي\nmy mother, ummī: أُمِّي\nmy brother, akhī: أَخِي\nmy sister, ukhtī: أُخْتِي\nWho is this?\nمَنْ هٰذَا؟ / مَنْ هٰذِهِ؟\nThis is my father. He is a teacher.\nهٰذَا أَبِي. هُوَ مُعَلِّمٌ.‏\nThis is my mother. She is a trader.\nهٰذِهِ أُمِّي. هِيَ تَاجِرَةٌ.‏\nWhat is his name? What is her name?\nمَا اسْمُهُ؟ / مَا اسْمُهَا؟\nDo you have a brother? (to a boy, to a girl)\nهَلْ عِنْدَكَ أَخٌ؟ / هَلْ عِنْدَكِ أَخٌ؟\nI have a small brother.\nعِنْدِي أَخٌ صَغِيرٌ.‏\n-ī means my, -hu means his, -hā means her.",
+   "evaluation": "1. What is \"my mother\" in Arabic?\n2. What does this question mean? مَا اسْمُهَا؟\n3. What does Ada's father do? Answer in English.\n4. Ask a boy in Arabic if he has a brother.\n5. What is the name of Ada's brother?\n6. Say in Arabic: This is my sister.\nAnswers:\n1. أُمِّي\n2. What is her name?\n3. He is a teacher.\n4. هَلْ عِنْدَكَ أَخٌ؟\n5. Emeka: إِيمِيكَا\n6. هٰذِهِ أُخْتِي.‏",
+   "conclusion": "Pupils hang their pictures on a line. Point to one person; the owner says who it is with \"hādhā\" or \"hādhihi\", and the class answers \"marḥaban!\"",
+   "assignment": "1. Copy the first four lines of the talk and read them with somebody.\n2. Write two sentences about one person of a family: who it is and what the name is.\n3. Fill in hādhā or hādhihi: ‏____ أَبِي.‏\n‏____ أُخْتِي.‏\nAnswers:\n2. For example: هٰذَا أَخِي. اِسْمُهُ مُوسَى.‏\n3. هٰذَا أَبِي.‏\nهٰذِهِ أُخْتِي.‏",
+   "id": "p4-arabic-2025-1-02",
+   "term": 1,
+   "week": 2,
+   "covers": [
+    "Conversation on family and environment"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ada's family picture",
+     "alt": "A picture with four people from right to left: the father in a long white garment, the mother, Ada and her small brother. Below each stands the Arabic word, and under the frame the English one: my father, my mother, I, my brother."
+    }
+   ]
+  },
+  {
+   "topic": "حِوَارٌ: حَوْلَ بَيْتِنَا",
+   "subtopic": "A dialogue: what is around our house?",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five things around a house\n2. say what is in front of and behind the house\n3. ask whether something is near or far\n4. name two things that keep the place around us clean",
+   "materials": "Figure 1, chalk for a plan on the floor, word cards.",
+   "previous_knowledge": "Pupils know the words for a house, a tree and big and small. They can speak about their family.",
+   "introduction": "Close your eyes and point with your arm. \"I step out of my door. I smell mango leaves. I hear a bucket going down into water. What is around my house?\" (a tree, a well) Let two pupils describe what they hear or smell in front of their own door.",
+   "presentation": "Step 1: Around the house. Draw Figure 1, a plan from above. Point and say the words.\na tree, shajaratun: شَجَرَةٌ\na well, biʾrun: بِئْرٌ\na garden, ḥadīqatun: حَدِيقَةٌ\na road, a way, ṭarīqun: طَرِيقٌ\na river, nahrun: نَهْرٌ\nThe hamza in biʾr is a tiny stop. The word for a well is feminine, although it has no round tā.\n\nStep 2: In front, behind, near, far. Show it with the hands. Then use the plan.\nin front of, amāma: أَمَامَ\nbehind, khalfa: خَلْفَ\nnear, qarībun: قَرِيبٌ\nfar, baʿīdun: بَعِيدٌ\nFor feminine words we add the round tā: qarība, baʿīda.\n\nStep 3: Listen to the talk. Dauda visits Salma. Read with two voices, then ask in English, \"Where is the tree? Where is the well? Is the river near?\"\nدَاوُودُ: مَاذَا أَمَامَ بَيْتِكِ؟\nسَلْمَى: أَمَامَ بَيْتِي شَجَرَةٌ كَبِيرَةٌ.‏\nدَاوُودُ: هَلِ الْبِئْرُ قَرِيبَةٌ؟\nسَلْمَى: نَعَمْ، الْبِئْرُ خَلْفَ الْبَيْتِ.‏\nدَاوُودُ: وَهَلِ النَّهْرُ قَرِيبٌ؟\nسَلْمَى: لَا، النَّهْرُ بَعِيدٌ.‏\nدَاوُودُ: بَيْتُكِ جَمِيلٌ!‏\njamīl means beautiful; baytuki is \"your house\" to a girl. To a boy we say baytuka.\n\nStep 4: A clean place. The place around us has a name in Arabic: al-bīʾa, the environment.\nالْبِيئَةُ\nOur place is clean, makānunā naẓīf: مَكَانُنَا نَظِيفٌ.‏\nCollect with the class: we put rubbish into the bin, we keep the well covered, we do not throw things into the river. Children never lean over a well.\n\nStep 5: My plan. Partners draw a plan of a house, a real or an invented one, with three things around it. They ask each other, \"mādhā amāma baytika?\" or \"mādhā amāma baytiki?\" and answer with the plan. We show the plan only in class and do not tell strangers where we live.\n\nBoard summary:\na tree, shajaratun: شَجَرَةٌ\na well, biʾrun: بِئْرٌ\na garden, ḥadīqatun: حَدِيقَةٌ\na road, ṭarīqun: طَرِيقٌ\na river, nahrun: نَهْرٌ\nWhat is in front of your house? (to a boy, to a girl)\nمَاذَا أَمَامَ بَيْتِكَ؟ / مَاذَا أَمَامَ بَيْتِكِ؟\nIn front of my house is a big tree.\nأَمَامَ بَيْتِي شَجَرَةٌ كَبِيرَةٌ.‏\nThe well is behind the house.\nالْبِئْرُ خَلْفَ الْبَيْتِ.‏\nThe river is far.\nالنَّهْرُ بَعِيدٌ.‏\nnear: قَرِيبٌ / قَرِيبَةٌ\nfar: بَعِيدٌ / بَعِيدَةٌ\nThe environment is the place around us: الْبِيئَةُ\nWe keep it clean. We cover the well and put rubbish into the bin.",
+   "evaluation": "1. What is a garden in Arabic?\n2. What is in front of Salma's house?\n3. What does this sentence mean? النَّهْرُ بَعِيدٌ.‏\n4. Ask a boy in Arabic what is in front of his house.\n5. Say in Arabic: The well is near.\n6. Name one thing we do for a clean environment.\nAnswers:\n1. حَدِيقَةٌ\n2. A big tree\n3. The river is far.\n4. مَاذَا أَمَامَ بَيْتِكَ؟\n5. الْبِئْرُ قَرِيبَةٌ.‏\n6. For example: we put rubbish into the bin; we cover the well.",
+   "conclusion": "Stand at the door and point outside. Pupils name in Arabic what they see: shajara, ṭarīq. Then pick up three pieces of paper together and wash hands.",
+   "assignment": "1. Draw a plan of a house with a tree, a garden and a road. Write the Arabic words.\n2. Write two sentences with \"in front of\" and \"behind\".\n3. Choose the right word: الْحَدِيقَةُ (قَرِيبٌ / قَرِيبَةٌ)‏\nAnswers:\n2. For example: الْحَدِيقَةُ خَلْفَ الْبَيْتِ.‏\n3. الْحَدِيقَةُ قَرِيبَةٌ.‏",
+   "id": "p4-arabic-2025-1-03",
+   "term": 1,
+   "week": 3,
+   "covers": [
+    "Conversation on family and environment"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Around the house",
+     "alt": "A plan of a house and the land round it with Arabic words. The house is in the middle. In front of it, near the road, is a tree. Behind it is a well. At the left is a garden. The river is far away at the top, the road runs at the bottom."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-2025-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "إِشَارَةُ الْمُرُورِ",
+   "subtopic": "The traffic light and how to cross the road",
+   "minutes": 40,
+   "covers": [
+    "Conversation on family and environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the three colours of the traffic light in Arabic\n2. do what three Arabic commands say\n3. match each colour with its command\n4. tell in the right order how we cross a road",
+   "materials": "Three round papers in red, yellow and green, or with the colour names; Figure 1; chalk for a road on the floor.",
+   "previous_knowledge": "Pupils know the word for a road and can say what is in front of and behind a house. They know in English what a traffic light is.",
+   "introduction": "Tell this: \"Three round eyes stand one above the other. They never sleep. When one eye opens, all the cars stand still.\" Ask, \"What is it?\" (the traffic light) \"Which eye makes the cars stop?\"",
+   "presentation": "Step 1: Three colours. Hold up the round papers.\nred, aḥmaru: أَحْمَرُ\nyellow, aṣfaru: أَصْفَرُ\ngreen, akhḍaru: أَخْضَرُ\nAll three begin with a hamza on alif. Aḥmar has the strong ḥā, aṣfar the heavy ṣād, akhḍar has khā and ḍād. Pupils repeat each word and touch something in that colour.\n\nStep 2: Three commands. Say the command and act it. This is how we speak to one person.\nstop! qif: قِفْ!‏\nwait! intaẓir: اِنْتَظِرْ!‏\ngo! sir: سِرْ!‏\nEach word ends with a letter that rests.\n\nStep 3: Colour and command. Draw Figure 1. Read it from the right:\nأَحْمَرُ: قِفْ!‏\nأَصْفَرُ: اِنْتَظِرْ!‏\nأَخْضَرُ: سِرْ!‏\nPlay: pupils are cars in a line beside their desks. Show a paper and say its colour in Arabic. The cars call the command and do it: stand, wait, or walk on the spot.\n\nStep 4: We cross the road. Draw a road on the floor with chalk. Teach where to look.\nLook to the left! unẓur ila l-yasāri: اُنْظُرْ إِلَى الْيَسَارِ!‏\nLook to the right! unẓur ila l-yamīni: اُنْظُرْ إِلَى الْيَمِينِ!‏\nIn Nigeria cars keep to the right side, so the nearest car comes from our left. We stop at the edge, look left, look right, look left again, and walk straight across when the road is clear. We do not run and do not play on the road. Small children hold the hand of an adult.\n\nStep 5: Practise. Three pupils at a time cross the chalk road while two others are cars. The class calls \"qif!\", \"unẓur!\" and \"sir!\" at the right moment. Say, \"Even when our light is green, we look first.\"\n\nBoard summary:\nThe traffic light, ishāratu l-murūri: إِشَارَةُ الْمُرُورِ\nred, aḥmaru: أَحْمَرُ\nyellow, aṣfaru: أَصْفَرُ\ngreen, akhḍaru: أَخْضَرُ\nstop! qif: قِفْ!‏\nwait! intaẓir: اِنْتَظِرْ!‏\ngo! sir: سِرْ!‏\nlook! unẓur: اُنْظُرْ!‏\nto the left, ila l-yasāri: إِلَى الْيَسَارِ\nto the right, ila l-yamīni: إِلَى الْيَمِينِ\nHow we cross a road: we stop at the edge. We look left, right and left again. When the road is clear we walk straight across.\nWe never run or play on the road. We cross with an adult.",
+   "evaluation": "1. What does qif mean?\n2. Which colour is this? أَخْضَرُ\n3. What do cars do at red? Say the command in Arabic.\n4. Say in Arabic: Wait!\n5. Where do we look first before we cross a road in Nigeria?\n6. Is it safe to run across the road?\nAnswers:\n1. Stop!\n2. Green\n3. قِفْ!‏\n4. اِنْتَظِرْ!‏\n5. To the left\n6. No. We walk straight across when the road is clear.",
+   "conclusion": "All stand. Call the three commands in mixed order, slowly, then quickly. Whoever moves at \"qif\" sits down and calls the next command. Rub out the chalk road at the end.",
+   "assignment": "1. Draw the traffic light. Write the Arabic colour and command beside each light.\n2. Tell somebody at home how you cross a road.\n3. Match: (a) aḥmar (b) akhḍar\nسِرْ! ، قِفْ!‏\nAnswers:\n1. As in Figure 1: red and stop above, yellow and wait in the middle, green and go below\n3. (a), then (b):\nقِفْ!‏\nسِرْ!‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three colours and three commands",
+     "alt": "A traffic light with three round lights. Beside each stand its Arabic colour word and a command: red above, stop; yellow in the middle, wait; green below, go."
+    }
+   ],
+   "from": "p4-arabic-2-04"
+  },
+  {
+   "topic": "مَاذَا تَلْبَسُ؟",
+   "subtopic": "What do you wear? Clothes in Nigeria",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six pieces of clothing in Arabic\n2. ask and tell what somebody wears\n3. describe the clothes of a feast day in two sentences\n4. speak with respect about the clothes of others",
+   "materials": "Figure 1, a cap, a scarf, a shirt and a shoe, pictures of Nigerian dress if there are some.",
+   "previous_knowledge": "Pupils know some colours from the traffic light and the word for beautiful.",
+   "introduction": "Put on a cap the wrong way round, tie a scarf round your arm and hold a shoe to your ear. \"I am ready for the wedding!\" Pupils laugh and correct you. \"What do your people wear when they go to a wedding?\" Hear four answers from different homes.",
+   "presentation": "Step 1: Six words. Hold up the things or use Figure 1. Pupils repeat and act putting them on.\na long garment, thawbun: ثَوْبٌ\na shirt, qamīṣun: قَمِيصٌ\ntrousers, sirwālun: سِرْوَالٌ\na dress, fustānun: فُسْتَانٌ\na cap or hat, qubbaʿatun: قُبَّعَةٌ\nshoes, a shoe, ḥidhāʾun: حِذَاءٌ\n\nStep 2: I wear. After \"I wear\" the thing ends in -an, and the describing word too.\nI wear, albasu: أَلْبَسُ\nI wear a white garment, albasu thawban abyaḍa: أَلْبَسُ ثَوْبًا أَبْيَضَ\nI wear a new shirt, albasu qamīṣan jadīdan: أَلْبَسُ قَمِيصًا جَدِيدًا\nabyaḍ, white, is a colour word and ends only in -a. Learn each sentence as one piece.\n\nStep 3: Ask your friend. Read the talk with two voices.\nسَارَةُ: مَاذَا تَلْبَسُ فِي الْعِيدِ يَا مُوسَى؟\nمُوسَى: أَلْبَسُ ثَوْبًا أَبْيَضَ وَقُبَّعَةً. وَمَاذَا تَلْبَسِينَ يَا سَارَةُ؟\nسَارَةُ: أَلْبَسُ فُسْتَانًا جَمِيلًا وَحِذَاءً جَدِيدًا.‏\nTo a boy we say talbasu, to a girl talbasīna. Ask, \"Who wears a cap?\" (Musa) \"What is new?\" (Sara's shoes)\n\nStep 4: Dress of our country. Many peoples of Nigeria have dress of their own. Pupils tell what they know: the wide babbar riga, the agbada with its cap, the wrapper and blouse with a head tie, a shirt with lion heads on it. Arabic has no special names for them. We can say \"thawb\" for a wide garment and keep its home name. Say, \"Clothes are different, and every one tells of skilled hands. We do not laugh at them.\"\n\nStep 5: Who is it? One pupil describes the clothes of a child in Figure 1 or of a friend who agrees, with \"qamīṣ\" or \"fustān\" and a colour. The class finds the person. We speak only about clothes, not about the body or about what something has cost.\n\nBoard summary:\na garment, thawbun: ثَوْبٌ\na shirt, qamīṣun: قَمِيصٌ\ntrousers, sirwālun: سِرْوَالٌ\na dress, fustānun: فُسْتَانٌ\na cap, qubbaʿatun: قُبَّعَةٌ\nshoes, ḥidhāʾun: حِذَاءٌ\nWhat do you wear? (to a boy, to a girl)\nمَاذَا تَلْبَسُ؟ / مَاذَا تَلْبَسِينَ؟\nI wear a white garment and a cap.\nأَلْبَسُ ثَوْبًا أَبْيَضَ وَقُبَّعَةً.‏\nI wear a beautiful dress.\nأَلْبَسُ فُسْتَانًا جَمِيلًا.‏\nAfter \"I wear\" the thing ends in -an.\nNigeria has many kinds of dress. We wear our own with joy and respect the dress of others.",
+   "evaluation": "1. What is a shirt in Arabic?\n2. What does this word mean? حِذَاءٌ\n3. Ask a girl in Arabic what she wears.\n4. What does Musa wear on the feast day?\n5. Say in Arabic: I wear a new shirt.\n6. Name one dress of Nigeria and say who wears it.\nAnswers:\n1. قَمِيصٌ\n2. Shoes, a shoe\n3. مَاذَا تَلْبَسِينَ؟\n4. A white garment and a cap\n5. أَلْبَسُ قَمِيصًا جَدِيدًا.‏\n6. For example: many Yoruba men wear an agbada at a feast.",
+   "conclusion": "Play \"the suitcase\". The first pupil says, \"albasu qamīṣan\", the second repeats it and adds one thing, the third adds another. When the suitcase is full, shut it with a clap.",
+   "assignment": "1. Draw yourself on a feast day and write three Arabic words beside your clothes.\n2. Write two sentences with \"albasu\".\n3. Ask an older person about a dress of your people. Tell the class its name and when it is worn.\nAnswers:\n2. For example: أَلْبَسُ قَمِيصًا وَسِرْوَالًا.‏",
+   "id": "p4-arabic-2025-1-05",
+   "term": 1,
+   "week": 5,
+   "covers": [
+    "Culture in dress, food and feasts"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six pieces of clothing",
+     "alt": "Six boxes, read from the right, with Arabic words: a long garment, a shirt, trousers; below a dress, a cap and a shoe."
+    }
+   ]
+  },
+  {
+   "topic": "طَعَامُنَا لَذِيذٌ",
+   "subtopic": "Our food is delicious: what we eat at home",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six foods in Arabic\n2. say with what they eat a food\n3. ask a friend what he or she eats\n4. tell about a dish of their home",
+   "materials": "Figure 1, pictures or small things such as rice, a fish of paper, a lemon.",
+   "previous_knowledge": "Pupils know bread, milk and some fruits in Arabic. They can say what they wear.",
+   "introduction": "Lift an invisible lid from a pot, breathe in and roll your eyes with joy. \"Mmm! What is in my pot? You may ask three questions in English, and I answer yes or no.\" When somebody guesses rice with fish, tell them that this meal is also liked in Egypt and in Senegal.",
+   "presentation": "Step 1: Six foods. Show Figure 1 and say the words.\nrice, aruzzun: أَرُزٌّ\nmeat, laḥmun: لَحْمٌ\nfish, samakun: سَمَكٌ\neggs, bayḍun: بَيْضٌ\nmaize, dhuratun: ذُرَةٌ\nsoup, ḥasāʾun: حَسَاءٌ\nTake care of the ḥ in laḥm and ḥasāʾ, and press the double z in aruzz.\n\nStep 2: I eat rice with fish. The food after \"I eat\" ends in -a when it has al-. After \"with\" it ends in -i.\nI eat, ākulu: آكُلُ\nwith, maʿa: مَعَ\nآكُلُ الْأَرُزَّ مَعَ السَّمَكِ.‏\nآكُلُ الْخُبْزَ مَعَ الْبَيْضِ.‏\nI eat rice with fish. I eat bread with eggs. Pupils act spooning up and repeat.\n\nStep 3: Listen to the talk. Two friends sit under a tree at break.\nحَلِيمَةُ: مَاذَا تَأْكُلُ فِي الْبَيْتِ يَا بِلَالُ؟\nبِلَالٌ: آكُلُ الْأَرُزَّ مَعَ اللَّحْمِ. وَأَنْتِ؟\nحَلِيمَةُ: آكُلُ السَّمَكَ مَعَ الْحَسَاءِ.‏\nبِلَالٌ: هَلِ الْحَسَاءُ لَذِيذٌ؟\nحَلِيمَةُ: نَعَمْ، لَذِيذٌ جِدًّا!‏\nladhīdh means delicious, jiddan means very. To a girl we ask \"mādhā taʾkulīna?\" Read it twice, then pairs read it.\n\nStep 4: Dishes of our country. Hang up the word \"Nigeria\" and collect dishes from the homes of the class: tuwo, pounded yam, amala, jollof rice, moi-moi, akara, banga soup. Ask, \"With what do you eat it?\" A dish keeps its home name also in Arabic. Pupils put it into a sentence: \"ākulu tuwo maʿa l-ḥasāʾi.\"\n\nStep 5: Before we eat. Play a table of four children. They wash their hands in the air, sit down, offer the plate to the neighbour first and say \"tafaḍḍal\" or \"tafaḍḍalī\". Nobody has to eat a thing that his or her body or faith does not allow; a friendly \"shukran\" is enough.\n\nBoard summary:\nrice, aruzzun: أَرُزٌّ\nmeat, laḥmun: لَحْمٌ\nfish, samakun: سَمَكٌ\neggs, bayḍun: بَيْضٌ\nmaize, dhuratun: ذُرَةٌ\nsoup, ḥasāʾun: حَسَاءٌ\nWhat do you eat? (to a boy, to a girl)\nمَاذَا تَأْكُلُ؟ / مَاذَا تَأْكُلِينَ؟\nI eat rice with fish.\nآكُلُ الْأَرُزَّ مَعَ السَّمَكِ.‏\nOur food is delicious.\nطَعَامُنَا لَذِيذٌ.‏\nvery: جِدًّا\nEvery home has its dishes. We wash our hands before we eat, and we offer food to others first.\nNigeria has many dishes, and each keeps its home name also in Arabic.",
+   "evaluation": "1. What is fish in Arabic?\n2. What does this word mean? لَذِيذٌ\n3. What does Halima eat?\n4. Say in Arabic: I eat rice with meat.\n5. Ask a boy in Arabic what he eats.\n6. What do we do before a meal?\nAnswers:\n1. سَمَكٌ\n2. Delicious\n3. Fish with soup\n4. آكُلُ الْأَرُزَّ مَعَ اللَّحْمِ.‏\n5. مَاذَا تَأْكُلُ؟\n6. We wash our hands.",
+   "conclusion": "Cook an invisible soup together. Each row throws in one thing and calls its Arabic name. Stir, taste, and all say \"ladhīdh jiddan!\"",
+   "assignment": "1. Draw your favourite meal and write two Arabic food words beside it.\n2. Write two sentences with \"ākulu ... maʿa ...\".\n3. Ask at home how one dish is made. Tell it in English with three Arabic words in it.\nAnswers:\n2. For example: آكُلُ الْخُبْزَ مَعَ الْبَيْضِ.‏",
+   "id": "p4-arabic-2025-1-06",
+   "term": 1,
+   "week": 6,
+   "covers": [
+    "Culture in dress, food and feasts"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six foods",
+     "alt": "Six boxes, read from the right, with Arabic words: a bowl of rice, a piece of meat, a fish; below eggs, a maize cob and a bowl of hot soup."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-2025-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "أَقْرَأُ بِصَوْتٍ وَاضِحٍ",
+   "subtopic": "I read aloud with a clear voice",
+   "minutes": 40,
+   "covers": [
+    "Story: the king's shoe"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. stop at the right place when they read\n2. leave the last ending away when they stop\n3. read a question and an answer with different voices\n4. read a text of five lines to the class",
+   "materials": "The text on the board, Figure 1, a paper with the four signs.",
+   "previous_knowledge": "Pupils can read short texts and know full stop and question mark.",
+   "introduction": "Read a sentence in English like a machine, without any stop: \"GoodmorningIamMusaIhaveanewbookdoyoulikeit\". Ask, \"What did you understand? What did my reading need?\" (stops, breath, a living voice) \"Arabic needs the same.\"",
+   "presentation": "Step 1: Signs on the way. Draw Figure 1. It is like traffic signs for the voice.\nfull stop: stop and breathe. The voice goes down.\ncomma: a very short rest. It is turned over in Arabic: ،\nquestion mark: the voice asks. It looks to the other side: ؟\nexclamation mark: call or be glad: !\n\nStep 2: Stopping. When we stop at a word, we do not say its last small ending. Read both ways:\nهٰذَا كِتَابٌ.‏\nhādhā kitābun; when we stop: hādhā kitāb.\nهٰذِهِ سَيَّارَةٌ.‏\nhādhihi sayyāratun; when we stop: hādhihi sayyāra. The round tā is then only a short \"a\" sound. In the middle of a sentence we say every ending: as-sayyāratu jadīda.\nالسَّيَّارَةُ جَدِيدَةٌ.‏\n\nStep 3: Two voices. Teach three words first.\na car, sayyāratun: سَيَّارَةٌ\na bus, ḥāfilatun: حَافِلَةٌ\na boat, qāribun: قَارِبٌ\nRead question and answer. The question stays up, the answer comes down.\nأَيْنَ الْحَافِلَةُ؟\nالْحَافِلَةُ أَمَامَ الْمَدْرَسَةِ.‏\nWith the stop: ayna l-ḥāfila? al-ḥāfilatu amāma l-madrasa. Half of the class asks, half answers.\n\nStep 4: Read the text. Read it once as a model, then sentence by sentence with the class. qadīm means old, saʿīd happy. This is our own small text:\nمَرْحَبًا! أَنَا دَاوُودُ.‏\nعِنْدِي قَارِبٌ صَغِيرٌ.‏\nهَلِ الْقَارِبُ جَدِيدٌ؟\nلَا، الْقَارِبُ قَدِيمٌ.‏\nالْقَارِبُ جَمِيلٌ، وَأَنَا سَعِيدٌ.‏\nHello! I am Dawud. I have a small boat. Is the boat new? No, the boat is old. The boat is beautiful, and I am happy. Pupils mark with a pencil where they will breathe.\n\nStep 5: Reading partners. Pairs read to each other. The listener looks at three things: clear sounds, stops, voice of the question. He or she first says something good, then one tip. At last some pupils read to the class, standing upright, with the book not in front of the mouth.\n\nBoard summary:\nFull stop: stop, breathe, voice down.\nComma: a short rest: ،\nQuestion mark: the voice asks: ؟\nWhen I stop, I leave the last small ending away:\nهٰذَا كِتَابٌ.‏\nhādhā kitāb\nهٰذِهِ سَيَّارَةٌ.‏\nhādhihi sayyāra\nIn the middle of a sentence I say every ending:\nالسَّيَّارَةُ جَدِيدَةٌ.‏\nas-sayyāratu jadīda\nOur text:\nمَرْحَبًا! أَنَا دَاوُودُ.‏\nعِنْدِي قَارِبٌ صَغِيرٌ.‏\nهَلِ الْقَارِبُ جَدِيدٌ؟\nلَا، الْقَارِبُ قَدِيمٌ.‏\nالْقَارِبُ جَمِيلٌ، وَأَنَا سَعِيدٌ.‏\nA good reader reads clearly, stops at the signs and is not in a hurry.",
+   "evaluation": "1. What do we do at a full stop?\n2. How does the Arabic question mark differ from the English one?\n3. Read this sentence and stop at the end: هٰذَا قَارِبٌ.‏\n4. How does \"sayyāratun\" sound when we stop on it?\n5. Is Dawud's boat new or old? Answer in Arabic.\n6. Read this with the voice of a question: هَلِ الْقَارِبُ جَدِيدٌ؟\nAnswers:\n1. We stop and breathe; the voice goes down.\n2. It looks to the other side.\n3. hādhā qārib\n4. sayyāra\n5. قَدِيمٌ\n6. The voice rises; the pupil stops with jadīd.",
+   "conclusion": "The class reads the text as an orchestra: you are the conductor. Your flat hand means stop, a raised finger means question, open arms mean gladness.",
+   "assignment": "1. Read the text of Dawud five times. Read it to somebody at home.\n2. Copy the question and its answer.\n3. Say how we read these words when we stop: كِتَابٌ ، حَقِيبَةٌ ، قَلَمٌ\nAnswers:\n3. kitāb, ḥaqība, qalam",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Signs for the voice",
+     "alt": "Four signs like traffic signs, from right to left, each with a line that shows the voice: full stop, stop and breathe, the voice falls; the Arabic comma, a short rest; the Arabic question mark, the voice rises; exclamation mark, call or be glad."
+    }
+   ],
+   "from": "p4-arabic-3-07"
+  },
+  {
+   "topic": "قِصَّةٌ: حِذَاءُ الْمَلِكِ",
+   "subtopic": "A story to hear: the king's shoe",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. listen to a story and understand it\n2. name six words of the story in Arabic\n3. put four pictures of the story in the right order\n4. say what the clever idea was",
+   "materials": "Figure 1, a paper crown, a small piece of old leather or thick cloth, a flat stone.",
+   "previous_knowledge": "Pupils know the words for a road and for shoes. They can read a short text aloud.",
+   "introduction": "Take off one shoe and walk a few steps. \"Ow! A little stone!\" Hold up the shoe. \"Who had the idea for such a thing? Nobody knows. But people like to tell a story about it. In this story there is a king.\"",
+   "presentation": "Step 1: Words of the story. Say them with a movement; pupils repeat.\na king, malikun: مَلِكٌ\na minister, the king's helper, wazīrun: وَزِيرٌ\na foot, qadamun: قَدَمٌ\na stone, ḥajarun: حَجَرٌ\nleather, jildun: جِلْدٌ\na shoe, ḥidhāʾun: حِذَاءٌ\nCrown on the head, bow, touch the foot, make a fist, rub the piece of leather, show the shoe.\n\nStep 2: Listen. Tell the story slowly, in English, and say the six words in Arabic. Pupils make the movement each time.\nLong ago no one in the land wore shoes. The malik liked to walk. One day he walked a long way to see his villages. The road was full of stones, and his qadam hurt. He was angry. \"Cover all the roads of my land with jild!\" he called. The people were frightened. So much leather! All the cows of the land would not be enough. Only the wazīr was quiet. He cut two small pieces of jild and bound them under the feet of the malik. \"Now every road is soft, my king.\" The king walked up and down and laughed. He had the first ḥidhāʾ.\n\nStep 3: Did you understand? Ask in English. Why did the king's foot hurt? What did he want to cover? Why was this a bad plan? What did the minister do? Pupils answer; whoever can uses the Arabic word.\n\nStep 4: Pictures in order. Draw Figure 1 or hand out the four scenes on paper, mixed. Groups lay them from right to left, as Arabic goes, and tell one sentence for each. Compare with the figure.\n\nStep 5: The idea. Ask, \"Who can think of other small ideas that help better than a big order?\" For example: one child cannot stop the rain, but can take an umbrella. Say the words of the minister in one short Arabic sentence; all repeat it.\nThe idea is good, al-fikratu jayyidatun: الْفِكْرَةُ جَيِّدَةٌ.‏\n\nBoard summary:\nThe king's shoe: حِذَاءُ الْمَلِكِ\na king, malikun: مَلِكٌ\na minister, wazīrun: وَزِيرٌ\na foot, qadamun: قَدَمٌ\na stone, ḥajarun: حَجَرٌ\nleather, jildun: جِلْدٌ\na shoe, ḥidhāʾun: حِذَاءٌ\nThe story in four steps:\n1 The king walks and his foot hurts.\n2 He wants to cover all the roads with leather.\n3 The minister has a small, clever idea.\n4 The king gets the first shoes.\nThe idea is good.\nالْفِكْرَةُ جَيِّدَةٌ.‏\nThis is a story that people like to tell. It is not a report of what really happened.",
+   "evaluation": "1. What is a king in Arabic?\n2. What does this word mean? حَجَرٌ\n3. Why did the king's foot hurt?\n4. What did the king want to cover with leather?\n5. What did the minister do?\n6. Who had the better idea, the malik or the wazīr?\nAnswers:\n1. مَلِكٌ\n2. A stone\n3. The road was full of stones and he had no shoes.\n4. All the roads of his land\n5. He bound a piece of leather under each foot of the king.\n6. The wazīr: وَزِيرٌ",
+   "conclusion": "One pupil wears the crown and walks over invisible stones. The class calls \"qadam!\" until the minister comes with two paper shoes. Then all call \"ḥidhāʾ!\"",
+   "assignment": "1. Draw the story in four pictures, from right to left.\n2. Write the Arabic word under each: a king, a stone, leather, a shoe.\n3. Tell the story at home and use three Arabic words.\nAnswers:\n2. مَلِكٌ ، حَجَرٌ ، جِلْدٌ ، حِذَاءٌ",
+   "id": "p4-arabic-2025-1-08",
+   "term": 1,
+   "week": 8,
+   "covers": [
+    "Story: the king's shoe"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "The king's shoe in four pictures",
+     "alt": "Four pictures, read from right to left. 1 A king walks on stones and his foot hurts. 2 He points at the road and wants to cover it with leather. 3 The minister shows two small pieces of leather. 4 The king lifts his arms with joy; he wears shoes."
+    }
+   ]
+  },
+  {
+   "topic": "نَصٌّ: حِذَاءُ الْمَلِكِ",
+   "subtopic": "Reading the story: the king's shoe",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a story of eight short sentences aloud\n2. find out who speaks in the story\n3. answer four questions on the text\n4. read a sentence with the voice of the king or the minister",
+   "materials": "The text on the board or on cardboard, Figure 1, the paper crown.",
+   "previous_knowledge": "Pupils have heard the story and know its six words.",
+   "introduction": "Put on the crown and say only one Arabic word with a deep voice: \"qadamī!\" Ask, \"What has happened to me?\" (my foot hurts) \"You know the whole story in English. Today it speaks Arabic.\"",
+   "presentation": "Step 1: Helping words. Read them first. They come back in the text.\nhe walked, mashā: مَشَى\nhe said, qāla: قَالَ\nit hurts me, tuʾlimunī: تُؤْلِمُنِي\nput! (to many), ḍaʿū: ضَعُوا\nput! (to one man), ḍaʿ: ضَعْ\nunder, taḥta: تَحْتَ\nmany stones, aḥjārun kathīratun: أَحْجَارٌ كَثِيرَةٌ\n\nStep 2: Listen and follow. Read the text twice. Pupils follow with the finger from right to left.\nمَشَى الْمَلِكُ فِي الطَّرِيقِ.‏\nفِي الطَّرِيقِ أَحْجَارٌ كَثِيرَةٌ.‏\nقَالَ الْمَلِكُ: قَدَمِي تُؤْلِمُنِي!‏\nضَعُوا الْجِلْدَ عَلَى كُلِّ طَرِيقٍ!‏\nقَالَ الْوَزِيرُ: يَا مَلِكُ، عِنْدِي فِكْرَةٌ.‏\nضَعِ الْجِلْدَ تَحْتَ قَدَمِكَ.‏\nالْآنَ عِنْدَ الْمَلِكِ حِذَاءٌ.‏\nالْمَلِكُ سَعِيدٌ.‏\n\nStep 3: What does it say? Go through the lines. The king walked on the road. On the road are many stones. The king said, \"My foot hurts! Put leather on every road!\" The minister said, \"O king, I have an idea. Put the leather under your foot.\" Now the king has a shoe. The king is happy. Pupils point to the line while you read the English in mixed order.\n\nStep 4: Two voices. Underline what the king says and put a broken line under what the minister says. One half reads the king, angry and loud; the other half the minister, quiet and polite. The sentences between are read by you. Look at the full stops: there we breathe and leave the last small ending away.\n\nStep 5: Find it in the text. Groups look for a word with shadda, two words with al-, a word with a long ā and the line in which the minister begins to speak. They show the place with a finger and read the word. Show Figure 1, which shows where the leather should lie in the king's plan and in the minister's plan.\n\nBoard summary:\nحِذَاءُ الْمَلِكِ\nمَشَى الْمَلِكُ فِي الطَّرِيقِ.‏\nفِي الطَّرِيقِ أَحْجَارٌ كَثِيرَةٌ.‏\nقَالَ الْمَلِكُ: قَدَمِي تُؤْلِمُنِي!‏\nضَعُوا الْجِلْدَ عَلَى كُلِّ طَرِيقٍ!‏\nقَالَ الْوَزِيرُ: يَا مَلِكُ، عِنْدِي فِكْرَةٌ.‏\nضَعِ الْجِلْدَ تَحْتَ قَدَمِكَ.‏\nالْآنَ عِنْدَ الْمَلِكِ حِذَاءٌ.‏\nالْمَلِكُ سَعِيدٌ.‏\nhe walked, mashā: مَشَى\nhe said, qāla: قَالَ\nunder, taḥta: تَحْتَ\nI have an idea: عِنْدِي فِكْرَةٌ\nThe king walked on the road. On the road are many stones. The king said: My foot hurts! Put leather on every road! The minister said: O king, I have an idea. Put the leather under your foot. Now the king has a shoe. The king is happy.",
+   "evaluation": "1. Where are the stones? Answer in Arabic.\n2. Who says \"My foot hurts\"?\n3. What does this sentence mean? عِنْدِي فِكْرَةٌ.‏\n4. Where does the minister want to put the leather?\n5. Read this sentence and stop at the end: الْمَلِكُ سَعِيدٌ.‏\n6. What does the king have at the end? Answer in Arabic.\nAnswers:\n1. فِي الطَّرِيقِ\n2. The king: الْمَلِكُ\n3. I have an idea.\n4. Under the king's foot\n5. al-maliku saʿīd\n6. حِذَاءٌ",
+   "conclusion": "Read the story once more as a chain, one line for each row. The crown goes from row to row and sits on the head of the reader.",
+   "assignment": "1. Read the text three times aloud.\n2. Copy the four lines that the king and the minister say.\n3. Put the words in order: الْمَلِكُ ، الطَّرِيقِ ، مَشَى ، فِي\nAnswers:\n3. مَشَى الْمَلِكُ فِي الطَّرِيقِ.‏",
+   "id": "p4-arabic-2025-1-09",
+   "term": 1,
+   "week": 9,
+   "covers": [
+    "Story: the king's shoe"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two plans",
+     "alt": "Above, the plan of the king: a thick layer of leather covers the whole road with its stones; in Arabic, the leather on the road. Below, the plan of the minister: only two small pieces of leather under the feet; in Arabic, the leather under the foot."
+    }
+   ]
+  },
+  {
+   "topic": "نُمَثِّلُ: حِذَاءُ الْمَلِكِ",
+   "subtopic": "We play and think: the king's shoe",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. play a story with three roles in Arabic\n2. say in Arabic that they have an idea and that an idea is good\n3. explain what the story teaches\n4. find a small, clever idea for a problem in class",
+   "materials": "Paper crown, two paper soles with string, a few pieces of crumpled paper as stones, Figure 1.",
+   "previous_knowledge": "Pupils can read the story of the king's shoe and know what each person says.",
+   "introduction": "Hold up a big key and a tiny lock. \"My key does not fit. Shall I make the door bigger?\" Pupils protest. \"The king wanted to change the whole land. What was easier?\" (to change what was under his feet) \"Today we play it, and then we look for our own small ideas.\"",
+   "presentation": "Step 1: Who says what? Three roles: the king, the minister, the people. Draw Figure 1 and say the lines with the voice that fits.\nالْمَلِكُ: قَدَمِي تُؤْلِمُنِي!‏\nالنَّاسُ: مَاذَا تُرِيدُ يَا مَلِكُ؟\nالْمَلِكُ: أُرِيدُ الْجِلْدَ عَلَى كُلِّ طَرِيقٍ!‏\nالنَّاسُ: لَا! هٰذَا كَثِيرٌ!‏\nالْوَزِيرُ: عِنْدِي فِكْرَةٌ. هٰذَا حِذَاءٌ.‏\nالْمَلِكُ: شُكْرًا! الْفِكْرَةُ جَيِّدَةٌ.‏\nan-nās are the people; hādhā kathīr means \"this is a lot\".\n\nStep 2: Practise in groups. Groups of six share the roles: one king, one minister, four people. They say the lines sitting, then standing, then with movements. A king may be a girl: then the people say \"yā malika\", O queen.\nمَلِكَةٌ\n\nStep 3: On stage. Two or three groups play. The class watches and says afterwards one thing that was good: a clear voice, a funny walk, a right ending. Nobody has to play alone.\n\nStep 4: What does it teach? Ask, \"Did the minister laugh at the king? What did he do instead?\" (he was polite and showed a way) \"What can one person change easily: the whole world or his or her own steps?\" Write two sentences that pupils give, for example: \"First I look at what I can do myself.\"\n\nStep 5: Our small idea. Name a problem of the class: paper lies on the floor, it is too loud, books get lost. Groups think for two minutes and present an idea. The class answers in Arabic, and the best idea is tried for a week.\nThe idea is good: الْفِكْرَةُ جَيِّدَةٌ.‏\n\nBoard summary:\nI have an idea.\nعِنْدِي فِكْرَةٌ.‏\nThe idea is good.\nالْفِكْرَةُ جَيِّدَةٌ.‏\nWhat do you want, O king?\nمَاذَا تُرِيدُ يَا مَلِكُ؟\nThis is a lot!\nهٰذَا كَثِيرٌ!‏\nthe people, an-nāsu: النَّاسُ\na queen, malikatun: مَلِكَةٌ\nWhat the story teaches:\nA small, clever idea can be better than a big order.\nWe are polite when we tell somebody that a plan is not good.\nFirst I change what I can change myself.\nOur idea for the class: (write it here)",
+   "evaluation": "1. Say in Arabic: I have an idea.\n2. Who says \"hādhā kathīr\" in the play?\n3. What does this word mean? مَلِكَةٌ\n4. How does the minister speak to the king, rudely or politely?\n5. What does the story teach? Say it in one English sentence.\nAnswers:\n1. عِنْدِي فِكْرَةٌ.‏\n2. The people: النَّاسُ\n3. A queen\n4. Politely\n5. For example: change first what you can change yourself.",
+   "conclusion": "All stand like the king, take one careful step on stones, then one free step with shoes, and say together, \"al-fikratu jayyida!\" The king gives back the crown.",
+   "assignment": "1. Write the talk between the king and the minister in four lines.\n2. Draw the minister's idea and write the word for a shoe beside it.\n3. Find a small idea that helps at home and tell the class next time.\nAnswers:\n2. حِذَاءٌ",
+   "id": "p4-arabic-2025-1-10",
+   "term": 1,
+   "week": 10,
+   "covers": [
+    "Story: the king's shoe"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three roles",
+     "alt": "The king at the right says in Arabic that his foot hurts. The minister in the middle holds a shoe and says: I have an idea. Three people at the left say: this is a lot!"
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-2025-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "وَسَائِلُ الِاتِّصَالِ",
+   "subtopic": "Modern ways to send news",
+   "minutes": 40,
+   "covers": [
+    "Names of modern devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six means of communication in Arabic\n2. say which ones we hear, see or read\n3. read the six words aloud\n4. make a sentence with hādhā or hādhihi for each",
+   "materials": "Figure 1, an old newspaper, an envelope with a letter, word cards.",
+   "previous_knowledge": "Pupils use hādhā and hādhihi for things and people and can read short sentences.",
+   "introduction": "Say, \"My sister lives in a town far away. I want to tell her good news, but I cannot travel today. What can I do?\" Pupils suggest: call her, write, send a message. \"A bus carries people. Which things carry words?\"",
+   "presentation": "Step 1: Six words. Draw Figure 1. Say each word three times, then the class repeats.\na telephone, hātifun: هَاتِفٌ\na letter or message, risālatun: رِسَالَةٌ\na radio, midhyāʿun: مِذْيَاعٌ\na television, tilfāzun: تِلْفَازٌ\na computer, ḥāsūbun: حَاسُوبٌ\na newspaper, ṣaḥīfatun: صَحِيفَةٌ\nTake care of the heavy ṣād in ṣaḥīfa and of the dh in midhyāʿ.\n\nStep 2: Ear, eye or both? Say a word. Pupils touch the ear for \"I hear it\", point to the eye for \"I see or read it\", or show both.\nmidhyāʿ: the ear. ṣaḥīfa and risāla: the eye. tilfāz: both. hātif and ḥāsūb: both, because they carry voices, pictures and writing.\n\nStep 3: Read the sentences. Pupils look for the round tā and choose the right word for \"this\".\nهٰذَا هَاتِفٌ.‏\nهٰذَا مِذْيَاعٌ.‏\nهٰذَا تِلْفَازٌ.‏\nهٰذَا حَاسُوبٌ.‏\nهٰذِهِ رِسَالَةٌ.‏\nهٰذِهِ صَحِيفَةٌ.‏\nRead them all together, then in pairs.\n\nStep 4: Then and now. Tell the class, \"Long ago a person walked for days to bring a message.\" Ask, \"Which of our six things is the fastest today? Which one can we keep in a box for many years?\" Let pupils give reasons in English and say the thing in Arabic.\n\nStep 5: Good and safe use. Collect three rules with the class: I ask an adult before I use a phone or a computer; I do not answer strangers; I write only kind words. Then each pupil folds a paper as a risāla, writes \"Risāla\" in Arabic on the outside, and draws good news inside for a classmate.\n\nBoard summary:\na telephone, hātifun: هَاتِفٌ\na letter, a message, risālatun: رِسَالَةٌ\na radio, midhyāʿun: مِذْيَاعٌ\na television, tilfāzun: تِلْفَازٌ\na computer, ḥāsūbun: حَاسُوبٌ\na newspaper, ṣaḥīfatun: صَحِيفَةٌ\nThis is a telephone.\nهٰذَا هَاتِفٌ.‏\nThis is a letter.\nهٰذِهِ رِسَالَةٌ.‏\nWe hear the radio. We read the newspaper. We hear and see the television.\nVehicles carry people and goods. These things carry news.\nI ask an adult before I use a phone or a computer. I do not answer strangers. I write only kind words.",
+   "evaluation": "1. What is a radio in Arabic?\n2. What does this word mean? صَحِيفَةٌ\n3. Name in Arabic one thing that we both hear and see.\n4. Say in Arabic: This is a computer.\n5. Which word takes hādhihi? هَاتِفٌ ، رِسَالَةٌ\n6. Tell one rule for a child who uses a phone.\nAnswers:\n1. مِذْيَاعٌ\n2. A newspaper\n3. تِلْفَازٌ (also هَاتِفٌ or حَاسُوبٌ)‏\n4. هٰذَا حَاسُوبٌ.‏\n5. رِسَالَةٌ\n6. For example: I ask an adult first. I do not answer strangers.",
+   "conclusion": "Act without words: turn a knob and listen, open a newspaper, type, hold a phone. The class calls the Arabic word. Then pupils exchange their folded letters and say \"shukran\".",
+   "assignment": "1. Copy the six words with their meanings.\n2. Write three sentences with hādhā or hādhihi and three of the words.\n3. Which word does not belong? مِذْيَاعٌ ، قُبَّعَةٌ ، تِلْفَازٌ\nAnswers:\n3. قُبَّعَةٌ (a cap)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six things that carry news",
+     "alt": "Six pictures from right to left with Arabic words: telephone, letter in an envelope, radio; television, computer, newspaper. Not to scale."
+    }
+   ],
+   "from": "p4-arabic-2-01"
+  },
+  {
+   "topic": "الْهَاتِفُ الْمَحْمُولُ وَالْإِنْتَرْنِتُ",
+   "subtopic": "Mobile phone, internet and recharge card: what each one does",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four things of the modern phone in Arabic\n2. say what we do with a phone, a radio and a computer\n3. buy a recharge card in a small talk\n4. tell two rules for safe use",
+   "materials": "Figure 1, a used recharge card or a card of paper, a block as phone.",
+   "previous_knowledge": "Pupils know the telephone, the radio, the television and the computer in Arabic.",
+   "introduction": "Hold the block to your ear. \"Hello? Hello?\" Look at it with worry. \"The phone is charged, the sun shines, but nobody hears me. What is missing?\" (credit, network) \"So a phone needs more than a battery. Let us name what it needs.\"",
+   "presentation": "Step 1: New words. Show Figure 1 and say the words.\na mobile phone, hātifun maḥmūlun: هَاتِفٌ مَحْمُولٌ\nthe internet, al-intarnit: الْإِنْتَرْنِتُ\na recharge card, biṭāqatu shaḥnin: بِطَاقَةُ شَحْنٍ\nphone credit, raṣīdun: رَصِيدٌ\nmaḥmūl means \"carried\": a phone that we carry with us. \"Internet\" keeps its foreign name.\n\nStep 2: What does it do? Each device has its work. Pupils act it and repeat.\nI talk on the phone, atakallamu bi-l-hātifi: أَتَكَلَّمُ بِالْهَاتِفِ.‏\nI hear the news on the radio: أَسْمَعُ الْأَخْبَارَ فِي الْمِذْيَاعِ.‏\nI watch the television: أُشَاهِدُ التِّلْفَازَ.‏\nI send a message, ursilu risālatan: أُرْسِلُ رِسَالَةً.‏\nI look for a word on the internet: أَبْحَثُ عَنْ كَلِمَةٍ فِي الْإِنْتَرْنِتِ.‏\nal-akhbār is the news, abḥathu ʿan means \"I look for\".\n\nStep 3: At the kiosk. Tunde buys a card for his mother. Read with two voices.\nتُونْدِي: مَرْحَبًا! أُرِيدُ بِطَاقَةَ شَحْنٍ مِنْ فَضْلِكَ.‏\nالْبَائِعُ: بِكَمْ؟\nتُونْدِي: بِمِائَةِ نَيْرَا.‏\nالْبَائِعُ: تَفَضَّلْ.‏\nتُونْدِي: شُكْرًا. مَعَ السَّلَامَةِ!‏\nbi-kam means \"for how much?\", bi-miʾati nayrā \"for a hundred naira\". The price is only an example. Partners play the talk with a paper card.\n\nStep 4: Match. Write four devices at the right of the board and four actions at the left, mixed. Pupils draw lines: hātif and atakallamu, midhyāʿ and asmaʿu, tilfāz and ushāhidu, ḥāsūb and aktubu. Ask for each, \"What did people do before they had it?\"\n\nStep 5: Use it safely. Talk with the class: an adult knows when I use the internet; I never send my name, school or picture to strangers; the number on a recharge card is a secret until it is used; if something on the screen makes me afraid, I tell an adult at once. Each pupil says one rule to the neighbour.\n\nBoard summary:\na mobile phone, hātifun maḥmūlun: هَاتِفٌ مَحْمُولٌ\nthe internet, al-intarnit: الْإِنْتَرْنِتُ\na recharge card, biṭāqatu shaḥnin: بِطَاقَةُ شَحْنٍ\nphone credit, raṣīdun: رَصِيدٌ\nI talk on the phone.\nأَتَكَلَّمُ بِالْهَاتِفِ.‏\nI watch the television.\nأُشَاهِدُ التِّلْفَازَ.‏\nI send a message.\nأُرْسِلُ رِسَالَةً.‏\nI want a recharge card, please. (to a man)\nأُرِيدُ بِطَاقَةَ شَحْنٍ مِنْ فَضْلِكَ.‏\nFor how much?\nبِكَمْ؟\nAn adult knows when I use the internet. I tell strangers nothing about me.\nThe number on the card stays a secret until it is used.",
+   "evaluation": "1. What is a mobile phone in Arabic?\n2. What does this mean? بِطَاقَةُ شَحْنٍ\n3. What do we do with a radio? Say it in English or Arabic.\n4. Say in Arabic: I send a message.\n5. What does the seller ask Tunde?\n6. Name one rule for safe use of the internet.\nAnswers:\n1. هَاتِفٌ مَحْمُولٌ\n2. A recharge card\n3. We hear the news: أَسْمَعُ الْأَخْبَارَ.‏\n4. أُرْسِلُ رِسَالَةً.‏\n5. For how much? بِكَمْ؟\n6. For example: I do not send my picture to strangers.",
+   "conclusion": "Play \"dead battery\". Pupils move like robots and say \"atakallamu\", softer and softer, until the battery is empty. Call \"raṣīd!\" and all wake up.",
+   "assignment": "1. Copy the four new words with their meanings.\n2. Write what you do with two devices.\n3. Ask an adult how people sent news when he or she was a child. Tell the class.\nAnswers:\n2. For example: أُشَاهِدُ التِّلْفَازَ. أَتَكَلَّمُ بِالْهَاتِفِ.‏",
+   "id": "p4-arabic-2025-2-02",
+   "term": 2,
+   "week": 2,
+   "covers": [
+    "Names of modern devices"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "What the phone needs",
+     "alt": "Four boxes, read from the right, with Arabic words: a mobile phone; the internet as a globe with a net of points; below a recharge card with the number 100; phone credit, a phone that shows the amount 100."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-2025-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "حِوَارٌ عَلَى الْهَاتِفِ",
+   "subtopic": "A dialogue on the telephone",
+   "minutes": 40,
+   "covers": [
+    "Names of modern devices"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. begin and end a telephone talk politely in Arabic\n2. ask if somebody is at home\n3. understand \"one moment, please\"\n4. play a telephone talk with a partner",
+   "materials": "Two toy telephones, or two boxes or blocks as telephones, Figure 1.",
+   "previous_knowledge": "Pupils know hātif and can greet, thank and say goodbye.",
+   "introduction": "Hold a block to your ear and talk without a voice: move only your lips. Ask, \"What do you think I said first? What did I say last?\" Say, \"On the phone nobody sees my face. So my words must do all the work.\"",
+   "presentation": "Step 1: The words of the phone. Say, repeat, act.\nhello? (on the phone), alū: أَلُو\nhello, marḥaban: مَرْحَبًا\nat home, in the house, fi l-bayti: فِي الْبَيْتِ\none moment, laḥẓatan: لَحْظَةً\nThe ẓ in laḥẓa is heavy: the tongue is between the teeth. We put \"please\" behind it:\nلَحْظَةً مِنْ فَضْلِكِ.‏\n\nStep 2: The little word hal. A question for yes or no begins with hal.\nهَلْ مُوسَى فِي الْبَيْتِ؟\nنَعَمْ، مُوسَى فِي الْبَيْتِ.‏\nلَا، مُوسَى فِي الْمَدْرَسَةِ.‏\nIs Musa at home? Yes, Musa is at home. No, Musa is at school. Ask some more questions of this kind with the names of pupils and \"in the class\", fi l-faṣli.\nفِي الْفَصْلِ\n\nStep 3: Listen to the call. Draw Figure 1. Read with two voices. Ask in English, \"Who is calling? Who answers? Whom does she want?\" (Sara; Musa's mother; Musa)\nسَارَةُ: أَلُو، مَرْحَبًا! أَنَا سَارَةُ.‏\nالْأُمُّ: مَرْحَبًا يَا سَارَةُ! أَهْلًا.‏\nسَارَةُ: هَلْ مُوسَى فِي الْبَيْتِ؟\nالْأُمُّ: نَعَمْ. لَحْظَةً مِنْ فَضْلِكِ.‏\nسَارَةُ: شُكْرًا.‏\nالْأُمُّ: عَفْوًا يَا سَارَةُ.‏\nal-umm is the mother.\n\nStep 4: Learn it by parts. Read line by line, the class repeats. Then one half is Sara and the other the mother. Rub out one or two words in each line; pupils still say the whole line. Rub out more, until only the names are left.\n\nStep 5: Call each other. Partners sit back to back, so that they cannot see each other, and talk with their \"phones\". They use their own names. In a second round the answer is \"lā\": the friend is at school. Say \"maʿa s-salāma\" before you end a call. Remind the class: a child does not tell a strange caller that he or she is alone at home, but calls an adult.\n\nBoard summary:\nOn the telephone:\nأَلُو، مَرْحَبًا! أَنَا سَارَةُ.‏\nHello! I am Sara.\nهَلْ مُوسَى فِي الْبَيْتِ؟\nIs Musa at home?\nنَعَمْ. لَحْظَةً مِنْ فَضْلِكِ.‏\nYes. One moment, please.\nلَا، مُوسَى فِي الْمَدْرَسَةِ.‏\nNo, Musa is at school.\nشُكْرًا. / عَفْوًا.‏\nThank you. / You are welcome.\nمَعَ السَّلَامَةِ.‏\nGoodbye.\nhal makes a question for yes or no.\nFirst I greet and say my name. Then I say what I want. At the end I say thank you and goodbye.\nI speak clearly and not too fast.",
+   "evaluation": "1. What do we say first when we call somebody? Name the Arabic word.\n2. What does this question mean? هَلْ مُوسَى فِي الْبَيْتِ؟\n3. What is \"one moment\" in Arabic?\n4. Answer with yes in Arabic: هَلْ سَارَةُ فِي الْبَيْتِ؟\n5. With which word does a question for yes or no begin?\n6. What do we say at the end of a call?\nAnswers:\n1. أَلُو or مَرْحَبًا\n2. Is Musa at home?\n3. لَحْظَةً\n4. نَعَمْ، سَارَةُ فِي الْبَيْتِ.‏\n5. hal: هَلْ\n6. مَعَ السَّلَامَةِ",
+   "conclusion": "Ring like a phone. The pupil you point to \"answers\" with \"alū, marḥaban, anā ...\". Call five pupils. The last call ends with \"maʿa s-salāma\", said by the whole class.",
+   "assignment": "1. Copy the talk of Sara and the mother.\n2. Play it with somebody at home with a block as telephone.\n3. Write a question with hal about a friend and answer it with yes or no.\nAnswers:\n3. For example: هَلْ مَرْيَمُ فِي الْبَيْتِ؟\nلَا، مَرْيَمُ فِي الْمَدْرَسَةِ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sara calls",
+     "alt": "Sara stands at the right with a telephone at her ear and asks in Arabic: is Musa at home? At the left, behind a broken line, his mother holds a telephone and answers: yes, one moment."
+    }
+   ],
+   "same": "p4-arabic-2-02"
+  },
+  {
+   "topic": "أَجْزَاءُ الْحَاسُوبِ",
+   "subtopic": "The parts of the computer",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name five parts of a computer in Arabic\n2. say what each part is for\n3. show and read the parts on a picture\n4. make a paper computer with Arabic labels",
+   "materials": "Figure 1, a real computer if there is one, cardboard or paper, pencils.",
+   "previous_knowledge": "Pupils know the word for a computer and for a key. They know how to talk on the telephone.",
+   "introduction": "Say a riddle: \"I have a face but no eyes. I have more than fifty keys but no door. I have a mouse but no cat is interested in it.\" (a computer) \"Who has seen one from near? What did it do?\"",
+   "presentation": "Step 1: The screen and the keys. Draw Figure 1 or point to a real computer.\nthe computer, al-ḥāsūbu: الْحَاسُوبُ\nthe screen, ash-shāshatu: الشَّاشَةُ\nthe keyboard, lawḥatu l-mafātīḥi: لَوْحَةُ الْمَفَاتِيحِ\nlawḥa is a board, mafātīḥ are keys. One key is miftāḥ, as for a door. In ash-shāsha the l is silent, because shīn is a sun letter.\n\nStep 2: Three helpers. Say, repeat, point.\nthe mouse, al-faʾratu: الْفَأْرَةُ\nthe printer, aṭ-ṭābiʿatu: الطَّابِعَةُ\nthe loudspeaker or earphone, as-sammāʿatu: السَّمَّاعَةُ\nfaʾra is the word for the animal too. Ask, \"Why did people call it so?\" (small, with a tail)\n\nStep 3: What is it for? Read the sentences; pupils show the part.\nأَرَى الصُّورَةَ عَلَى الشَّاشَةِ.‏\nأَكْتُبُ بِلَوْحَةِ الْمَفَاتِيحِ.‏\nأَسْمَعُ الصَّوْتَ مِنَ السَّمَّاعَةِ.‏\nI see the picture on the screen. I write with the keyboard. I hear the sound from the loudspeaker. ṣūra is a picture, ṣawt a sound: both begin with the heavy ṣād.\n\nStep 4: Make your own. Each pupil folds a sheet so that it stands up. The upper half is the screen: draw a picture on it. The lower half is the keyboard: draw three rows of keys, and a paper mouse with a string. Write at least three Arabic names on the parts. The words are copied from the board with all their dots.\n\nStep 5: Partner test. One says an Arabic name, the other lays a finger on the part of the paper computer. After five words they change. A pupil who is quick says the name of a part that is not on the paper: \"aṭ-ṭābiʿa!\"\n\nBoard summary:\nthe computer, al-ḥāsūbu: الْحَاسُوبُ\nthe screen, ash-shāshatu: الشَّاشَةُ\nthe keyboard, lawḥatu l-mafātīḥi: لَوْحَةُ الْمَفَاتِيحِ\nthe mouse, al-faʾratu: الْفَأْرَةُ\nthe printer, aṭ-ṭābiʿatu: الطَّابِعَةُ\nthe loudspeaker or earphone, as-sammāʿatu: السَّمَّاعَةُ\nI see the picture on the screen.\nأَرَى الصُّورَةَ عَلَى الشَّاشَةِ.‏\nI write with the keyboard.\nأَكْتُبُ بِلَوْحَةِ الْمَفَاتِيحِ.‏\nI hear the sound from the loudspeaker.\nأَسْمَعُ الصَّوْتَ مِنَ السَّمَّاعَةِ.‏\nThe printer puts the work on paper. With the mouse we point and choose.\nWires and plugs are for adults. I do not touch them.",
+   "evaluation": "1. What is the screen in Arabic?\n2. What does this mean? لَوْحَةُ الْمَفَاتِيحِ\n3. Which part puts the work on paper?\n4. Which part has the name of a small animal?\n5. Say in Arabic: I write with the keyboard.\n6. What do we hear in ash-shāsha: the l or a double sh?\nAnswers:\n1. الشَّاشَةُ\n2. The keyboard\n3. The printer: الطَّابِعَةُ\n4. The mouse: الْفَأْرَةُ\n5. أَكْتُبُ بِلَوْحَةِ الْمَفَاتِيحِ.‏\n6. A double sh",
+   "conclusion": "The class is one big computer. Six groups are the six parts. Call a part in Arabic: this group stands and makes its movement or its sound. Then \"switch off\" the computer group by group.",
+   "assignment": "1. Finish the paper computer and write all the names you know on it.\n2. Write the meaning beside each word: الشَّاشَةُ ، الْفَأْرَةُ ، الطَّابِعَةُ\n3. Tell somebody at home what each part does.\nAnswers:\n2. the screen, the mouse, the printer",
+   "id": "p4-arabic-2025-2-04",
+   "term": 2,
+   "week": 4,
+   "covers": [
+    "Using the computer"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "The computer and its helpers",
+     "alt": "A computer with a screen, a keyboard below it, a mouse at the right, a loudspeaker at the upper right and a printer at the left. Every part has its Arabic name."
+    }
+   ]
+  },
+  {
+   "topic": "شَغِّلْ، اُكْتُبْ، اِحْفَظْ",
+   "subtopic": "Using the computer: switch on, press, write, save",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. understand and follow five computer commands in Arabic\n2. put the steps of work at a computer in order\n3. say what they do, with \"I\"\n4. name three good habits at the computer",
+   "materials": "The paper computers of last week, or a real one, Figure 1, five cards with the commands.",
+   "previous_knowledge": "Pupils know the parts of the computer and commands such as qif and unẓur.",
+   "introduction": "Stand like a robot. \"I do only what you say. But I understand only commands.\" Let pupils command you in English: stand, turn, write. Do exactly what they say, also the silly things. \"A computer is like this robot. It needs clear commands in the right order.\"",
+   "presentation": "Step 1: Five commands. Say and act each on the paper computer. This is how we speak to one person.\nswitch on! shaghghil: شَغِّلْ!‏\npress! iḍghaṭ: اِضْغَطْ!‏\nwrite! uktub: اُكْتُبْ!‏\nsave! iḥfaẓ: اِحْفَظْ!‏\nswitch off! close! aghliq: أَغْلِقْ!‏\nEach ends with a letter that rests. To a girl we add a long ī: shaghghilī, iḍghaṭī, uktubī, iḥfaẓī, aghliqī.\n\nStep 2: The right order. Draw Figure 1. Hand out the five cards to five pupils. They stand in the right order from right to left. The class checks: \"Can I write before I switch on? What happens if I switch off before I save?\" (the work may be lost)\n\nStep 3: Commands with things. When a word with al- follows, the last letter gets a small i, so that the tongue can go on.\nSwitch on the computer! shaghghili l-ḥāsūba: شَغِّلِ الْحَاسُوبَ!‏\nPress the key! iḍghaṭ ʿala l-miftāḥi: اِضْغَطْ عَلَى الْمِفْتَاحِ!‏\nWrite your name! uktubi smaka: اُكْتُبِ اسْمَكَ!‏\nSave the work! iḥfaẓi l-ʿamala: اِحْفَظِ الْعَمَلَ!‏\nSwitch off the computer! aghliqi l-ḥāsūba: أَغْلِقِ الْحَاسُوبَ!‏\nOne partner commands, the other does it on the paper computer.\n\nStep 4: Now I. Pupils tell what they do. The verb begins with a hamza for \"I\".\nأُشَغِّلُ الْحَاسُوبَ.‏\nأَكْتُبُ اسْمِي.‏\nأَحْفَظُ الْعَمَلَ.‏\nأُغْلِقُ الْحَاسُوبَ.‏\nI switch on the computer. I write my name. I save the work. I switch off the computer.\n\nStep 5: Good habits. Collect with the class and act them: dry and clean hands, no food or drink near the keys, a straight back, the eyes an arm's length from the screen, a break after twenty minutes, take turns. Whoever waits says \"min faḍlik\", and whoever is ready says \"tafaḍḍal\".\n\nBoard summary:\nswitch on! shaghghil: شَغِّلْ!‏\npress! iḍghaṭ: اِضْغَطْ!‏\nwrite! uktub: اُكْتُبْ!‏\nsave! iḥfaẓ: اِحْفَظْ!‏\nswitch off! aghliq: أَغْلِقْ!‏\nSwitch on the computer!\nشَغِّلِ الْحَاسُوبَ!‏\nSave the work!\nاِحْفَظِ الْعَمَلَ!‏\nI switch on the computer. I write my name.\nأُشَغِّلُ الْحَاسُوبَ. أَكْتُبُ اسْمِي.‏\nI save the work. I switch off the computer.\nأَحْفَظُ الْعَمَلَ. أُغْلِقُ الْحَاسُوبَ.‏\nSave first, then switch off.\nClean hands, no drinks near the keys, a straight back, and take turns.\nI work, then I let the next child work.",
+   "evaluation": "1. What does this command mean? اِحْفَظْ!‏\n2. Say in Arabic: Write!\n3. Which command comes first at the computer?\n4. What must we do before we switch off?\n5. What does this sentence mean? أَكْتُبُ اسْمِي.‏\n6. Why do we keep drinks away from the keyboard?\nAnswers:\n1. Save!\n2. اُكْتُبْ!‏\n3. Switch on: شَغِّلْ!‏\n4. Save the work: اِحْفَظِ الْعَمَلَ!‏\n5. I write my name.\n6. Water can spoil the computer and is dangerous with electricity.",
+   "conclusion": "The teacher is the robot once more, and this time the class commands in Arabic. At \"aghliq!\" the robot bends forward and is silent.",
+   "assignment": "1. Write the five commands in the right order with their meanings.\n2. Write three sentences with \"I\" about work at a computer.\n3. Draw a poster with two good habits at the computer.\nAnswers:\n2. For example: أُشَغِّلُ الْحَاسُوبَ. أَكْتُبُ اسْمِي. أَحْفَظُ الْعَمَلَ.‏",
+   "id": "p4-arabic-2025-2-05",
+   "term": 2,
+   "week": 5,
+   "covers": [
+    "Using the computer"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Five commands in the right order",
+     "alt": "Five rows numbered 1 to 5, each with a sign, an Arabic command and the English word: switch on, press, write, save, switch off."
+    }
+   ]
+  },
+  {
+   "topic": "نَصٌّ: فِي غُرْفَةِ الْحَاسُوبِ",
+   "subtopic": "Reading a text: in the computer room",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a text of eight sentences aloud\n2. tell in the right order what Amina does\n3. find the \"I\" verbs in the text\n4. write three sentences of their own after the text",
+   "materials": "The text on the board, Figure 1, the paper computers.",
+   "previous_knowledge": "Pupils know the parts of the computer and the sentences \"I switch on, I write, I save\".",
+   "introduction": "Draw on the board a house with a door, a window and a sun, in very straight lines. \"Amina drew this. She had no pencil and no paper. How did she do it?\" (with a mouse, on a screen) \"Read how her lesson went.\"",
+   "presentation": "Step 1: New words. Say, repeat, read.\na room, ghurfatun: غُرْفَةٌ\nI draw, arsumu: أَرْسُمُ\nwith the mouse, bi-l-faʾrati: بِالْفَأْرَةِ\nthen, thumma: ثُمَّ\nmy friend (a girl), ṣadīqatī: صَدِيقَتِي\nwe learn, nataʿallamu: نَتَعَلَّمُ\n\nStep 2: Read silently, then listen. Pupils look for words they know. Then read it to them twice.\nأَنَا أَمِينَةُ.‏\nفِي مَدْرَسَتِي غُرْفَةُ الْحَاسُوبِ.‏\nأَجْلِسُ مَعَ صَدِيقَتِي أَمَامَ الشَّاشَةِ.‏\nأُشَغِّلُ الْحَاسُوبَ وَأَكْتُبُ اسْمِي.‏\nثُمَّ أَرْسُمُ بَيْتًا بِالْفَأْرَةِ.‏\nصَدِيقَتِي تَرْسُمُ شَجَرَةً.‏\nأَحْفَظُ الْعَمَلَ وَأُغْلِقُ الْحَاسُوبَ.‏\nنَتَعَلَّمُ وَنَلْعَبُ مَعًا.‏\n\nStep 3: Meaning. I am Amina. In my school is a computer room. I sit with my friend in front of the screen. I switch on the computer and write my name. Then I draw a house with the mouse. My friend draws a tree. I save the work and switch off the computer. We learn and play together. Draw Figure 1 and let pupils find the sentence for each of the four pictures.\n\nStep 4: Verb hunters. Pupils underline all verbs for \"I\" (ajlisu, ushaghghilu, aktubu, arsumu, aḥfaẓu, ughliqu). \"What is the first letter of each?\" Then they look for \"she draws\" and \"we learn\". The friend's verb begins with ta-, \"we\" begins with na-.\n\nStep 5: My lesson. Pupils change the text: another name, another drawing. They may use the words for a tree, a car, a flower, a boat. Three read theirs to the class.\nأَنَا بِلَالٌ. أَرْسُمُ سَيَّارَةً.‏\nIf the school has no computer, tell them, \"We know the words and the steps already. When you sit before a real one, you will not be a stranger to it.\"\n\nBoard summary:\nفِي غُرْفَةِ الْحَاسُوبِ\nأَنَا أَمِينَةُ.‏\nفِي مَدْرَسَتِي غُرْفَةُ الْحَاسُوبِ.‏\nأَجْلِسُ مَعَ صَدِيقَتِي أَمَامَ الشَّاشَةِ.‏\nأُشَغِّلُ الْحَاسُوبَ وَأَكْتُبُ اسْمِي.‏\nثُمَّ أَرْسُمُ بَيْتًا بِالْفَأْرَةِ.‏\nصَدِيقَتِي تَرْسُمُ شَجَرَةً.‏\nأَحْفَظُ الْعَمَلَ وَأُغْلِقُ الْحَاسُوبَ.‏\nنَتَعَلَّمُ وَنَلْعَبُ مَعًا.‏\na room, ghurfatun: غُرْفَةٌ\nthen, thumma: ثُمَّ\nI draw, arsumu: أَرْسُمُ\nshe draws, tarsumu: تَرْسُمُ\nwe learn, nataʿallamu: نَتَعَلَّمُ\nI am Amina. In my school is a computer room. I sit with my friend in front of the screen. I switch on the computer and write my name. Then I draw a house. My friend draws a tree. I save the work and switch off the computer.",
+   "evaluation": "1. With whom does Amina sit in front of the screen?\n2. What does Amina draw? Answer in Arabic.\n3. What does the friend draw?\n4. What does this word mean? ثُمَّ\n5. What does Amina do before she switches off?\n6. Which word means \"we learn\"? أَرْسُمُ ، نَتَعَلَّمُ\nAnswers:\n1. With her friend\n2. بَيْتًا\n3. A tree\n4. Then\n5. She saves the work.\n6. نَتَعَلَّمُ",
+   "conclusion": "Read the text as a chain. At each verb the class makes its movement: sit, press, type, draw with the mouse, save with a thumb, close.",
+   "assignment": "1. Read the text three times aloud.\n2. Write three sentences about your own lesson at the computer, real or invented.\n3. Put the sentences in order: أَحْفَظُ الْعَمَلَ. / أُشَغِّلُ الْحَاسُوبَ. / أَكْتُبُ اسْمِي.‏\nAnswers:\n2. For example: أَنَا مُوسَى. أُشَغِّلُ الْحَاسُوبَ. أَرْسُمُ قَارِبًا.‏\n3. أُشَغِّلُ الْحَاسُوبَ. / أَكْتُبُ اسْمِي. / أَحْفَظُ الْعَمَلَ.‏",
+   "id": "p4-arabic-2025-2-06",
+   "term": 2,
+   "week": 6,
+   "covers": [
+    "Using the computer"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "In the computer room",
+     "alt": "Four pictures, read from right to left, each with a girl at a screen and an Arabic sentence. 1 Amina writes her name. 2 She draws a house. 3 Her friend draws a tree. 4 Amina saves the work."
+    }
+   ]
+  },
+  {
+   "topic": "قِصَّةٌ: الْحَسُودُ وَالْبَخِيلُ",
+   "subtopic": "A story to hear: the envious man and the miser",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. explain in English what an envious man and a miser are\n2. listen to the story and say what happened in the right order\n3. name six words of the story in Arabic\n4. tell why both men lost in the end",
+   "materials": "Ten bottle tops as cows, paper crown, Figure 1.",
+   "previous_knowledge": "Pupils know the words for a king and a cow. They have heard, read and played the story of the king's shoe.",
+   "introduction": "Give one pupil two bottle tops and the neighbour four. Ask the class, \"What might the first child feel now?\" (joy, or envy) \"And if the second child holds his hand shut and gives nothing away, what do we call him?\" Collect the bottle tops. \"These two feelings have a story.\"",
+   "presentation": "Step 1: Two men and a king. Say the words with a face and a movement. The envious man looks sideways at others; the miser holds his fist tightly shut.\nan envious man, ḥasūdun: حَسُودٌ\na miser, bakhīlun: بَخِيلٌ\na king, malikun: مَلِكٌ\na cow, baqaratun: بَقَرَةٌ\nthe double, aḍ-ḍiʿfu: الضِّعْفُ\nhe lost, khasira: خَسِرَ\nEnvy means: I am sad because another has something good.\n\nStep 2: Listen. Tell it slowly and use the Arabic words.\nA ḥasūd and a bakhīl came to the malik and begged for a gift. The king knew them well. He said, \"The first of you takes what he asks for. The second takes the ḍiʿf of it.\" Then it became very quiet. The bakhīl thought, \"I shall not speak first. I want the double.\" The ḥasūd thought, \"If I ask for a cow, he gets two. I cannot bear it!\" They pushed each other: \"You first!\" \"No, you first!\" At last the ḥasūd called, \"Take away one of my cows!\" So the king took one baqara from him, and two from the bakhīl. Both went home poorer than they had come.\n\nStep 3: Play it with cows. Two pupils get five bottle tops each. One calls, \"Take one of mine!\" The king takes one from him and two from the other. Count what is left: four and three. Ask, \"Who has won?\" (nobody) Then play it with a good wish: the first asks for one cow, and now they have six and seven. \"Is anybody poorer?\" (no)\n\nStep 4: In the right order. Show Figure 1. Groups tell one sentence for each of the four pictures. Ask, \"In which picture could the story still have turned out well?\" (in the second, when they think)\n\nStep 5: Think and talk. \"Do we sometimes feel envy?\" Everyone may say, \"Yes, a little.\" Say, \"The feeling comes by itself. What we do next is our choice. We can say a good word: mubārak!\" Nobody is called a miser or envious in class; we speak about the men in the story.\nمُبَارَكٌ\n\nBoard summary:\nThe envious man and the miser:\nالْحَسُودُ وَالْبَخِيلُ\nan envious man, ḥasūdun: حَسُودٌ\na miser, bakhīlun: بَخِيلٌ\na king, malikun: مَلِكٌ\na cow, baqaratun: بَقَرَةٌ\nthe double, aḍ-ḍiʿfu: الضِّعْفُ\nhe lost, khasira: خَسِرَ\nThe story in four steps:\n1 Two men ask the king for a gift.\n2 The second man will get the double. Nobody wants to speak first.\n3 The envious man asks the king to take a cow away.\n4 One loses one cow, the other loses two.\nEnvy means to be sad because another person has something good. A miser does not want to give.",
+   "evaluation": "1. What is a miser in Arabic?\n2. What does this word mean? حَسُودٌ\n3. What does the second man get, according to the king?\n4. What did the envious man ask for?\n5. How many cows did the miser lose?\n6. What could the envious man have asked for, so that both were glad?\nAnswers:\n1. بَخِيلٌ\n2. An envious man\n3. The double of what the first one asks for\n4. That the king should take away one of his cows\n5. Two\n6. For example: one cow; then the other would have had two.",
+   "conclusion": "Two rows face each other. One row has something new and shows it with a smile. The other row answers, \"mubārak!\" Then they change. That is how the story should have ended.",
+   "assignment": "1. Draw the story in four pictures, from right to left.\n2. Write the words for a king, a cow and a miser in Arabic.\n3. Say \"mubārak\" to somebody this week who has something good. Tell how it felt.\nAnswers:\n2. مَلِكٌ ، بَقَرَةٌ ، بَخِيلٌ",
+   "id": "p4-arabic-2025-2-07",
+   "term": 2,
+   "week": 7,
+   "covers": [
+    "Story: the envious man and the miser"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "The story in four pictures",
+     "alt": "Four pictures, read from right to left. 1 Two men come to a king. 2 They stand silent; nobody wants to be first. 3 The envious man asks the king to take a cow away; the cow is crossed out. 4 Both are sad: one has lost one cow, the other has lost two."
+    }
+   ]
+  },
+  {
+   "topic": "نَصٌّ: الْحَسُودُ وَالْبَخِيلُ",
+   "subtopic": "Reading the story: the envious man and the miser",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a story of eight lines aloud\n2. say what each person thinks or says\n3. answer questions on the text\n4. find words with al- and say whether the l is spoken",
+   "materials": "The text on the board or on cardboard, Figure 1, paper crown.",
+   "previous_knowledge": "Pupils have heard the story and know its six words.",
+   "introduction": "Put on the crown, look from one side of the class to the other and say slowly, \"al-awwalu ... ath-thānī ...\" Ask, \"Who can guess which words these are?\" (the first, the second) \"They decide our story.\"",
+   "presentation": "Step 1: Helping words. Read them with the class.\nhe came, jāʾa: جَاءَ\nthe first, al-awwalu: الْأَوَّلُ\nthe second, ath-thānī: الثَّانِي\nhe takes, yaʾkhudhu: يَأْخُذُ\nhe asks for, yaṭlubu: يَطْلُبُ\nhe took, akhadha: أَخَذَ\ntwo cows, baqaratayni: بَقَرَتَيْنِ\nFor exactly two things Arabic has an ending of its own: -ayni.\n\nStep 2: Listen and follow. Read the text twice.\nجَاءَ حَسُودٌ وَبَخِيلٌ إِلَى الْمَلِكِ.‏\nقَالَ الْمَلِكُ: الْأَوَّلُ يَأْخُذُ مَا يَطْلُبُ.‏\nوَالثَّانِي يَأْخُذُ الضِّعْفَ.‏\nالْبَخِيلُ لَا يَتَكَلَّمُ. هُوَ يُرِيدُ الضِّعْفَ.‏\nالْحَسُودُ لَا يُرِيدُ الْخَيْرَ لِلْبَخِيلِ.‏\nقَالَ الْحَسُودُ: خُذْ مِنِّي بَقَرَةً!‏\nأَخَذَ الْمَلِكُ بَقَرَةً مِنَ الْحَسُودِ وَبَقَرَتَيْنِ مِنَ الْبَخِيلِ.‏\nخَسِرَ الْحَسُودُ وَخَسِرَ الْبَخِيلُ.‏\n\nStep 3: What does it say? An envious man and a miser came to the king. The king said, \"The first takes what he asks for, and the second takes the double.\" The miser does not speak. He wants the double. The envious man does not want good for the miser. The envious man said, \"Take a cow from me!\" The king took one cow from the envious man and two cows from the miser. The envious man lost and the miser lost. Pupils show each line while you say the English in mixed order.\n\nStep 4: Read with parts. One half reads the king, a strong pupil or a group reads the envious man, the others read what is told. In line four the miser closes his mouth and shakes his head. Breathe at the full stops.\n\nStep 5: Ear and eye. Pupils read al-malik, al-bakhīl, al-ḥasūd and aḍ-ḍiʿf, ath-thānī. Where do they hear the l? (in the first three) Draw Figure 1, which shows with cows what each man had before and after.\n\nBoard summary:\nالْحَسُودُ وَالْبَخِيلُ\nجَاءَ حَسُودٌ وَبَخِيلٌ إِلَى الْمَلِكِ.‏\nقَالَ الْمَلِكُ: الْأَوَّلُ يَأْخُذُ مَا يَطْلُبُ.‏\nوَالثَّانِي يَأْخُذُ الضِّعْفَ.‏\nالْبَخِيلُ لَا يَتَكَلَّمُ. هُوَ يُرِيدُ الضِّعْفَ.‏\nالْحَسُودُ لَا يُرِيدُ الْخَيْرَ لِلْبَخِيلِ.‏\nقَالَ الْحَسُودُ: خُذْ مِنِّي بَقَرَةً!‏\nأَخَذَ الْمَلِكُ بَقَرَةً مِنَ الْحَسُودِ وَبَقَرَتَيْنِ مِنَ الْبَخِيلِ.‏\nخَسِرَ الْحَسُودُ وَخَسِرَ الْبَخِيلُ.‏\nthe first: الْأَوَّلُ\nthe second: الثَّانِي\nhe takes: يَأْخُذُ\nhe took: أَخَذَ\nAn envious man and a miser came to the king. The first takes what he asks for, the second takes the double. The king took one cow from the envious man and two cows from the miser. Both lost.",
+   "evaluation": "1. To whom did the two men come? Answer in Arabic.\n2. Who takes the double: the first or the second?\n3. Why does the miser not speak?\n4. What does this mean? خُذْ مِنِّي بَقَرَةً!‏\n5. How many cows does the miser lose? Answer in Arabic.\n6. In which word do we not hear the l? الْمَلِكُ ، الثَّانِي\nAnswers:\n1. إِلَى الْمَلِكِ\n2. The second: الثَّانِي\n3. He wants the double.\n4. Take a cow from me!\n5. بَقَرَتَيْنِ\n6. الثَّانِي",
+   "conclusion": "Read the last line together, first sadly like the two men, then thoughtfully like the king. Ask each pupil to keep one word of the story in the head until tomorrow.",
+   "assignment": "1. Read the text three times aloud.\n2. Copy the words of the king and the words of the envious man.\n3. Put the words in order: الْمَلِكُ ، بَقَرَةً ، أَخَذَ\nAnswers:\n3. أَخَذَ الْمَلِكُ بَقَرَةً.‏",
+   "id": "p4-arabic-2025-2-08",
+   "term": 2,
+   "week": 8,
+   "covers": [
+    "Story: the envious man and the miser"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Who lost how many?",
+     "alt": "Two rows. The envious man had five cows; one is crossed out: 5 − 1 = 4. The miser had five cows; two are crossed out: 5 − 2 = 3. Both men look sad."
+    }
+   ]
+  },
+  {
+   "topic": "نِهَايَةٌ جَدِيدَةٌ",
+   "subtopic": "A new end: generous instead of envious",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say generous, a gift and a friend in Arabic\n2. play the story with a new, good end\n3. write three sentences of the new end\n4. give two examples of generous behaviour",
+   "materials": "Paper crown, bottle tops as cows, Figure 1, strips of paper.",
+   "previous_knowledge": "Pupils can read the story of the envious man and the miser.",
+   "introduction": "Write on the board two doors with numbers. \"Behind door 1 two men go home with less. Behind door 2 they go home with more. We know door 1. Who opens door 2?\" A pupil \"opens\" it. \"Then the men must change something inside them.\"",
+   "presentation": "Step 1: Words behind the second door. Say them with an open hand, the opposite of the miser's fist.\ngenerous (a man), karīmun: كَرِيمٌ\ngenerous (a woman), karīmatun: كَرِيمَةٌ\na gift, hadiyyatun: هَدِيَّةٌ\nhe gives, yuʿṭī: يُعْطِي\ntogether, maʿan: مَعًا\nOpposites: bakhīl and karīm. Say one word; pupils answer with the other.\n\nStep 2: The new end. Read it with the class. The two men think again.\nقَالَ الْأَوَّلُ: أُرِيدُ بَقَرَةً، وَلَكَ بَقَرَتَانِ يَا صَدِيقِي.‏\nقَالَ الثَّانِي: شُكْرًا! أَنْتَ كَرِيمٌ.‏\nخُذْ بَقَرَةً هَدِيَّةً مِنِّي.‏\nالْآنَ عِنْدَ كُلِّ رَجُلٍ بَقَرَتَانِ جَدِيدَتَانِ.‏\nThe first said, \"I want a cow, and you have two cows, my friend.\" The second said, \"Thank you! You are generous. Take a cow as a gift from me.\" Now each man has two new cows. Check it with bottle tops: the first gets one and the second gets two. The second gives one away: two and one. So is the last line right? Not yet! One cow is missing.\n\nStep 3: The king joins in. Let pupils find it out: the king is so glad that he gives one cow more to the second man. Add the line before the last one, and count again: two and two.\nقَالَ الْمَلِكُ: وَهٰذِهِ بَقَرَةٌ مِنِّي!‏\n\"And this is a cow from me!\" Draw Figure 1 and compare both ends of the story.\n\nStep 4: Play it. Groups of three: the first man, the second man, the king. They choose which end they play; the class calls \"door 1\" or \"door 2\". Every group says at least three Arabic lines.\n\nStep 5: Generous every day. Ask, \"Can somebody without money be generous?\" (yes: with time, help, a kind word) Pupils write or draw one example on a strip: I lend a pencil, I share my seat, I let another child go first. Say also: we may say no when somebody demands our things; a gift is free. Hang up the strips under the word karīm.\nالْكَرِيمُ يُعْطِي.‏\n\nBoard summary:\ngenerous: كَرِيمٌ / كَرِيمَةٌ\na miser: بَخِيلٌ\na gift, hadiyyatun: هَدِيَّةٌ\nhe gives, yuʿṭī: يُعْطِي\ntogether, maʿan: مَعًا\nThe new end:\nأُرِيدُ بَقَرَةً، وَلَكَ بَقَرَتَانِ يَا صَدِيقِي.‏\nشُكْرًا! أَنْتَ كَرِيمٌ.‏\nخُذْ بَقَرَةً هَدِيَّةً مِنِّي.‏\nوَهٰذِهِ بَقَرَةٌ مِنِّي!‏\nالْآنَ عِنْدَ كُلِّ رَجُلٍ بَقَرَتَانِ جَدِيدَتَانِ.‏\nThe generous person gives.\nالْكَرِيمُ يُعْطِي.‏\nEnvy makes two people poor. Generosity makes two people glad.\nWe can be generous with time, help and kind words.\nA gift is free: we may also say no when somebody demands our things.",
+   "evaluation": "1. What is the opposite of bakhīl? Write it in Arabic.\n2. What does this word mean? هَدِيَّةٌ\n3. Say to a girl in Arabic: You are generous.\n4. Who gives the last cow in the new end?\n5. How many new cows has each man at the end? Answer in Arabic.\n6. Give an example of a generous deed that costs no money.\nAnswers:\n1. كَرِيمٌ\n2. A gift\n3. أَنْتِ كَرِيمَةٌ.‏\n4. The king\n5. بَقَرَتَانِ\n6. For example: I help a friend with his homework.",
+   "conclusion": "Pass an invisible gift round the class. Each says \"hadiyya\" and the name of the next child; the receiver says \"shukran\". The last one gives it to the whole class.",
+   "assignment": "1. Write the new end in three sentences.\n2. Do one generous thing at home and draw it.\n3. Write the opposite: كَرِيمٌ ، صَغِيرٌ ، بَعِيدٌ\nAnswers:\n1. For example: أُرِيدُ بَقَرَةً، وَلَكَ بَقَرَتَانِ. أَنْتَ كَرِيمٌ. خُذْ بَقَرَةً هَدِيَّةً.‏\n3. بَخِيلٌ ، كَبِيرٌ ، قَرِيبٌ",
+   "id": "p4-arabic-2025-2-09",
+   "term": 2,
+   "week": 9,
+   "covers": [
+    "Story: the envious man and the miser"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Two doors, two ends",
+     "alt": "Door 1, the old end: the first man loses one cow, the second loses two, and both are sad. Door 2, the new end: both men are glad, and each has two new cows."
+    }
+   ]
+  },
+  {
+   "topic": "حِوَارٌ: يَوْمُ الرِّيَاضَةِ",
+   "subtopic": "Talking about an event: the sports day",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask a friend where he or she was yesterday\n2. tell an event in three Arabic sentences\n3. say who won and congratulate the winner\n4. report in the right order",
+   "materials": "Figure 1, a ribbon as a finishing line, a ball.",
+   "previous_knowledge": "Pupils know the words for first and second, \"congratulations\" and some past verbs from the stories, such as qāla and akhadha.",
+   "introduction": "Come in out of breath, wipe your forehead and sit down heavily. \"What a day yesterday! Ask me!\" Pupils ask in English: Where were you? What happened? Who was there? Write the three question words on the board: where, what, who. \"When people tell about an event, they answer these.\"",
+   "presentation": "Step 1: Words for the day. Say, act, repeat.\nyesterday, amsi: أَمْسِ\nsport, ar-riyāḍatu: الرِّيَاضَةُ\nthe playground, al-malʿabu: الْمَلْعَبُ\na race, sibāqun: سِبَاقٌ\nhe won, fāza: فَازَ\nshe won, fāzat: فَازَتْ\n\nStep 2: Asking about yesterday. To a boy and to a girl the endings differ.\nWhere were you yesterday? (to a boy) أَيْنَ كُنْتَ أَمْسِ؟\nWhere were you yesterday? (to a girl) أَيْنَ كُنْتِ أَمْسِ؟\nI was in the playground. كُنْتُ فِي الْمَلْعَبِ.‏\nThree small signs: kunta for a boy, kunti for a girl, kuntu for me.\n\nStep 3: Listen to the talk. Idris was ill and asks Ada. Read with two voices and ask, \"What event was it? Who won the race? What did the boys play?\"\nإِدْرِيسُ: أَيْنَ كُنْتِ أَمْسِ يَا آدَا؟\nآدَا: كُنْتُ فِي الْمَلْعَبِ. كَانَ يَوْمَ الرِّيَاضَةِ.‏\nإِدْرِيسُ: مَنْ فَازَ فِي السِّبَاقِ؟\nآدَا: فَازَتْ مَرْيَمُ!‏\nإِدْرِيسُ: وَمَاذَا لَعِبَ الْأَوْلَادُ؟\nآدَا: لَعِبُوا كُرَةَ الْقَدَمِ.‏\nإِدْرِيسُ: كَانَ يَوْمًا جَمِيلًا!‏\nlaʿibū means \"they played\"; kuratu l-qadam is football: you know qadam, the foot, from the king's story. kāna yawman jamīlan means \"it was a beautiful day\".\n\nStep 4: First, then, at the end. Draw Figure 1 with three pictures of the day. Pupils tell it in English with \"first, then, at the end\" and say the Arabic word for each picture: sibāq, kurat al-qadam, jāʾiza, a prize.\nجَائِزَةٌ\nTo the winner we say mubārak! with a handshake or a smile. To those who did not win we say, \"You ran well.\"\n\nStep 5: Our event. Pairs choose an event: a wedding, a market day, a visit, a feast. They prepare three sentences: where I was, what happened, how it was.\nكُنْتُ فِي السُّوقِ أَمْسِ. كَانَ يَوْمًا جَمِيلًا.‏\nFour pairs speak before the class.\n\nBoard summary:\nyesterday, amsi: أَمْسِ\na race, sibāqun: سِبَاقٌ\nfootball, kuratu l-qadami: كُرَةُ الْقَدَمِ\na prize, jāʾizatun: جَائِزَةٌ\nhe won, she won: فَازَ / فَازَتْ\nWhere were you yesterday? (to a boy, to a girl)\nأَيْنَ كُنْتَ أَمْسِ؟ / أَيْنَ كُنْتِ أَمْسِ؟\nI was in the playground.\nكُنْتُ فِي الْمَلْعَبِ.‏\nMaryam won.\nفَازَتْ مَرْيَمُ.‏\nIt was a beautiful day.\nكَانَ يَوْمًا جَمِيلًا.‏\nCongratulations! مُبَارَكٌ!‏\nWhen we tell about an event we say where, who and what, in the right order.\nWe also praise those who did not win.",
+   "evaluation": "1. What does amsi mean?\n2. Ask a boy in Arabic where he was yesterday.\n3. Who won the race in the talk? Answer in Arabic.\n4. What does this mean? كَانَ يَوْمًا جَمِيلًا.‏\n5. Say in Arabic: I was in the school.\n6. What do we say to a winner?\nAnswers:\n1. Yesterday\n2. أَيْنَ كُنْتَ أَمْسِ؟\n3. فَازَتْ مَرْيَمُ.‏\n4. It was a beautiful day.\n5. كُنْتُ فِي الْمَدْرَسَةِ.‏\n6. مُبَارَكٌ!‏",
+   "conclusion": "Hold the ribbon. Every row walks slowly through the finishing line and is cheered with \"mubārak!\" Nobody is last today. Wish the class a good holiday and say \"maʿa s-salāma\".",
+   "assignment": "1. Copy four lines of the talk and read them with somebody.\n2. Write two sentences about an event: where you were and how it was.\n3. Ask an adult about a great event in your town. Tell the class who was there and what happened.\nAnswers:\n2. For example: كُنْتُ فِي الْقَرْيَةِ أَمْسِ. كَانَ يَوْمًا جَمِيلًا.‏",
+   "id": "p4-arabic-2025-2-10",
+   "term": 2,
+   "week": 10,
+   "covers": [
+    "Conversation on events, with debate and quiz"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "The sports day",
+     "alt": "Three pictures, read from right to left, with Arabic words. 1 A race: a girl crosses the finishing line. 2 Football: two boys play. 3 A prize: the winner stands on a block and lifts a cup."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-2025-3-01",
+   "term": 3,
+   "week": 1,
+   "topic": "حِوَارٌ عِنْدَ بَائِعَةِ الْفَوَاكِهِ",
+   "subtopic": "A dialogue at the fruit stall",
+   "minutes": 40,
+   "covers": [
+    "Culture in dress, food and feasts"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four fruits in Arabic\n2. say what they want politely\n3. ask for the price\n4. play buyer and seller with pretend money",
+   "materials": "Fruits, pictures of them or paper fruits, paper money with Arabic figures, a table, Figure 1.",
+   "previous_knowledge": "Pupils can say \"min faḍlika\" and \"shukran\". They have heard names of fruits in Primary 2 and can count to ten in Arabic.",
+   "introduction": "Set up a small stall with paper fruits. Call like a market seller, but in a friendly voice: \"Tafaḍḍalū! Tafaḍḍalū! Come and see!\" Ask, \"What do you need to say when you want to buy something?\" (hello, I want ..., how much?, thank you)",
+   "presentation": "Step 1: Four fruits again. Hold them up. Who still knows the name? Then all repeat.\noranges, burtuqālun: بُرْتُقَالٌ\nbananas, mawzun: مَوْزٌ\nmango, mānjū: مَانْجُو\nwatermelon, biṭṭīkhun: بِطِّيخٌ\nThe word mawz stands for bananas in general. Mango keeps its foreign form in Arabic and has no \"un\" at the end.\n\nStep 2: I want. This is the most useful word at the stall.\nI want, urīdu: أُرِيدُ\nI want bananas, urīdu mawzan: أُرِيدُ مَوْزًا\nI want oranges, urīdu burtuqālan: أُرِيدُ بُرْتُقَالًا\nAfter \"I want\" the thing ends in -an. Pupils learn it as one piece. The price:\nHow much is it? kami th-thaman: كَمِ الثَّمَنُ؟\nnaira, nayrā: نَيْرَا\n\nStep 3: Listen to the talk. Draw Figure 1. Read with two voices. Ask in English, \"What does Musa buy? What does he not want? What is the price?\" The price is only a game; real prices are different.\nالْبَائِعَةُ: أَهْلًا وَسَهْلًا! مَاذَا تُرِيدُ؟\nمُوسَى: أُرِيدُ مَوْزًا مِنْ فَضْلِكِ.‏\nالْبَائِعَةُ: تَفَضَّلْ. هَلْ تُرِيدُ بُرْتُقَالًا؟\nمُوسَى: لَا، شُكْرًا. كَمِ الثَّمَنُ؟\nالْبَائِعَةُ: خَمْسُونَ نَيْرَا.‏\nمُوسَى: تَفَضَّلِي.‏\nالْبَائِعَةُ: شُكْرًا. مَعَ السَّلَامَةِ!‏\nkhamsūna nayrā is fifty naira; al-bāʾiʿa is a woman who sells. mādhā turīdu? means \"What do you want?\" to a boy or man. To a girl she says:\nمَاذَا تُرِيدِينَ؟\n\nStep 4: Read and act. The class repeats line by line. Then half is the seller, half is Musa. After that pairs read it and give and take a paper fruit at the right line.\n\nStep 5: Our market. Four stalls stand in the corners. Sellers write prices on paper: ١٠ ، ٢٠ ، ٣٠ ، ٤٠ ، ٥٠ . First read the prices with the class in Arabic:\nعَشَرَةٌ ، عِشْرُونَ ، ثَلَاثُونَ ، أَرْبَعُونَ ، خَمْسُونَ\nBuyers go round, greet, buy one fruit and pay with paper money. After five minutes they change. Say, \"A good seller and a good buyer are both polite and honest.\"\n\nBoard summary:\noranges, burtuqālun: بُرْتُقَالٌ\nbananas, mawzun: مَوْزٌ\nmango, mānjū: مَانْجُو\nwatermelon, biṭṭīkhun: بِطِّيخٌ\nWhat do you want? (to a boy):\nمَاذَا تُرِيدُ؟\nWhat do you want? (to a girl):\nمَاذَا تُرِيدِينَ؟\nI want bananas, please.\nأُرِيدُ مَوْزًا مِنْ فَضْلِكِ.‏\nHow much is it?\nكَمِ الثَّمَنُ؟\nFifty naira.\nخَمْسُونَ نَيْرَا.‏\nhere you are: تَفَضَّلْ / تَفَضَّلِي\nFirst we greet, then we say what we want. We pay, say thank you and count the change.\nWe wash fruit before we eat it. The prices in our game are not real.",
+   "evaluation": "1. What are bananas in Arabic?\n2. What does urīdu mean?\n3. Ask for the price in Arabic.\n4. What does Musa buy in the talk?\n5. Say in Arabic: I want oranges, please. (to a woman)\n6. Which price is this? عِشْرُونَ نَيْرَا\nAnswers:\n1. مَوْزٌ\n2. I want\n3. كَمِ الثَّمَنُ؟\n4. Bananas\n5. أُرِيدُ بُرْتُقَالًا مِنْ فَضْلِكِ.‏\n6. Twenty naira",
+   "conclusion": "Close the market. Every buyer holds up the fruit and says its Arabic name. The class puts all fruits of one kind into one basket.",
+   "assignment": "1. Copy the talk between Musa and the seller.\n2. Write what you want to buy: \"I want ...\" with two fruits.\n3. What does the seller say when you give the money?\nAnswers:\n2. For example: أُرِيدُ مَوْزًا وَبُرْتُقَالًا.‏\n3. شُكْرًا",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Musa buys bananas",
+     "alt": "Musa stands at a fruit stall and says in Arabic: I want bananas, please. The woman who sells stands behind the table with oranges, bananas and watermelon and answers: here you are."
+    }
+   ],
+   "from": "p4-arabic-2-05"
+  },
+  {
+   "topic": "نَصٌّ: الْعِيدُ فِي بَيْتِنَا",
+   "subtopic": "Reading a text: the feast in our house",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a text of eight sentences aloud\n2. say in the right order what happens on a feast day\n3. wish somebody a happy feast and answer a wish\n4. tell how their own feast is the same or different",
+   "materials": "The text on the board, Figure 1, coloured paper for a chain.",
+   "previous_knowledge": "Pupils know words for clothes and for food and can say \"I wear\" and \"I eat\".",
+   "introduction": "Hang a paper chain over the board and hum. \"Something is different today. My mother cooks since early morning. My shoes are polished. Somebody knocks. What day may it be?\" Accept every feast: Eid, Christmas, Easter, a festival of the town. \"Our text fits them all.\"",
+   "presentation": "Step 1: New words. Say, repeat, read.\na feast, ʿīdun: عِيدٌ\nnew, jadīdun: جَدِيدٌ\nshe cooks, taṭbukhu: تَطْبُخُ\nthe neighbours, al-jīrānu: الْجِيرَانُ\nthey visit us, yazūrūnanā: يَزُورُونَنَا\nwe give, nuʿṭī: نُعْطِي\nthe poor, al-fuqarāʾu: الْفُقَرَاءُ\n\nStep 2: Read silently, then listen. Pupils look one minute for words they know. Then read it twice.\nالْيَوْمُ عِيدٌ.‏\nأَلْبَسُ ثَوْبًا جَدِيدًا.‏\nأُمِّي تَطْبُخُ الْأَرُزَّ وَاللَّحْمَ.‏\nالْجِيرَانُ يَزُورُونَنَا.‏\nنَقُولُ لَهُمْ: عِيدٌ سَعِيدٌ!‏\nنَأْكُلُ مَعًا وَنَضْحَكُ.‏\nوَنُعْطِي الْفُقَرَاءَ الطَّعَامَ.‏\nأُحِبُّ الْعِيدَ.‏\n\nStep 3: Meaning. Today is a feast. I wear a new garment. My mother cooks rice and meat. The neighbours visit us. We say to them, \"Happy feast!\" We eat together and laugh. And we give food to the poor. I love the feast. Draw Figure 1; pupils show the sentence for each picture.\n\nStep 4: The wish and its answer. Another wish is said at every feast and at the new year. To a girl we say \"anti\".\nكُلُّ عَامٍ وَأَنْتَ بِخَيْرٍ!‏\nوَأَنْتَ بِخَيْرٍ!‏\nkullu ʿāmin wa anta bi-khayr: may you be well every year. The answer is \"and you too\". Pupils walk about for one minute and greet five children.\n\nStep 5: Same and different. Draw two rings that cross. Left: \"only at this feast\", right: \"only at that feast\", in the middle: \"at both\". Pupils tell about Eid and Christmas or about two feasts of the town. In the middle will stand: new clothes, good food, visitors, prayer, gifts. Say, \"Nobody has to celebrate the feast of another, but everybody may be glad with a neighbour.\"\n\nBoard summary:\nالْعِيدُ فِي بَيْتِنَا\nالْيَوْمُ عِيدٌ.‏\nأَلْبَسُ ثَوْبًا جَدِيدًا.‏\nأُمِّي تَطْبُخُ الْأَرُزَّ وَاللَّحْمَ.‏\nالْجِيرَانُ يَزُورُونَنَا.‏\nنَقُولُ لَهُمْ: عِيدٌ سَعِيدٌ!‏\nنَأْكُلُ مَعًا وَنَضْحَكُ.‏\nوَنُعْطِي الْفُقَرَاءَ الطَّعَامَ.‏\nأُحِبُّ الْعِيدَ.‏\nthe neighbours, al-jīrānu: الْجِيرَانُ\nthe poor, al-fuqarāʾu: الْفُقَرَاءُ\nshe cooks, taṭbukhu: تَطْبُخُ\nMay you be well every year! (to a boy)\nكُلُّ عَامٍ وَأَنْتَ بِخَيْرٍ!‏\nAnd you too!\nوَأَنْتَ بِخَيْرٍ!‏\nToday is a feast. I wear a new garment. My mother cooks rice and meat. The neighbours visit us. We eat together and laugh. We give food to the poor.",
+   "evaluation": "1. What does the mother cook? Answer in Arabic.\n2. Who visits the family?\n3. What does this sentence mean? أَلْبَسُ ثَوْبًا جَدِيدًا.‏\n4. What do the people in the text give to the poor?\n5. Say \"Happy feast!\" in Arabic.\n6. Ada hears the great wish from Musa. What does she answer him?\nAnswers:\n1. الْأَرُزَّ وَاللَّحْمَ\n2. The neighbours: الْجِيرَانُ\n3. I wear a new garment.\n4. Food: الطَّعَامَ\n5. عِيدٌ سَعِيدٌ!‏\n6. وَأَنْتَ بِخَيْرٍ!‏",
+   "conclusion": "Each pupil writes ʿīd saʿīd on a strip of coloured paper. The strips become a chain with all wishes of the class. It hangs over the board until the next feast.",
+   "assignment": "1. Read the text three times aloud.\n2. Write three sentences about a feast day in your home after the text.\n3. Ask an older person how the feast was celebrated long ago. Tell the class one thing.\nAnswers:\n2. For example: أَلْبَسُ قَمِيصًا جَدِيدًا. أُمِّي تَطْبُخُ السَّمَكَ. أُحِبُّ الْعِيدَ.‏",
+   "id": "p4-arabic-2025-3-02",
+   "term": 3,
+   "week": 2,
+   "covers": [
+    "Culture in dress, food and feasts"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "A feast day",
+     "alt": "Four pictures, read from right to left, each with a sentence of the text in Arabic. 1 I wear a new garment. 2 My mother cooks. 3 The neighbours visit us. 4 We eat together."
+    }
+   ]
+  },
+  {
+   "topic": "حِوَارٌ: ضَيْفٌ فِي بَيْتِنَا",
+   "subtopic": "A dialogue: a guest in our house",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. welcome a guest in Arabic and offer a seat and water\n2. thank the host and praise the food\n3. say a dialogue of seven lines with a partner\n4. describe how guests are honoured in their home",
+   "materials": "Figure 1, a chair or a mat, a cup, a plate with paper food.",
+   "previous_knowledge": "Pupils know the words for food and \"here you are\" and have read about visitors on a feast day.",
+   "introduction": "Knock on the board and whisper, \"A guest! Quick! What must be done?\" Pupils call: open, greet, bring a chair, bring water. Play the guest who stands outside in the sun while nobody comes. \"Was I glad to come?\"",
+   "presentation": "Step 1: Words for host and guest. Say them with movements.\na guest, ḍayfun: ضَيْفٌ\ncome in, please (to a man) tafaḍḍal: تَفَضَّلْ\nsit down! (to a man) ijlis: اِجْلِسْ\nsome water, māʾan: مَاءً\ndelicious, ladhīdhun: لَذِيذٌ\nhow are you? (to a man) kayfa ḥāluka? كَيْفَ حَالُكَ؟\n\nStep 2: Listen to the talk. Draw Figure 1. Uncle Sani visits. Yusuf opens the door. Read with two voices.\nسَانِي: السَّلَامُ عَلَيْكُمْ!‏\nيُوسُفُ: وَعَلَيْكُمُ السَّلَامُ! أَهْلًا وَسَهْلًا، تَفَضَّلْ!‏\nسَانِي: شُكْرًا. كَيْفَ حَالُكَ يَا يُوسُفُ؟\nيُوسُفُ: أَنَا بِخَيْرٍ. اِجْلِسْ مِنْ فَضْلِكَ. هَلْ تُرِيدُ مَاءً؟\nسَانِي: نَعَمْ، شُكْرًا.‏\nيُوسُفُ: وَهٰذَا أَرُزٌّ مَعَ الدَّجَاجِ. تَفَضَّلْ!‏\nسَانِي: الطَّعَامُ لَذِيذٌ جِدًّا!‏\nad-dajāj is chicken. In this talk Muslims greet each other with the greeting of peace. With \"marḥaban\" or \"ṣabāḥu l-khayr\" the talk fits every house.\n\nStep 3: Read and act. Repeat line by line. Then half of the class is the guest, half the host. After that pairs act with cup and plate. When a woman comes, we say tafaḍḍalī, ijlisī and hal turīdīna māʾan.\nهَلْ تُرِيدِينَ مَاءً؟\n\nStep 4: Customs of respect. Pupils tell and show how elders are greeted at home: some kneel or bow, some squat, some wait until the elder gives the hand, some use both hands. In some homes kola nuts are shared, in others dates or cold water come first. Say, \"The ways are different; the message is the same: we are glad that you have come.\"\n\nStep 5: Good guest, good host. Two groups collect rules. Host: greet at once, offer the best seat, ask what the guest may eat. Guest: take off dusty shoes if it is the custom, praise the food, do not stay too long. For children: we open the door to strangers only when an adult is there.\n\nBoard summary:\na guest, ḍayfun: ضَيْفٌ\nWelcome, come in!\nأَهْلًا وَسَهْلًا، تَفَضَّلْ!‏\nHow are you? I am well.\nكَيْفَ حَالُكَ؟ أَنَا بِخَيْرٍ.‏\nSit down, please.\nاِجْلِسْ مِنْ فَضْلِكَ.‏\nDo you want water? (to a man, to a woman)\nهَلْ تُرِيدُ مَاءً؟ / هَلْ تُرِيدِينَ مَاءً؟\nThis is rice with chicken.\nهٰذَا أَرُزٌّ مَعَ الدَّجَاجِ.‏\nThe food is very delicious!\nالطَّعَامُ لَذِيذٌ جِدًّا!‏\nTo honour a guest is a custom in all parts of Nigeria. We greet, offer a seat and water, and give a friendly word.\nWe open the door to strangers only with an adult.",
+   "evaluation": "1. What does ḍayf mean?\n2. Say to a man in Arabic: Sit down, please.\n3. What does Yusuf offer first, water or rice?\n4. What does this sentence mean? الطَّعَامُ لَذِيذٌ جِدًّا!‏\n5. How do you ask a woman if she wants water?\n6. Name one way in which elders are greeted in Nigeria.\nAnswers:\n1. A guest\n2. اِجْلِسْ مِنْ فَضْلِكَ.‏\n3. Water: مَاءً\n4. The food is very delicious!\n5. هَلْ تُرِيدِينَ مَاءً؟\n6. For example: some children kneel or bow.",
+   "conclusion": "Let a pupil go out and come in as the head teacher, a grandmother or a friend. The class stands, greets and offers a seat in Arabic.",
+   "assignment": "1. Copy the talk and read it with somebody.\n2. Welcome a visitor at home this week with one Arabic sentence and explain it.\n3. Put the lines in order: الطَّعَامُ لَذِيذٌ! / اِجْلِسْ. / أَهْلًا وَسَهْلًا!‏\nAnswers:\n3. أَهْلًا وَسَهْلًا! / اِجْلِسْ. / الطَّعَامُ لَذِيذٌ!‏",
+   "id": "p4-arabic-2025-3-03",
+   "term": 3,
+   "week": 3,
+   "covers": [
+    "Culture in dress, food and feasts"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Uncle Sani visits",
+     "alt": "Uncle Sani comes in by the door at the right and asks in Arabic: how are you? Yusuf opens his arms and says: welcome, please come in! Behind Yusuf a table with a bowl of rice and a glass of water is ready."
+    }
+   ]
+  },
+  {
+   "id": "p4-arabic-2025-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "نَصٌّ: رِحْلَةٌ إِلَى الْقَرْيَةِ",
+   "subtopic": "Reading a text: a journey to the village",
+   "minutes": 40,
+   "covers": [
+    "Conversation on family and environment"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a text of six sentences aloud\n2. tell who travels, where to and by what\n3. find the words with al- and say whether the l is spoken\n4. change the text for a journey of their own",
+   "materials": "Figure 1, the text on the board, a small bag.",
+   "previous_knowledge": "Pupils know the words for a house, a river, near and far, and \"I go\" from reading and talking.",
+   "introduction": "Put a comb, a towel and a small gift into a bag while pupils watch. Ask, \"What am I doing?\" (packing) \"For whom may the gift be?\" Say, \"Maryam has packed her bag too. Read where she is going.\"",
+   "presentation": "Step 1: New words. Say, repeat, read.\na journey, riḥlatun: رِحْلَةٌ\nthe village, al-qaryatu: الْقَرْيَةُ\nI travel, usāfiru: أُسَافِرُ\nwe travel, nusāfiru: نُسَافِرُ\nwith my mother, maʿa ummī: مَعَ أُمِّي\nmy grandmother, jaddatī: جَدَّتِي\nThe bus is al-ḥāfila, and sarīʿ means fast. A good wish for a traveller is \"riḥlatan saʿīda\", a happy journey.\n\nStep 2: Read silently, then listen. Pupils look at the text for a minute and search for words that they know. Then read it to them.\nأَنَا مَرْيَمُ.‏\nأُسَافِرُ إِلَى الْقَرْيَةِ مَعَ أُمِّي.‏\nنُسَافِرُ بِالْحَافِلَةِ.‏\nالْحَافِلَةُ كَبِيرَةٌ وَسَرِيعَةٌ.‏\nجَدَّتِي فِي الْقَرْيَةِ.‏\nأُحِبُّ الْقَرْيَةَ.‏\n\nStep 3: Read aloud. Read sentence by sentence with the class. Meaning: I am Maryam. I travel to the village with my mother. We travel by bus. The bus is big and fast. My grandmother is in the village. I love the village. Draw Figure 1 and let pupils show each sentence in it. Practise q and r in al-qarya.\n\nStep 4: Detectives. Give tasks: \"Find the words for I travel and we travel. What is different?\" (the first letter: u-, nu-) \"Find two words with al-. Is the l spoken or silent?\" (al-qarya, al-ḥāfila: spoken) \"Find the words with the round tā.\"\n\nStep 5: My journey. Pupils change three words and tell a partner their own journey, true or invented: name, place, vehicle.\nأُسَافِرُ إِلَى كَانُو مَعَ أَبِي.‏\nنُسَافِرُ بِالسَّيَّارَةِ.‏\nThree pupils read theirs to the class. The class answers with the good wish \"riḥlatan saʿīda!\"\n\nBoard summary:\nرِحْلَةٌ إِلَى الْقَرْيَةِ\nأَنَا مَرْيَمُ.‏\nأُسَافِرُ إِلَى الْقَرْيَةِ مَعَ أُمِّي.‏\nنُسَافِرُ بِالْحَافِلَةِ.‏\nالْحَافِلَةُ كَبِيرَةٌ وَسَرِيعَةٌ.‏\nجَدَّتِي فِي الْقَرْيَةِ.‏\nأُحِبُّ الْقَرْيَةَ.‏\nI am Maryam. I travel to the village with my mother. We travel by bus. The bus is big and fast.\nMy grandmother is in the village. I love the village.\na journey, riḥlatun: رِحْلَةٌ\nthe village, al-qaryatu: الْقَرْيَةُ\nI travel, usāfiru: أُسَافِرُ\nwe travel, nusāfiru: نُسَافِرُ\nmy grandmother, jaddatī: جَدَّتِي\nA child travels with an adult of the family.",
+   "evaluation": "1. Who travels in the text?\n2. With whom does she travel?\n3. How do they travel? Answer in Arabic.\n4. What does this sentence mean? جَدَّتِي فِي الْقَرْيَةِ.‏\n5. Read this sentence: أُحِبُّ الْقَرْيَةَ.‏\n6. What is the difference between usāfiru and nusāfiru?\nAnswers:\n1. Maryam\n2. With her mother\n3. بِالْحَافِلَةِ\n4. My grandmother is in the village.\n5. uḥibbu l-qaryata\n6. usāfiru means I travel, nusāfiru means we travel.",
+   "conclusion": "Read the text once more as a chain: each row reads one sentence. Then all wave to Maryam's bus and say, \"riḥlatan saʿīda!\"",
+   "assignment": "1. Read the text three times aloud.\n2. Copy the text in your best writing.\n3. Write two sentences about a journey of yours after the pattern of Step 5.\nAnswers:\n3. For example: أُسَافِرُ إِلَى أَبُوجَا مَعَ أُمِّي.‏\nنُسَافِرُ بِالسَّيَّارَةِ.‏",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Maryam travels to the village",
+     "alt": "A bus drives to the left. Maryam sits in it with her mother and says in Arabic: I travel to the village. At the left her grandmother waves beside a house and a tree of the village."
+    }
+   ],
+   "from": "p4-arabic-2-10"
+  },
+  {
+   "topic": "مُنَاظَرَةٌ: الْمَدِينَةُ أَمِ الْقَرْيَةُ؟",
+   "subtopic": "A little debate: the town or the village?",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say in Arabic which place they like and give a reason with \"because\"\n2. agree and disagree politely in Arabic\n3. take part in a debate with rules\n4. listen to the end and answer the reason of the other side",
+   "materials": "Figure 1, two cards with the words for town and village, a stone as \"speaking stone\".",
+   "previous_knowledge": "Pupils have read about a journey to the village and know \"I like\", near and far, big and beautiful.",
+   "introduction": "Draw a line on the floor. \"Here is the town, there is the village. Where would you like to live?\" Pupils stand on one side. Ask two of them, \"Why?\" Say, \"In a debate it is not the louder voice that wins, but the better reason.\"",
+   "presentation": "Step 1: Words of a debate. Say, repeat.\nthe town, al-madīnatu: الْمَدِينَةُ\nthe village, al-qaryatu: الْقَرْيَةُ\nbecause, li-anna: لِأَنَّ\nI agree (a boy, a girl), anā muwāfiqun, anā muwāfiqatun: أَنَا مُوَافِقٌ / أَنَا مُوَافِقَةٌ\nI do not agree, lā uwāfiqu: لَا أُوَافِقُ\n\nStep 2: Two sides. Draw Figure 1 and read the reasons. After li-anna the next noun ends in -a.\nأُحِبُّ الْقَرْيَةَ لِأَنَّ الْهَوَاءَ نَظِيفٌ.‏\nأُحِبُّ الْقَرْيَةَ لِأَنَّ الْحَيَاةَ هَادِئَةٌ.‏\nأُحِبُّ الْمَدِينَةَ لِأَنَّ الْمُسْتَشْفَى قَرِيبٌ.‏\nأُحِبُّ الْمَدِينَةَ لِأَنَّ السُّوقَ كَبِيرَةٌ.‏\nI like the village because the air is clean; because life is quiet. I like the town because the hospital is near; because the market is big. The class reads each side with its own voice.\n\nStep 3: The rules. Collect and write in English: only the child with the stone speaks; greet first; one reason at a time; no laughing at a speaker; after a reason the other side says \"anā muwāfiq\" or \"lā uwāfiqu\" and gives its own reason.\n\nStep 4: The debate. Two teams of four sit opposite each other. The others are judges. The stone goes to and fro. Every speaker begins with \"uḥibbu ...\". Reasons may be finished in English when the Arabic words are missing, but the first half is always Arabic. After eight turns the teams change sides and must now speak for the other place. Judges raise a hand for the best reason, not for the best friend.\n\nStep 5: What did we learn? Ask, \"Who has a new thought now? Which reason of the other side was good?\" Lead to the thought that town and village need each other: food comes from the village, many tools and medicines come through the town.\n\nBoard summary:\nbecause, li-anna: لِأَنَّ\nI like the village because the air is clean.\nأُحِبُّ الْقَرْيَةَ لِأَنَّ الْهَوَاءَ نَظِيفٌ.‏\nI like the town because the hospital is near.\nأُحِبُّ الْمَدِينَةَ لِأَنَّ الْمُسْتَشْفَى قَرِيبٌ.‏\nI agree. (a boy, a girl)\nأَنَا مُوَافِقٌ. / أَنَا مُوَافِقَةٌ.‏\nI do not agree.\nلَا أُوَافِقُ.‏\nRules: one speaks, the others listen. We greet, give one reason, and stay polite. We speak against a reason, never against a person.\nTown and village need each other.\nA good reason is stronger than a loud voice.",
+   "evaluation": "1. What does li-anna mean?\n2. Say in Arabic: I like the village.\n3. What does this sentence mean? أُحِبُّ الْمَدِينَةَ لِأَنَّ السُّوقَ كَبِيرَةٌ.‏\n4. A girl agrees. What does she say?\n5. How do you say that you do not agree?\n6. Name one rule of a good debate.\nAnswers:\n1. Because\n2. أُحِبُّ الْقَرْيَةَ.‏\n3. I like the town because the market is big.\n4. أَنَا مُوَافِقَةٌ.‏\n5. لَا أُوَافِقُ.‏\n6. For example: only one person speaks at a time.",
+   "conclusion": "Both teams stand up, bow to each other and say \"shukran\". Each says one good word about the other side.",
+   "assignment": "1. Write two sentences with \"uḥibbu ... li-anna ...\".\n2. Ask two people at home whether they like the town or the village more, and why.\n3. Draw two columns, town and village, and write or draw two good things in each.\nAnswers:\n1. For example: أُحِبُّ الْقَرْيَةَ لِأَنَّ النَّهْرَ قَرِيبٌ.‏",
+   "id": "p4-arabic-2025-3-05",
+   "term": 3,
+   "week": 5,
+   "covers": [
+    "Conversation on events, with debate and quiz"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Village and town",
+     "alt": "Two boxes. At the right the village with trees and a house and two reasons in Arabic: the air is clean, life is quiet. At the left the town with high houses and a hospital, marked H, and two reasons: the hospital is near, the market is big."
+    }
+   ]
+  },
+  {
+   "topic": "قِصَّةٌ: الْأَحْمَقُ وَالصَّبِيُّ",
+   "subtopic": "A story to hear: the fool and the boy",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. listen to a funny story and understand it\n2. name six words of the story in Arabic\n3. explain what the man did not see\n4. put four pictures of the story in the right order",
+   "materials": "A school bag with some books, two chairs as a donkey, Figure 1.",
+   "previous_knowledge": "Pupils know the words for a road, a king and a village and have told two stories in the right order.",
+   "introduction": "Sit on a chair, hold a heavy bag on your lap and groan. \"I do not put it on the floor, because the floor is so tired!\" Wait for the laughter. \"Is that kind to the floor? Does the floor notice?\" Say, \"A man in our story thinks just like this.\"",
+   "presentation": "Step 1: Words of the story. Say them with a movement.\na fool, a foolish man, aḥmaqu: أَحْمَقُ\na boy, ṣabiyyun: صَبِيٌّ\na donkey, ḥimārun: حِمَارٌ\na sack, kīsun: كِيسٌ\nheavy, thaqīlun: ثَقِيلٌ\nclever (a boy), dhakiyyun: ذَكِيٌّ\nWe use \"fool\" only for the man in the story, never for a child or a neighbour.\n\nStep 2: Listen. Tell it slowly and put in the Arabic words.\nAn aḥmaq bought a kīs of maize at the market. It was very thaqīl. He sat on his ḥimār and rode home. After a while the donkey breathed loudly. \"My poor ḥimār is tired,\" thought the man. \"I shall help him.\" He lifted the kīs from the donkey's back, laid it on his own shoulder, and stayed sitting on the donkey! \"Now he has less to carry,\" he said and was proud. At the edge of the village stood a ṣabiyy. He looked at the man, at the sack and at the donkey. \"Uncle,\" he said politely, \"who carries you?\" \"The donkey.\" \"And who carries the sack?\" \"I do!\" \"And who carries you with the sack?\" The man opened his mouth and shut it again. Then he climbed down, laughed at himself and said, \"You are dhakiyy!\" And all three walked home.\n\nStep 3: Play the riddle. One pupil sits on two chairs, the \"donkey\", and holds the bag. Ask the three questions of the boy again. Let pupils find the point: the whole load still rests on the donkey.\n\nStep 4: Pictures in order. Draw Figure 1 or hand out the four scenes. Groups lay them from right to left and tell one sentence for each, with one Arabic word in it.\n\nStep 5: Who was clever, and when? Ask, \"Was the boy rude? How did he show the mistake?\" (with questions) \"Was the man foolish to the end?\" (no: he listened, and laughed at himself) Write the sentence of the man; all repeat it.\nYou are a clever boy, anta ṣabiyyun dhakiyyun: أَنْتَ صَبِيٌّ ذَكِيٌّ.‏\n\nBoard summary:\nThe fool and the boy: الْأَحْمَقُ وَالصَّبِيُّ\na foolish man, aḥmaqu: أَحْمَقُ\na boy, ṣabiyyun: صَبِيٌّ\na donkey, ḥimārun: حِمَارٌ\na sack, kīsun: كِيسٌ\nheavy, thaqīlun: ثَقِيلٌ\nclever, dhakiyyun: ذَكِيٌّ\nThe story in four steps:\n1 A man rides home with a heavy sack.\n2 He wants to help the donkey and takes the sack on his shoulder.\n3 A boy asks him three questions.\n4 The man climbs down and walks.\nYou are a clever boy.\nأَنْتَ صَبِيٌّ ذَكِيٌّ.‏\nWe show a mistake with kind words. We call nobody a fool.",
+   "evaluation": "1. What is a donkey in Arabic?\n2. What does this word mean? ثَقِيلٌ\n3. Why did the man take the sack on his shoulder?\n4. Why did this not help the donkey?\n5. How did the boy show the mistake?\n6. What did the man do at the end?\nAnswers:\n1. حِمَارٌ\n2. Heavy\n3. He wanted to help the tired donkey.\n4. The donkey still carried the man and the sack.\n5. He asked polite questions.\n6. He climbed down, laughed at himself and walked.",
+   "conclusion": "Put the bag back on the floor and thank the floor for its work. Pupils leave with one word each: everybody says a word of the story at the door.",
+   "assignment": "1. Draw the story in four pictures, from right to left.\n2. Write the words for a donkey, a sack and a boy in Arabic.\n3. Tell the story at home and ask the boy's three questions.\nAnswers:\n2. حِمَارٌ ، كِيسٌ ، صَبِيٌّ",
+   "id": "p4-arabic-2025-3-06",
+   "term": 3,
+   "week": 6,
+   "covers": [
+    "Story: the fool and the boy"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "The fool and the boy in four pictures",
+     "alt": "Four pictures, read from right to left. 1 A man rides a donkey with a sack behind him. 2 He still rides, but holds the sack on his own shoulder; the donkey looks tired. 3 A boy stands before him and asks. 4 The man walks beside the boy, and the donkey carries only the sack."
+    }
+   ]
+  },
+  {
+   "topic": "نَصٌّ: الْأَحْمَقُ وَالصَّبِيُّ",
+   "subtopic": "Reading the story: the fool and the boy",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a story of seven short lines aloud\n2. say who speaks in each line\n3. answer questions on the text\n4. read a question and an answer with the right voice",
+   "materials": "The text on the board or on cardboard, Figure 1.",
+   "previous_knowledge": "Pupils have heard the story and know its six words.",
+   "introduction": "Whisper only three words: \"ḥimār ... kīs ... ṣabiyy\". Ask, \"Who can build the whole story from these three stones?\" Let one pupil begin and two others go on, in English.",
+   "presentation": "Step 1: Helping words. Read them with the class.\nhe rode, rakiba: رَكِبَ\nhe carried, ḥamala: حَمَلَ\nwhy? limādhā: لِمَاذَا\nyou carry, taḥmilu: تَحْمِلُ\nhe carries you, yaḥmiluka: يَحْمِلُكَ\ntired, mutʿabun: مُتْعَبٌ\nhe got down, nazala: نَزَلَ\n\nStep 2: Listen and follow. Read the text twice.\nرَكِبَ الرَّجُلُ الْحِمَارَ.‏\nوَحَمَلَ الْكِيسَ عَلَى كَتِفِهِ.‏\nقَالَ الصَّبِيُّ: لِمَاذَا تَحْمِلُ الْكِيسَ؟\nقَالَ الرَّجُلُ: الْحِمَارُ مُتْعَبٌ.‏\nقَالَ الصَّبِيُّ: الْحِمَارُ يَحْمِلُكَ وَيَحْمِلُ الْكِيسَ!‏\nنَزَلَ الرَّجُلُ وَضَحِكَ.‏\nقَالَ الرَّجُلُ: أَنْتَ صَبِيٌّ ذَكِيٌّ. شُكْرًا!‏\n\nStep 3: What does it say? The man rode the donkey. And he carried the sack on his shoulder. The boy said, \"Why do you carry the sack?\" The man said, \"The donkey is tired.\" The boy said, \"The donkey carries you and carries the sack!\" The man got down and laughed. The man said, \"You are a clever boy. Thank you!\" Draw Figure 1, which shows before and after; pupils find the lines for each side.\n\nStep 4: Voices. The boy's question goes up at the end, the man's answer is proud and slow. Then the boy is surprised, and at last the man laughs. Groups of three read: teller, man, boy. Listeners praise first and then give one tip.\n\nStep 5: Word workshop. Look at three words: taḥmilu, yaḥmilu, ḥamala. \"What do they have in common?\" (ḥ, m, l) ḥ-m-l has to do with carrying. Pupils remember maḥmūl, the phone that is carried. They look for the words for \"he got down\" and \"he rode\".\n\nBoard summary:\nالْأَحْمَقُ وَالصَّبِيُّ\nرَكِبَ الرَّجُلُ الْحِمَارَ.‏\nوَحَمَلَ الْكِيسَ عَلَى كَتِفِهِ.‏\nقَالَ الصَّبِيُّ: لِمَاذَا تَحْمِلُ الْكِيسَ؟\nقَالَ الرَّجُلُ: الْحِمَارُ مُتْعَبٌ.‏\nقَالَ الصَّبِيُّ: الْحِمَارُ يَحْمِلُكَ وَيَحْمِلُ الْكِيسَ!‏\nنَزَلَ الرَّجُلُ وَضَحِكَ.‏\nقَالَ الرَّجُلُ: أَنْتَ صَبِيٌّ ذَكِيٌّ. شُكْرًا!‏\nhe rode: رَكِبَ\nhe carried: حَمَلَ\nwhy? لِمَاذَا؟\ntired: مُتْعَبٌ\nhe got down: نَزَلَ\nhe laughed: ضَحِكَ\nThe man rode the donkey and carried the sack on his shoulder. The boy said: Why do you carry the sack? The donkey carries you and the sack! The man got down and laughed. You are a clever boy.",
+   "evaluation": "1. What did the man ride? Answer in Arabic.\n2. Where did he carry the sack?\n3. Who says \"limādhā\"?\n4. What does this sentence mean? الْحِمَارُ مُتْعَبٌ.‏\n5. What did the man do after the boy's words?\n6. Read this question with the right voice: لِمَاذَا تَحْمِلُ الْكِيسَ؟\nAnswers:\n1. الْحِمَارَ\n2. On his shoulder: عَلَى كَتِفِهِ\n3. The boy: الصَّبِيُّ\n4. The donkey is tired.\n5. He got down and laughed.\n6. The voice rises; the pupil stops with al-kīs.",
+   "conclusion": "Read the text as a chain. At \"ḍaḥika\" the whole class laughs with the man, in a friendly way, and stops when your hand closes.",
+   "assignment": "1. Read the text three times aloud.\n2. Copy what the boy says.\n3. Put the words in order: الْحِمَارَ ، الرَّجُلُ ، رَكِبَ\nAnswers:\n3. رَكِبَ الرَّجُلُ الْحِمَارَ.‏",
+   "id": "p4-arabic-2025-3-07",
+   "term": 3,
+   "week": 7,
+   "covers": [
+    "Story: the fool and the boy"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Before and after",
+     "alt": "Two pictures, read from right to left, with Arabic sentences. 1 The man sits on the donkey and carries the sack on his shoulder; the donkey is tired. 2 The man got down and laughed; the donkey carries only the sack."
+    }
+   ]
+  },
+  {
+   "topic": "لِمَاذَا؟",
+   "subtopic": "We ask and think: playing the fool and the boy",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask \"why?\" in Arabic and answer with \"because\"\n2. play the story with their own words\n3. tell the difference between a foolish and a clever deed\n4. correct a friend politely",
+   "materials": "Figure 1, bag and chairs as in the story, strips with questions.",
+   "previous_knowledge": "Pupils can read the story of the fool and the boy and know \"because\" from the debate.",
+   "introduction": "Do something foolish: try to write on the board with a spoon, read a book that you hold upside down, or knock at a door that stands wide open. Wait until a child asks \"Why?\" \"Thank you! This one word has helped many people. In Arabic it is limādhā.\"",
+   "presentation": "Step 1: Why and because. Ask and answer with the class.\nلِمَاذَا نَزَلَ الرَّجُلُ؟\nلِأَنَّ الْحِمَارَ مُتْعَبٌ.‏\nلِمَاذَا ضَحِكَ الرَّجُلُ؟\nلِأَنَّ الصَّبِيَّ ذَكِيٌّ.‏\nWhy did the man get down? Because the donkey is tired. Why did the man laugh? Because the boy is clever. After li-anna the noun ends in -a: al-ḥimāra, aṣ-ṣabiyya.\n\nStep 2: We play. Groups of four: the man, the boy, the donkey, a neighbour who watches. The neighbour may call one of these lines:\nالْكِيسُ ثَقِيلٌ!‏\nمِسْكِينٌ هٰذَا الْحِمَارُ!‏\nThe sack is heavy! Poor donkey! Practise for five minutes, then three groups play. The donkey is the secret hero and gets the loudest clap.\n\nStep 3: Clever or not? Draw Figure 1 with two small scenes. Pupils say what is foolish and what would be clever: a child looks for a lost coin under the lamp because it is bright there, though it fell in the dark; a child carries an umbrella closed in the rain so that it stays dry. Find one more example together.\n\nStep 4: A kind way. How can we tell a friend that something is wrong? Compare: \"You are stupid!\" and \"Look, shall we try it in this way?\" Practise three Arabic pieces:\nplease, look! min faḍlika, unẓur: مِنْ فَضْلِكَ، اُنْظُرْ!‏\nI have an idea: عِنْدِي فِكْرَةٌ.‏\nNow I know. Thank you! الْآنَ أَعْرِفُ. شُكْرًا!‏\nThe last line is a strong sentence, also for adults.\n\nStep 5: Everybody may ask. Pupils draw a strip with a question, for example \"Why does the moon change?\" or \"Why do we wash hands?\" They read it with \"limādhā\" at the beginning. Somebody answers, or the class says, \"We will find out.\" A question is never foolish.\n\nBoard summary:\nwhy? limādhā: لِمَاذَا؟\nbecause, li-anna: لِأَنَّ\nWhy did the man get down?\nلِمَاذَا نَزَلَ الرَّجُلُ؟\nBecause the donkey is tired.\nلِأَنَّ الْحِمَارَ مُتْعَبٌ.‏\nPoor donkey!\nمِسْكِينٌ هٰذَا الْحِمَارُ!‏\nI have an idea.\nعِنْدِي فِكْرَةٌ.‏\nNow I know. Thank you!\nالْآنَ أَعْرِفُ. شُكْرًا!‏\nWhat the story teaches:\nGood will needs thinking too.\nWe help with questions and kind words.\nIt is clever to listen, and to laugh at our own mistake.\nThe boy helped the man because he asked and did not laugh.",
+   "evaluation": "1. What does limādhā mean?\n2. Answer in Arabic: لِمَاذَا نَزَلَ الرَّجُلُ؟\n3. What does this sentence mean? الْكِيسُ ثَقِيلٌ!‏\n4. What do we say in Arabic when we have understood something new?\n5. Did the man want to harm the donkey?\n6. How do we correct a friend?\nAnswers:\n1. Why?\n2. لِأَنَّ الْحِمَارَ مُتْعَبٌ.‏\n3. The sack is heavy!\n4. الْآنَ أَعْرِفُ. شُكْرًا!‏\n5. No. He wanted to help, but he did not think it through.\n6. Politely, for example with a question or an idea",
+   "conclusion": "Each pupil asks the neighbour one \"limādhā\" question about the lesson and hears an answer with \"li-anna\" or in English. End with the sentence, \"al-āna aʿrifu!\"",
+   "assignment": "1. Write one question with limādhā and answer it with li-anna.\n2. Play the story at home with a pillow as the sack.\n3. Draw a foolish and a clever way to do the same thing.\nAnswers:\n1. For example: لِمَاذَا تُحِبُّ الْعِيدَ؟ لِأَنَّ الطَّعَامَ لَذِيذٌ.‏",
+   "id": "p4-arabic-2025-3-08",
+   "term": 3,
+   "week": 8,
+   "covers": [
+    "Story: the fool and the boy"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Foolish or clever?",
+     "alt": "Two pictures with the Arabic word for why. 1 A girl looks for a coin under a lamp, but the coin lies in the dark at the left. 2 A boy stands in the rain and holds his umbrella closed."
+    }
+   ]
+  },
+  {
+   "topic": "مُسَابَقَةٌ: سُؤَالٌ وَجَوَابٌ",
+   "subtopic": "A quiz: question and answer",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. understand and answer quiz questions in Arabic\n2. say in Arabic whether an answer is right or wrong\n3. ask two quiz questions of their own\n4. work in a team and keep the rules",
+   "materials": "Strips with questions, a tin as bell, bottle tops as points, Figure 1.",
+   "previous_knowledge": "Pupils know the words of the year: family, clothes, food, devices, computer and three stories.",
+   "introduction": "Ring the tin and call like a quiz master, \"Ladies and gentlemen!\" Ask at once, \"mā smuka?\" A pupil answers. \"One point! It was so easy. But the next questions will be harder.\" Make four teams with names of fruits.",
+   "presentation": "Step 1: Words of the quiz. Say, repeat.\na question, suʾālun: سُؤَالٌ\nan answer, jawābun: جَوَابٌ\nright, ṣaḥīḥun: صَحِيحٌ\nwrong, khaṭaʾun: خَطَأٌ\na point, nuqṭatun: نُقْطَةٌ\nwhat does ... mean? mā maʿnā: مَا مَعْنَى\nnuqṭa is also the word for a dot of a letter.\n\nStep 2: The rules. Draw Figure 1, the score table. The team that rings may answer after counting to three. One child speaks for the team, each time another one. After an answer the class calls ṣaḥīḥ or khaṭaʾ. If it is wrong, the next team may try. Nobody calls out.\n\nStep 3: First round: words. Read the questions.\nمَا مَعْنَى \"حِذَاءٌ\"؟\nمَا مَعْنَى \"الشَّاشَةُ\"؟\nمَا مَعْنَى \"بَخِيلٌ\"؟\nمَا مَعْنَى \"لَذِيذٌ\"؟\nAnswers: shoes; the screen; a miser; delicious. Each right answer is one point.\n\nStep 4: Second round: sentences and stories. Answers in Arabic count two points, answers in English one point.\nمَاذَا تَلْبَسُ فِي الْعِيدِ؟\nمَنْ قَالَ: قَدَمِي تُؤْلِمُنِي؟\nهَلِ الْحِمَارُ سَعِيدٌ فِي الْقِصَّةِ؟\nأَيْنَ الصُّورَةُ فِي الْحَاسُوبِ؟\nPossible answers: a garment or a shirt; the king; no, he is tired; on the screen.\n\nStep 5: Third round: our questions. Every team has four minutes to write two questions with man, mā, ayna or hal, and must know the answers. The teams ask each other. Good questions get a point too. Count the points aloud in Arabic.\n\nBoard summary:\na quiz, a competition, musābaqatun: مُسَابَقَةٌ\na question, suʾālun: سُؤَالٌ\nan answer, jawābun: جَوَابٌ\nright, ṣaḥīḥun: صَحِيحٌ\nwrong, khaṭaʾun: خَطَأٌ\na point, nuqṭatun: نُقْطَةٌ\nWhat does \"ladhīdh\" mean?\nمَا مَعْنَى \"لَذِيذٌ\"؟\nQuestion words:\nwho: مَنْ\nwhat: مَا / مَاذَا\nwhere: أَيْنَ\nyes or no: هَلْ\nWho said, \"My foot hurts\"?\nمَنْ قَالَ: قَدَمِي تُؤْلِمُنِي؟\nRules: ring first, one speaks, no calling out. We are glad with the winners and try again next time.\nThe whole team thinks, then one child answers.",
+   "evaluation": "1. What does jawāb mean?\n2. Say \"right\" and \"wrong\" in Arabic.\n3. Answer: مَا مَعْنَى \"بَخِيلٌ\"؟\n4. Answer in Arabic: مَنْ قَالَ: قَدَمِي تُؤْلِمُنِي؟\n5. Which word asks about a place?\n6. Write a quiz question in Arabic.\nAnswers:\n1. An answer\n2. صَحِيحٌ ، خَطَأٌ\n3. A miser\n4. الْمَلِكُ\n5. أَيْنَ\n6. For example: أَيْنَ الْبِئْرُ؟",
+   "conclusion": "Read out the points. The winners hear \"mubārak!\", and all teams give each other a hand. Ask, \"Which question taught you something?\" Keep the best questions in the tin for next year's class.",
+   "assignment": "1. Write two questions for a quiz about our three stories, with answers.\n2. Repeat the words of the lessons that were hard for you in the quiz.\n3. Match the question word with the answer: أَيْنَ ، مَنْ / the king, in the village\nAnswers:\n1. For example: مَنْ رَكِبَ الْحِمَارَ؟ الرَّجُلُ.‏\n3. أَيْنَ: in the village; مَنْ: the king",
+   "id": "p4-arabic-2025-3-09",
+   "term": 3,
+   "week": 9,
+   "covers": [
+    "Conversation on events, with debate and quiz"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "The score table",
+     "alt": "A table, read from right to left. Four teams have the names of fruits in Arabic: banana, orange, date, lemon. Below are empty boxes for round 1 words, round 2 stories, round 3 our own questions, and the points."
+    }
+   ]
+  },
+  {
+   "topic": "حَفْلُ فَصْلِنَا",
+   "subtopic": "Our class show: speaking at an event and looking back",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. open and close an event with Arabic words\n2. present one short piece of the year's work\n3. tell in two sentences how the event was\n4. name three things they have learnt in Arabic this year",
+   "materials": "Programme on the board, Figure 1, crown, cap, paper shoes and other things from the lessons, chairs for guests if some come.",
+   "previous_knowledge": "Pupils can read or play three stories, talk about family, food and clothes, and speak about an event.",
+   "introduction": "Walk to the front, bow and clear your throat. Say nothing. \"I am the announcer, but I have forgotten my words. What does a person say who opens a wedding, a feast or a school day?\" (welcome, who is here, what comes) \"We need such words, for today we have guests, real or invented.\"",
+   "presentation": "Step 1: The announcer. Learn the words in chorus, then two pupils take the office.\ndear guests! ayyuha ḍ-ḍuyūfu l-kirāmu: أَيُّهَا الضُّيُوفُ الْكِرَامُ!‏\nwelcome (to many), ahlan wa sahlan bikum: أَهْلًا وَسَهْلًا بِكُمْ!‏\nand now, wa l-āna: وَالْآنَ\nour thanks to you, shukran lakum: شُكْرًا لَكُمْ!‏\nḍuyūf means guests, more than two. We know one guest: ḍayf.\n\nStep 2: The programme. Read Figure 1 from top to bottom. Groups choose one part and get ten minutes: a family picture with the talk, a page of a story with voices, two talks at the kiosk or at the door, a little debate with two reasons, three quiz questions for the guests. Everyone has at least one sentence.\n\nStep 3: The show. The announcers call each group with \"wa l-āna\". Each has two minutes. The class claps after every part. If somebody forgets a line, the neighbour whispers it; then it is said again with a smile. Help the shy ones to speak in a chorus.\n\nStep 4: How was it? After the show pairs talk about the event, as we learnt with the sports day.\nكَيْفَ كَانَ الْحَفْلُ؟\nكَانَ الْحَفْلُ جَمِيلًا.‏\nHow was the show? The show was beautiful. Say also what could be better next time, for example louder voices.\n\nStep 5: We look back. Hang up words of the year: أُسْرَتِي ، طَعَامُنَا ، الْحَاسُوبُ ، الْمَلِكُ ، الْعِيدُ . Each pupil stands by one word, reads it and says what he or she still remembers. Write three things on the board that the class is proud of.\n\nBoard summary:\nOur class show: حَفْلُ فَصْلِنَا\nDear guests, welcome!\nأَيُّهَا الضُّيُوفُ الْكِرَامُ، أَهْلًا وَسَهْلًا بِكُمْ!‏\nAnd now ... وَالْآنَ\nHow was the show?\nكَيْفَ كَانَ الْحَفْلُ؟\nThe show was beautiful.\nكَانَ الْحَفْلُ جَمِيلًا.‏\nThank you all!\nشُكْرًا لَكُمْ!‏\nThis year we have learnt: to talk about our family, our home, clothes, food and feasts; to name the parts of the computer; to read three stories; to debate and to ask quiz questions.\nI am proud of: (write one thing)\nA good show needs speakers, listeners and helpers.",
+   "evaluation": "1. How do you welcome many guests in Arabic?\n2. What does wa l-āna mean?\n3. Ask in Arabic how the show was.\n4. What does this sentence mean? كَانَ الْحَفْلُ جَمِيلًا.‏\n5. Name the three stories of this year in English.\n6. Say one Arabic sentence that you have learnt this year.\nAnswers:\n1. أَهْلًا وَسَهْلًا بِكُمْ!‏\n2. And now\n3. كَيْفَ كَانَ الْحَفْلُ؟\n4. The show was beautiful.\n5. The king's shoe, the envious man and the miser, the fool and the boy\n6. Any correct sentence, for example: عِنْدِي فِكْرَةٌ.‏",
+   "conclusion": "The announcers close the show with \"shukran lakum\" and \"maʿa s-salāma\". Everybody takes one piece of good work home. Wish the class a happy holiday.",
+   "assignment": "1. Tell your family in two Arabic sentences about the show.\n2. Read one of the three stories aloud every week of the holiday.\n3. Choose five words of the year and draw a small picture dictionary.\nAnswers:\n1. For example: كَانَ الْحَفْلُ جَمِيلًا. قَرَأْتُ قِصَّةَ الْمَلِكِ.‏",
+   "id": "p4-arabic-2025-3-10",
+   "term": 3,
+   "week": 10,
+   "covers": [
+    "Conversation on events, with debate and quiz"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "The programme of the class show",
+     "alt": "A programme with the Arabic title our class show and five parts, each with a small picture: 1 my family, 2 the story of the king, 3 a guest in our house, 4 town or village, 5 question and answer."
+    }
+   ]
+  }
+ ]
+}

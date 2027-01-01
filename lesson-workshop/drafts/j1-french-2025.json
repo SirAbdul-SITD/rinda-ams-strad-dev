@@ -1,0 +1,763 @@
+{
+ "level": "JSS 1",
+ "subject": "French",
+ "names": [
+  "French",
+  "French Language",
+  "Français"
+ ],
+ "curriculum": "2025",
+ "notes": [
+  {
+   "id": "j1-french-2025-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Saluer et prendre congé",
+   "subtopic": "Greeting people and saying goodbye in French",
+   "minutes": 40,
+   "covers": [
+    "Se présenter et présenter ses amis"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. greet a friend and an older person in French at the right time of the day\n2. ask and answer \"How are you?\" in at least two ways\n3. say goodbye in three ways\n4. act a short dialogue of greeting with a partner",
+   "materials": "Chalkboard, Figure 1 copied on the board, name cards for the dialogue (paper and marker).",
+   "previous_knowledge": "Students greet people in English and in their mother tongue and know that older people are greeted with respect.",
+   "introduction": "Walk in and say with a smile, \"Bonjour, la classe !\" Wave or nod to three students and say \"Bonjour !\" to each one. Then ask in English, \"What do you think I said? How do we greet in Yoruba, Hausa, Igbo or your own language in the morning?\" Tell the class that French is spoken in the countries around Nigeria, and that every talk there begins with a greeting.",
+   "presentation": "Step 1: Bonjour and bonsoir. Say each word three times slowly. The class repeats, then the rows, then single students. Bonjour (roughly bon-zhoor) = good morning, good day. It is used from morning until late afternoon. Bonsoir (roughly bon-swar) = good evening. The n in \"bon\" is not said with the tongue; the sound goes through the nose. Draw Figure 1 on the board. Point to the sun, then to the moon, and let the class say the right greeting.\n\nStep 2: Friend or older person. To a friend we may also say Salut ! (hi). To an adult we say Bonjour with a title: Monsieur (sir, Mr), Madame (madam, Mrs), Mademoiselle (miss). Example: Bonjour, Madame ! Bonjour, Monsieur Bello ! Say clearly: we never say \"Salut\" to a teacher, a parent or a chief. Call out names of people (your friend Musa, the principal, a trader, your sister). Students answer with \"Salut !\" or \"Bonjour, Monsieur / Madame !\".\n\nStep 3: How are you? Teach the two questions.\nTo a friend: Comment vas-tu ? or Ça va ? To an adult or to many people: Comment allez-vous ?\nAnswers: Je vais bien, merci. (I am fine, thank you.) Ça va bien, merci. Pas mal. (Not bad.) Ça ne va pas. (I am not well.) To ask back: Et toi ? (friend) Et vous ? (adult).\nExplain: tu = you, one person you know well; vous = you, an adult, a stranger or more than one person. Our languages also have a respectful \"you\", for example Yoruba: o and ẹ.\n\nStep 4: Saying goodbye. Au revoir = goodbye. À demain = see you tomorrow. À bientôt = see you soon. Bonne nuit = good night, only when somebody goes to bed. Wave your hand and say each one; the class answers.\n\nStep 5: Dialogue in pairs. Read the dialogue twice, with two voices. Then students act it in pairs, first with the board, then without.\nAda : Salut, Musa ! Ça va ?\nMusa : Ça va bien, merci. Et toi ?\nAda : Pas mal, merci.\nMusa : Au revoir, Ada !\nAda : À demain, Musa !\nLet four pairs act in front. Then one student plays the principal: the friend's words must change to \"Bonjour, Monsieur. Comment allez-vous ?\"\n\nBoard summary:\nSaluer (to greet)\nBonjour = good morning, good day; Bonsoir = good evening; Salut = hi (to friends only)\nMonsieur = sir, Mr; Madame = madam, Mrs; Mademoiselle = miss\nComment vas-tu ? / Ça va ? = How are you? (friend)\nComment allez-vous ? = How are you? (adult, or many people)\nJe vais bien, merci. = I am fine, thank you.\nPas mal. = Not bad. Et toi ? / Et vous ? = And you?\nPrendre congé (to say goodbye)\nAu revoir = goodbye; À demain = see you tomorrow; À bientôt = see you soon\nBonne nuit = good night (at bedtime)\ntu = you (friend); vous = you (adult, or many people)",
+   "evaluation": "1. It is 9 o'clock in the morning. Greet your teacher, Mrs Okon, in French.\n2. It is 8 o'clock in the evening. Greet a neighbour, Mr Bello.\n3. Which question do you ask an adult: \"Comment vas-tu ?\" or \"Comment allez-vous ?\"\n4. Answer in French: Ça va ?\n5. Say in French: See you tomorrow.\n6. What is wrong here? A student says to the principal: \"Salut !\"\nAnswers:\n1. Bonjour, Madame Okon !\n2. Bonsoir, Monsieur Bello !\n3. Comment allez-vous ?\n4. Ça va bien, merci. / Pas mal, merci.\n5. À demain !\n6. \"Salut\" is only for friends. The student should say \"Bonjour, Monsieur\" or \"Bonjour, Madame\".",
+   "conclusion": "Stand at the door. Every student who goes out, or every row, says goodbye in French with a different word. Remind the class to greet you in French at the start of every French lesson from now on.",
+   "assignment": "1. Copy the board summary neatly, with all the accents.\n2. Write in French: (a) Good evening, madam. (b) I am fine, thank you. (c) See you soon.\n3. Teach three French greetings to somebody at home and use them in the evening.\nAnswers:\n2. (a) Bonsoir, Madame. (b) Je vais bien, merci. (c) À bientôt.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Bonjour ou bonsoir ?",
+     "alt": "Two pictures of a girl and a boy who greet each other. On the left the sun shines and both say Bonjour. On the right there are the moon and stars and both say Bonsoir."
+    }
+   ],
+   "same": "j1-french-1-01"
+  },
+  {
+   "id": "j1-french-2025-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "L'alphabet français",
+   "subtopic": "The French alphabet, the accents and spelling a name",
+   "minutes": 40,
+   "covers": [
+    "Alphabet and numbers 0 to 100"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say the 26 letters of the French alphabet\n2. name the letters that sound very different from English\n3. recognise and write the accents and the cedilla\n4. spell their own name in French",
+   "materials": "Chalkboard, Figure 1 copied on a big sheet of paper, small cards with letters.",
+   "previous_knowledge": "Students know the 26 letters in English and can greet in French.",
+   "introduction": "Write three abbreviations on the board that the students know: PDF, USB, JSS. Let them read these in English. Then read them in French: \"pé dé effe\", \"u esse bé\", \"ji esse esse\". Ask, \"The letters are the same. What has changed?\" (their names)",
+   "presentation": "Step 1: Hear the letters. Draw Figure 1. It shows each letter and its French name. Point and say the letters in groups of five; the class repeats. Explain the letter e: its name is said with round lips, like the vowel in \"the\". Do not rush: three slow rounds are better than one fast one.\n\nStep 2: The difficult letters. Write these on a side of the board and drill them, because they confuse English speakers:\nE (e) and I (i): the French I sounds like English \"E\".\nG (gé) and J (ji): the French G begins like the s in \"pleasure\" and ends with é; J has the same first sound and ends with i.\nH (ache): it has a name but it is silent in words.\nQ (ku) and U (u): round your lips to say \"oo\", but try to say \"ee\". That is the French u.\nW (double vé) and Y (i grec) have long names.\nGame: say a letter in French; students write it in the air.\n\nStep 3: The accents. French letters can wear small signs. They are part of the spelling. A word without its accent is wrong.\né = accent aigu: école (school)\nè, à, ù = accent grave: mère (mother), là (there), où (where)\nê, â, î, ô, û = accent circonflexe: fête (feast), hôpital (hospital)\në, ï = tréma: Noël (Christmas)\nç = cédille: français, garçon (boy). It gives c the sound of s.\nStudents copy the words and put a circle round every sign.\n\nStep 4: Spell a name. Teach the question: Comment ça s'écrit ? (How is it spelt?) Model it with a student:\nTeacher : Comment ça s'écrit, Amina ?\nAmina : A, M, I, N, A.\nTeach also: deux \"l\" = double l; e accent aigu = é. Then in pairs students ask each other. Walk round and help with E, I, G and J.\n\nStep 5: Dictation of letters. Dictate slowly in French: K, A, N, O (Kano); J, O, S (Jos); E, N, U, G, U (Enugu). Students write the letters and read the name of the town. Two students then dictate their own towns.\n\nBoard summary:\nL'alphabet : a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z (26 letters)\nSix vowels: a, e, i, o, u, y\nTake care: e is not i; g = gé, j = ji; h is silent in words\nLes accents\né accent aigu : école = school\nè accent grave : mère = mother\nê accent circonflexe : fête = feast\në tréma : Noël = Christmas\nç cédille : garçon = boy\nComment ça s'écrit ? = How is it spelt?",
+   "evaluation": "1. How many letters has the French alphabet?\n2. Which letter is called \"ji\", and which one is called \"gé\"?\n3. Name the accent in \"école\".\n4. Copy and put in the missing sign: garcon, mere, Noel.\n5. Listen and write the town. (Teacher spells in French: J, O, S.)\n6. Spell your own first name aloud in French.\nAnswers:\n1. 26\n2. ji = J; gé = G\n3. accent aigu\n4. garçon, mère, Noël\n5. Jos\n6. Listen above all for E, I, G, J and U.",
+   "conclusion": "Sing or clap the alphabet once together, two letters to a clap. Ask which letter was the hardest and repeat that letter three times.",
+   "assignment": "1. Copy the 26 letters with their French names from Figure 1.\n2. Find in this lesson one word with each of these: é, è, ê, ç.\n3. Practise spelling the names of three members of your family aloud in French.\nAnswers:\n2. é: école; è: mère; ê: fête; ç: français or garçon.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "L'alphabet français avec le nom des lettres",
+     "alt": "A chart of the 26 letters, five in a row, with the French name under each letter, for example B bé, G gé, H ache, J ji, W double vé, Y i grec. The six vowels stand in thick coloured boxes."
+    }
+   ],
+   "same": "j1-french-1-02"
+  },
+  {
+   "id": "j1-french-2025-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Les sons du français",
+   "subtopic": "French sounds: u and ou, é and è, nasal vowels and silent letters",
+   "minutes": 40,
+   "covers": [
+    "Alphabet and numbers 0 to 100"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say the sounds u and ou differently\n2. read words with é, è, eau, au, oi and the nasal vowels\n3. leave out the silent letters at the end of words\n4. read ten simple words aloud correctly",
+   "materials": "Chalkboard, a small mirror or the hand in front of the mouth, word cards made of paper.",
+   "previous_knowledge": "Students can say the French alphabet and know the accents.",
+   "introduction": "Write \"Paris\" on the board and ask a student to read it. Then say it in French without the s: \"Pari\". Ask, \"Which letter did I throw away?\" Tell the class that French words often keep a silent letter at the end, and that today they will learn how to read French with a French ear.",
+   "presentation": "Step 1: The sounds u and ou. ou is like \"oo\" in food: vous, jour (day), rouge (red). For u, say a long \"ee\", keep the tongue there and make the lips round as if to whistle: tu, salut, une, rue (street). Say tu and tout (all), rue and roue (wheel). Students raise the right hand when they hear ou and the left hand when they hear u.\n\nStep 2: é and è. é is said with a smile and nearly closed teeth, a little like the \"ay\" in day but short: école, bébé, café. è and ê are more open, like the \"e\" in bed: mère, père (father), fête. The ending -er in verbs is said like é: parler (to speak).\n\nStep 3: Letters that work as a team. Write the teams and read the examples:\nau, eau = o: au revoir, eau (water), tableau (board)\noi = wa: moi (me), bonsoir, trois (three)\nai = è: français, maison (house)\nch = sh: chat (cat), chaise (chair)\ngn = ny: montagne (mountain)\nqu = k: qui (who), quatre (four)\nill often = y: famille, fille (girl)\n\nStep 4: The nose vowels. When n or m follows a vowel in the same syllable, the air goes through the nose and the n is not said by itself. Pinch your nose lightly: if the sound changes, it is a nasal vowel.\nan, en : dans (in), enfant (child)\non : bonjour, non (no)\nin, ain : matin (morning), pain (bread)\nun : un (a, one), lundi (Monday)\nSay each pair of words; the class repeats in rows.\n\nStep 5: Silent letters. At the end of a word, d, p, s, t, x and z are usually silent: grand, beaucoup, vous, salut, deux, chez. A final e without accent is silent, but it makes us say the consonant before it: petit (t silent), petite (t heard). The letter h is silent: homme (man). Sometimes a silent letter wakes up before a vowel and joins the next word: les enfants (roughly lay-zan-fan). This is called la liaison.\nReading race: each row reads one line of words from the board. The class listens and corrects.\n\nBoard summary:\nLes sons du français\nu : tu, rue; ou : vous, jour\né : école; è, ê : mère, fête\nau, eau = o : eau (water)\noi = wa : moi (me)\nai = è : maison (house)\nch = sh : chat (cat)\ngn = ny : montagne (mountain)\nqu = k : qui (who)\nNasal vowels: an, en (enfant); on (bonjour); in, ain (matin, pain); un (lundi)\nFinal d, p, s, t, x, z are usually silent: salut, vous, deux\nFinal e is silent, but the consonant before it is heard: petit, petite\nLiaison: les enfants, the s is said like z",
+   "evaluation": "1. Which word has the sound \"ou\": tu or vous?\n2. Which letters are silent in \"salut\", \"deux\" and \"grand\"?\n3. How do we say \"oi\" in French?\n4. Which two words have a nasal vowel: pain, chat, enfant, école?\n5. Read aloud: maison, tableau, famille, trois.\n6. What is the difference in sound between \"petit\" and \"petite\"?\nAnswers:\n1. vous\n2. t in salut, x in deux, d in grand\n3. Like \"wa\".\n4. pain, enfant\n5. Listen for ai = è, eau = o, ill = y, oi = wa with silent s.\n6. In petit the last t is silent; in petite the t is heard.",
+   "conclusion": "Say this line and let the class repeat it faster and faster: \"Salut, tu vas où ? Je vais chez nous !\" (Hi, where are you going? I am going home!) Praise good lips and noses, not only good memory.",
+   "assignment": "1. Write two words from the lesson for each team of letters: oi, eau, ch, on.\n2. Copy these words and underline the silent last letters: vous, petit, trois, beaucoup, salut.\n3. Read the words of the board summary aloud five times at home.\nAnswers:\n1. Examples: moi, trois; eau, tableau; chat, chaise; bonjour, non.\n2. vous: s; petit: t; trois: s; beaucoup: p; salut: t",
+   "same": "j1-french-1-03"
+  },
+  {
+   "id": "j1-french-2025-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Se présenter",
+   "subtopic": "Introducing oneself: name, tu and vous, enchanté",
+   "minutes": 40,
+   "covers": [
+    "Se présenter et présenter ses amis"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say their name in French\n2. ask a friend and an adult for their name\n3. say that they are pleased to meet somebody\n4. present a friend with \"Il s'appelle\" or \"Elle s'appelle\"",
+   "materials": "Chalkboard, strips of paper for name cards, a soft ball or a rolled piece of paper.",
+   "previous_knowledge": "Students can greet, say goodbye and use tu and vous.",
+   "introduction": "Throw the paper ball to a student and say, \"Bonjour ! Je m'appelle Madame Okon. Et toi ?\" (Use your own name.) The student who catches it says only his or her name. After four throws ask, \"Which words came before my name?\" Write \"Je m'appelle\" on the board.",
+   "presentation": "Step 1: My name. Je m'appelle Chidi. = My name is Chidi. (word for word: I call myself Chidi.) The -e at the end of \"appelle\" is silent. Students write their name card and hold it up: Je m'appelle ... Go through three rows quickly.\n\nStep 2: Ask for a name.\nTo a friend: Comment tu t'appelles ? or Comment t'appelles-tu ? = What is your name?\nTo an adult: Comment vous appelez-vous ? = What is your name, please?\nAnswer: Je m'appelle ... or Moi, c'est ... (I am ..., used among friends).\nAfter the answer, be polite: Enchanté ! says a boy or a man, Enchantée ! writes a girl or a woman. The sound is the same; only the spelling changes. It means \"Pleased to meet you\".\n\nStep 3: Introduce a friend. For a boy: Il s'appelle Tunde. (His name is Tunde.) For a girl: Elle s'appelle Zainab. (Her name is Zainab.) We can also say: Voici mon ami Tunde. (Here is my friend Tunde.) Voici mon amie Zainab. The word ami takes an e for a girl. il = he; elle = she.\nPoint to students; the class says \"Il s'appelle ...\" or \"Elle s'appelle ...\".\n\nStep 4: The dialogue. Read it with two voices, line by line. Ask what each line means. Then students act it in groups of three with their own names.\nZainab : Bonjour ! Comment tu t'appelles ?\nEfe : Bonjour ! Je m'appelle Efe. Et toi ?\nZainab : Je m'appelle Zainab. Voici mon ami. Il s'appelle Tunde.\nEfe : Enchanté, Tunde !\nTunde : Enchanté ! À bientôt !\n\nStep 5: The polite form. Now you play a visitor. A student asks you: \"Bonjour, Madame. Comment vous appelez-vous ?\" Answer, and ask back with \"Et toi ?\" Let three students play the visitor. If somebody uses \"tu\" to the visitor, the class says \"vous !\" together.\n\nBoard summary:\nSe présenter (to introduce oneself)\nComment tu t'appelles ? = What is your name? (friend)\nComment vous appelez-vous ? = What is your name? (adult)\nje m'appelle = my name is\ntu t'appelles = your name is\nil s'appelle = his name is\nelle s'appelle = her name is\nvous vous appelez = your name is (polite)\nVoici mon ami Tunde. = Here is my friend Tunde.\nVoici mon amie Zainab. = Here is my friend Zainab.\nEnchanté (written by a boy) / Enchantée (written by a girl) = Pleased to meet you",
+   "evaluation": "1. Say your name in French in a full sentence.\n2. Ask a new classmate for his or her name.\n3. Ask an old man for his name.\n4. Complete: Voici mon amie. ... s'appelle Ngozi.\n5. Complete: Je ... appelle Musa.\n6. How does a girl write \"Pleased to meet you\"?\nAnswers:\n1. Je m'appelle ... (own name)\n2. Comment tu t'appelles ? / Comment t'appelles-tu ?\n3. Comment vous appelez-vous ?\n4. Elle\n5. m'\n6. Enchantée",
+   "conclusion": "Chain round the class: \"Je m'appelle Ada. Il s'appelle Musa.\" Each student says his or her own name and the name of the neighbour. Correct il and elle kindly.",
+   "assignment": "1. Write a dialogue of five lines between you and a new student. Greet, ask the name, answer, say you are pleased and say goodbye.\n2. Put in il or elle: (a) ... s'appelle Bola (a girl). (b) ... s'appelle Ibrahim (a boy).\n3. Translate: Her name is Amina. My name is Efe.\nAnswers:\n1. Example: Bonjour ! Comment tu t'appelles ? / Je m'appelle Ada. Et toi ? / Je m'appelle Chidi. Enchanté ! / Enchantée ! À demain, Chidi. / Au revoir, Ada.\n2. (a) Elle (b) Il\n3. Elle s'appelle Amina. Je m'appelle Efe.",
+   "same": "j1-french-1-04"
+  },
+  {
+   "id": "j1-french-2025-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Les nombres de 0 à 20",
+   "subtopic": "Counting from 0 to 20 and doing small sums in French",
+   "minutes": 40,
+   "covers": [
+    "Alphabet and numbers 0 to 100"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. count from 0 to 20 in French\n2. write the numbers in words\n3. ask \"How many?\" with \"Combien de\"\n4. say small additions and subtractions in French",
+   "materials": "Chalkboard, twenty bottle tops or small stones, number cards from 0 to 20.",
+   "previous_knowledge": "Students can say the sounds oi, eu, un and qu.",
+   "introduction": "Drop five bottle tops one by one into a cup. Students count the sounds silently and show the number with their fingers. Say, \"Cinq !\" Drop two more and say, \"Sept !\" Ask, \"What was I doing?\" Say that after this lesson they can give their age, their telephone number and a price.",
+   "presentation": "Step 1: From 0 to 10. Hold up fingers and say, the class repeats:\n0 zéro, 1 un, 2 deux, 3 trois, 4 quatre, 5 cinq, 6 six, 7 sept, 8 huit, 9 neuf, 10 dix.\nHelp with the sounds: in deux and trois the last letter is silent. In sept the p is silent and the t is heard. In huit the h is silent and the t is heard. Six and dix, said alone, end with the sound of s.\nCount forwards, then backwards from 10 like a rocket.\n\nStep 2: From 11 to 20.\n11 onze, 12 douze, 13 treize, 14 quatorze, 15 quinze, 16 seize, 17 dix-sept, 18 dix-huit, 19 dix-neuf, 20 vingt.\nShow the pattern: 11 to 16 end with -ze. From 17 to 19 French says ten-seven, ten-eight, ten-nine. In vingt, g and t are silent: it sounds like \"vin\".\nClap game: the class counts to 20; at 5, 10, 15 and 20 they clap and do not speak. The student who speaks starts again.\n\nStep 3: How many? Put four stones on the table. Ask: Combien de pierres ? (How many stones?) Answer: Quatre pierres. After \"combien\" we use de; before a vowel it becomes d': Combien d'élèves ? (How many pupils?) Ask about books, pens, windows. Students answer with a number and may use the English noun for now.\nWith a feminine word 1 is une: une pierre (one stone). The other numbers do not change.\n\nStep 4: Small sums. Teach three words: plus (+, here the s is heard), moins (−), font (make, =).\nTrois plus quatre font sept. 3 + 4 = 7\nDix plus six font seize. 10 + 6 = 16\nVingt moins cinq font quinze. 20 − 5 = 15\nDix-huit moins neuf font neuf. 18 − 9 = 9\nSay two new sums; students write only the answer in words.\n\nStep 5: Telephone numbers. In class we read a number figure by figure: 0803 = zéro, huit, zéro, trois. Invent a number, not a real one, and dictate it. Then students dictate an invented number to a partner. Nobody has to tell a private number.\n\nBoard summary:\n0 zéro, 1 un / une, 2 deux, 3 trois, 4 quatre, 5 cinq\n6 six, 7 sept, 8 huit, 9 neuf, 10 dix\n11 onze, 12 douze, 13 treize, 14 quatorze, 15 quinze, 16 seize\n17 dix-sept, 18 dix-huit, 19 dix-neuf, 20 vingt\nCombien de ... ? = How many ... ? Combien d'élèves ? = How many pupils?\nplus = +; moins = −; font = make (=)\nTrois plus quatre font sept. (3 + 4 = 7)\nVingt moins cinq font quinze. (20 − 5 = 15)\n17, 18 and 19 are written with a hyphen.",
+   "evaluation": "1. Write in words: 4, 11, 15.\n2. Write in figures: douze, seize, dix-neuf.\n3. What comes next? huit, neuf, dix, ...\n4. Say in French: 7 + 6 = 13.\n5. Give the answer in French words: Vingt moins trois font ...\n6. How do you ask \"How many pupils?\" in French?\nAnswers:\n1. quatre, onze, quinze\n2. 12, 16, 19\n3. onze\n4. Sept plus six font treize.\n5. dix-sept\n6. Combien d'élèves ?",
+   "conclusion": "Play \"Loto\": students write any four numbers between 0 and 20 in figures. Call numbers in French. The first student with all four calls \"Loto !\" and reads them back in French.",
+   "assignment": "1. Write the numbers from 11 to 20 in words.\n2. Give the answers in French words: (a) 5 + 9 (b) 20 − 4 (c) 6 + 12 (d) 17 − 7\n3. Count aloud in French ten things in your house, for example chairs, plates or steps.\nAnswers:\n2. (a) quatorze (b) seize (c) dix-huit (d) dix",
+   "same": "j1-french-1-05"
+  },
+  {
+   "id": "j1-french-2025-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Dans la salle de classe",
+   "subtopic": "In the classroom: objects, un / une / des and classroom orders",
+   "minutes": 40,
+   "covers": [
+    "L'écriture des phrases courtes"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name ten things in the classroom in French\n2. use un, une and des correctly with these words\n3. ask and answer \"Qu'est-ce que c'est ?\"\n4. carry out six classroom orders given in French",
+   "materials": "Real objects: book, exercise book, pen, pencil, ruler, bag, chalk; chalkboard; Figure 1 on the board.",
+   "previous_knowledge": "Students can count to 20 and know the French sounds.",
+   "introduction": "Put a book, a pen and a ruler into a bag. Let a student close the eyes, feel one object and say what it is in English. Pull it out and ask, \"Qu'est-ce que c'est ?\" Answer yourself: \"C'est un livre.\" Write the question on the board and explain that it means \"What is this?\"",
+   "presentation": "Step 1: Name the objects. Hold up each object, or point to Figure 1, and say the word with un or une. The class repeats.\nun livre (a book), un cahier (an exercise book), un stylo (a pen), un crayon (a pencil), un sac (a bag), un tableau (a board)\nune table (a table), une chaise (a chair), une règle (a ruler), une gomme (an eraser), une porte (a door), une fenêtre (a window)\n\nStep 2: Un, une, des. In French every noun is masculine or feminine, also things. This has nothing to do with real men and women. Learn each word with its small word:\nun = a, an (masculine): un livre\nune = a, an (feminine): une chaise\ndes = some (plural): des livres, des chaises\nMost nouns take an s in the plural, but we do not hear it. A special one: un tableau, des tableaux.\nPractice: say \"chaise\"; the class answers \"une chaise\". Boys and girls take turns.\n\nStep 3: Question and answer. Write:\nQu'est-ce que c'est ? = What is this? C'est un stylo. = It is a pen. Ce sont des stylos. = They are pens.\nSay the question like this: kess-kuh-say. Students go round in pairs, touch an object, ask and answer. For a no: Non, ce n'est pas un stylo, c'est un crayon. (No, it is not a pen, it is a pencil.)\n\nStep 4: Classroom orders. Say each order and do it yourself; then only say it and the class does it.\nLevez-vous ! = Stand up! Asseyez-vous ! = Sit down!\nÉcoutez ! = Listen! Répétez ! = Repeat!\nOuvrez vos cahiers ! = Open your exercise books! Fermez vos cahiers ! = Close your exercise books!\nRegardez le tableau ! = Look at the board! Écrivez ! = Write!\nGame \"Le professeur dit\": students obey only if you first say \"Le professeur dit\" (The teacher says).\n\nStep 5: What students can say. Teach two sentences that save every French lesson: Je ne comprends pas. (I do not understand.) Répétez, s'il vous plaît. (Repeat, please.) From today students use them instead of English.\n\nBoard summary:\nDans la salle de classe (in the classroom)\nun livre = a book; un cahier = an exercise book; un stylo = a pen\nun crayon = a pencil; un sac = a bag; un tableau = a board\nune table = a table; une chaise = a chair; une règle = a ruler\nune gomme = an eraser; une porte = a door; une fenêtre = a window\nun (masculine), une (feminine) = a, an; des (plural) = some\nQu'est-ce que c'est ? = What is this?\nC'est un livre. = It is a book. Ce sont des livres. = They are books.\nÉcoutez ! = Listen! Répétez ! = Repeat! Écrivez ! = Write!\nJe ne comprends pas. = I do not understand.",
+   "evaluation": "1. Put in un or une: ... table, ... cahier, ... règle, ... sac.\n2. Write the plural: un livre, une porte.\n3. The teacher holds up a pen. Answer: Qu'est-ce que c'est ?\n4. What do you do when the teacher says \"Fermez vos cahiers !\"?\n5. Say in French: I do not understand.\n6. Translate: They are chairs.\nAnswers:\n1. une table, un cahier, une règle, un sac\n2. des livres, des portes\n3. C'est un stylo.\n4. I close my exercise book.\n5. Je ne comprends pas.\n6. Ce sont des chaises.",
+   "conclusion": "Give five orders in French quickly, the last one \"Fermez vos cahiers !\" Let a student take your place and give two orders to the class.",
+   "assignment": "1. Draw five things from your school bag and write the French name with un or une under each.\n2. Correct the mistakes: (a) un chaise (b) une livre (c) des crayon\n3. Make small labels with French words for three things at home, for example une porte, une table.\nAnswers:\n2. (a) une chaise (b) un livre (c) des crayons",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Dans la salle de classe",
+     "alt": "Twelve pictures with French names: un livre, un cahier, un stylo, un crayon, un sac, un tableau, une table, une chaise, une règle, une gomme, une porte, une fenêtre."
+    }
+   ],
+   "same": "j1-french-1-06"
+  },
+  {
+   "id": "j1-french-2025-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Mon identité",
+   "subtopic": "Age, town and nationality with the verbs avoir, être and habiter",
+   "minutes": 80,
+   "covers": [
+    "Se présenter et présenter ses amis",
+    "L'écriture des phrases courtes"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say and ask how old somebody is\n2. say where they live and what nationality they have\n3. use avoir and être in the present tense\n4. present themselves in five sentences, spoken and written",
+   "materials": "Chalkboard, number cards 10 to 20, a sketch map of Nigeria, slips of paper for the identity cards.",
+   "previous_knowledge": "Students can say their name and count from 0 to 20.",
+   "introduction": "Write three sentences on the board: \"Je m'appelle Bola. J'ai douze ans. J'habite à Ibadan.\" Say nothing. Let students guess the meaning from the name, the number and the town. Praise the guess: with a few words they already understand a French text.",
+   "presentation": "Step 1: The age. In English we say \"I am 12\". In French we say \"I have 12 years\": J'ai douze ans. The word ans is never left out.\nQuel âge as-tu ? = How old are you? (friend) J'ai onze ans.\nQuel âge avez-vous ? = the same question to an adult; students should not ask older people without need.\nIl a treize ans. = He is 13. Elle a dix ans. = She is 10.\nLiaison: say \"deux ans\" with a z sound between the words, also \"trois ans\", \"dix ans\".\n\nStep 2: The verb avoir (to have). Write it and drill it like a song:\nj'ai, tu as, il a, elle a, nous avons, vous avez, ils ont, elles ont.\nUse it for things too: J'ai un stylo. (I have a pen.) Nous avons des livres. (We have books.) Tu as une règle ? (Have you a ruler?) Each student says one thing from the bag with \"J'ai\".\n\nStep 3: Pair work. Partners ask: Comment tu t'appelles ? Quel âge as-tu ? Then they tell the class about the partner: Elle s'appelle Ngozi. Elle a douze ans.\nEnd of the first period.\n\nStep 4: The town. J'habite à Kano. = I live in Kano. Before the name of a town we put à. Ask: Où habites-tu ? (Where do you live?) Tu habites où ? is also heard. The verb habiter: j'habite, tu habites, il habite, elle habite, nous habitons, vous habitez, ils habitent, elles habitent. The endings -e, -es and -ent are silent. The h is silent, so je becomes j'.\nStudents point to the map and speak for different people: Musa habite à Kano. Ada habite à Enugu.\n\nStep 5: The verb être (to be) and the nationality.\nje suis, tu es, il est, elle est, nous sommes, vous êtes, ils sont, elles sont.\nJe suis nigérian. says a boy; Je suis nigériane. says a girl. The girl's word takes an e, and the n is now heard clearly. More examples: ghanéen, ghanéenne; béninois, béninoise; camerounais, camerounaise. In \"Je suis élève\" (I am a pupil) there is no word for \"a\".\nWarn: age takes avoir (J'ai douze ans), nationality takes être (Je suis nigérian).\n\nStep 6: Speak and write. Read the model, then each student writes his or her own five sentences and reads them to a partner:\nBonjour ! Je m'appelle Halima. J'ai douze ans. Je suis nigériane. J'habite à Sokoto. Je suis élève.\n\nBoard summary:\navoir (to have): j'ai, tu as, il / elle a, nous avons, vous avez, ils / elles ont\nêtre (to be): je suis, tu es, il / elle est, nous sommes, vous êtes, ils / elles sont\nQuel âge as-tu ? = How old are you?\nJ'ai douze ans. = I am twelve years old.\nOù habites-tu ? = Where do you live?\nJ'habite à Kano. = I live in Kano.\nJe suis nigérian. (boy) / Je suis nigériane. (girl) = I am Nigerian.\nJe suis élève. = I am a pupil.\nModel: Je m'appelle Halima. J'ai douze ans. Je suis nigériane. J'habite à Sokoto. Je suis élève.",
+   "evaluation": "1. Answer in French: Quel âge as-tu ?\n2. Complete with avoir: Nous ... des livres. Tu ... treize ans.\n3. Complete with être: Vous ... élèves. Il ... nigérian.\n4. Correct the mistake: Je suis onze ans.\n5. Ask a friend where he or she lives.\n6. Write for a girl: I am Nigerian. I live in Jos.\nAnswers:\n1. J'ai ... ans.\n2. avons, as\n3. êtes, est\n4. J'ai onze ans.\n5. Où habites-tu ?\n6. Je suis nigériane. J'habite à Jos.",
+   "conclusion": "Collect five identity texts, mix them and read them without the name. The class guesses who it is. Remind them: \"ans\" for age, \"à\" for the town.",
+   "assignment": "1. Write five sentences about yourself like the model of Halima.\n2. Write about this boy: Musa, 13, Nigerian, Kano, pupil. Begin with \"Il\".\n3. Learn avoir and être by heart for a short test.\nAnswers:\n2. Il s'appelle Musa. Il a treize ans. Il est nigérian. Il habite à Kano. Il est élève.",
+   "same": "j1-french-1-07"
+  },
+  {
+   "id": "j1-french-2025-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "Les jours, les mois et la date",
+   "subtopic": "Days, months and the date in French",
+   "minutes": 40,
+   "covers": [
+    "Alphabet and numbers 0 to 100",
+    "Documents simples"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say and write the seven days and the twelve months\n2. count from 21 to 31\n3. ask for and write the date in French\n4. say when their birthday is",
+   "materials": "Chalkboard, an old calendar or a calendar page drawn on the board.",
+   "previous_knowledge": "Students can count from 0 to 20 and use avoir and être.",
+   "introduction": "Write \"lundi, mardi\" on the board and today's day in English. Ask, \"Which one is Monday? What helps you to guess?\" Then clap the seven days of the week in French once from beginning to end, and let students count how many times they hear \"di\". (seven: six at the end and one at the beginning of dimanche)",
+   "presentation": "Step 1: The days. Say and repeat in two groups:\nlundi (Monday), mardi (Tuesday), mercredi (Wednesday), jeudi (Thursday), vendredi (Friday), samedi (Saturday), dimanche (Sunday).\nIn samedi the middle e is hardly heard. Days and months begin with a small letter in French. Three helpers: aujourd'hui (today), demain (tomorrow), hier (yesterday). Quel jour sommes-nous ? = What day is it? Aujourd'hui, nous sommes lundi.\nDrill: \"Aujourd'hui, c'est mardi. Et demain ?\" \"Demain, c'est mercredi.\"\n\nStep 2: The months. janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre.\nThey look like English, so work on the sounds: janvier and février end like é; juin has a nose vowel; août is said like \"oot\", some people say \"oo\". Accents: février, août, décembre. Let twelve students stand in a line; each one is a month. The class calls months and the student steps forward.\n\nStep 3: Numbers for the date. 21 vingt et un, 22 vingt-deux, 23 vingt-trois, 24 vingt-quatre, 25 vingt-cinq, 26 vingt-six, 27 vingt-sept, 28 vingt-huit, 29 vingt-neuf, 30 trente, 31 trente et un.\nOnly 21 and 31 have \"et\". Count together, then odd numbers by one side of the class, even numbers by the other side.\n\nStep 4: Write the date. The order is: le + day of the week + number + month.\nNous sommes le lundi 12 mai. = It is Monday the 12th of May.\nC'est le 3 octobre. = It is the 3rd of October.\nFor the first day we say premier: le premier janvier (le 1er janvier). For all others use the plain number: le deux, le trois.\nAsk: Quelle est la date aujourd'hui ? Students write today's date at the top of the page. From now on they do it in every French lesson.\n\nStep 5: The birthday. Ton anniversaire, c'est quand ? = When is your birthday? Mon anniversaire, c'est le 14 mars. Students stand up and make a line from January to December by asking each other this question in French. If a student does not know the date, he or she may choose one.\n\nBoard summary:\nLes jours : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche\nLes mois : janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre\nhier = yesterday; aujourd'hui = today; demain = tomorrow\n21 vingt et un, 22 vingt-deux ... 29 vingt-neuf, 30 trente, 31 trente et un\nQuelle est la date aujourd'hui ? = What is the date today?\nNous sommes le lundi 12 mai. = It is Monday the 12th of May.\nle premier janvier = the 1st of January; le deux janvier = the 2nd\nMon anniversaire, c'est le 14 mars. = My birthday is on the 14th of March.\nDays and months begin with a small letter.",
+   "evaluation": "1. Which day comes after \"mercredi\"?\n2. Which months come before and after \"juillet\"?\n3. Write in words: 21, 28, 30.\n4. Write in French: Friday, 1st October.\n5. Complete: Aujourd'hui, c'est samedi. Demain, c'est ...\n6. Answer in French: Ton anniversaire, c'est quand ?\nAnswers:\n1. jeudi\n2. juin and août\n3. vingt et un, vingt-huit, trente\n4. le vendredi premier octobre\n5. dimanche\n6. Mon anniversaire, c'est le ... (day and month)",
+   "conclusion": "Say a date in English, for example \"the 25th of December\", and let the quickest row answer in French: le vingt-cinq décembre. Play it five times.",
+   "assignment": "1. Write the days and the months in French without looking; then correct them.\n2. Write in French: (a) Monday, 5th May (b) Sunday, 1st June (c) 31st December\n3. Write the birthdays of three people you know in French sentences.\nAnswers:\n2. (a) le lundi 5 mai (b) le dimanche 1er juin (c) le 31 décembre",
+   "same": "j1-french-2-02"
+  },
+  {
+   "id": "j1-french-2025-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "Les grands nombres",
+   "subtopic": "Numbers from 21 to 100 and on to the thousands, for prices and years",
+   "minutes": 40,
+   "covers": [
+    "Alphabet and numbers 0 to 100"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. count in tens to 100 in French\n2. form the special numbers from 70 to 99\n3. read and write numbers in hundreds and thousands\n4. understand a price that is said in French",
+   "materials": "Chalkboard, number cards, empty packets or small things with invented prices.",
+   "previous_knowledge": "Students can count from 0 to 31 in French.",
+   "introduction": "Write 97 on the board and ask how many different ways we have to say it in our languages. Then write the sum 4 × 20 + 17 and let students calculate it. (97) Say, \"This is exactly how a French child says 97: quatre-vingt-dix-sept.\" A few faces will look surprised: that is the fun of today.",
+   "presentation": "Step 1: The tens to 60. 20 vingt, 30 trente, 40 quarante, 50 cinquante, 60 soixante. (In soixante, x sounds like ss.)\nFill up as with twenty: 32 trente-deux, 45 quarante-cinq, 58 cinquante-huit. With 1 say et un: 31 trente et un, 41 quarante et un, 51 cinquante et un, 61 soixante et un.\n\nStep 2: 70 to 99. Write the sums beside the words:\n70 = 60 + 10 soixante-dix; 71 = 60 + 11 soixante et onze; 75 = 60 + 15 soixante-quinze; 79 = 60 + 19 soixante-dix-neuf\n80 = 4 × 20 quatre-vingts; 81 quatre-vingt-un; 85 quatre-vingt-cinq\n90 = 4 × 20 + 10 quatre-vingt-dix; 91 quatre-vingt-onze; 97 quatre-vingt-dix-sept\nTwo spelling points: 80 alone has s (quatre-vingts), but the s goes away when a number follows. There is no \"et\" in 81 and 91.\nIn some countries people say septante for 70 and nonante for 90; we use the forms above.\n\nStep 3: Hundreds and thousands. 100 cent, 101 cent un, 150 cent cinquante, 200 deux cents, 250 deux cent cinquante, 500 cinq cents, 1 000 mille, 2 000 deux mille, 3 500 trois mille cinq cents.\nFrench writes a small space, not a comma, in big numbers: 3 500. We do not say \"un cent\" or \"un mille\". Mille never takes s. Cents has an s when it is a full number of hundreds.\n\nStep 4: Work together. Read: 72, 84, 99, 340, 1 200.\n72 = 60 + 12: soixante-douze\n84 = 4 × 20 + 4: quatre-vingt-quatre\n99 = 4 × 20 + 19: quatre-vingt-dix-neuf\n340: trois cent quarante\n1 200: mille deux cents\nThen dictate: 46, 77, 93, 600, 2 500. Students write figures and compare.\n\nStep 5: Prices. Hold up things with invented prices: C'est cinq cents nairas. = It is 500 naira. Say the price; students write it. Then a student says the price and the others write. We need such numbers for prices and for the year on papers: 2014 is deux mille quatorze.\n\nBoard summary:\n40 quarante, 50 cinquante, 60 soixante\n70 soixante-dix (60 + 10), 71 soixante et onze, 75 soixante-quinze\n80 quatre-vingts (4 × 20), 81 quatre-vingt-un\n90 quatre-vingt-dix (80 + 10), 97 quatre-vingt-dix-sept (80 + 17)\n100 cent, 150 cent cinquante, 200 deux cents, 250 deux cent cinquante\n1 000 mille, 2 000 deux mille, 3 500 trois mille cinq cents\net un / et onze: 21, 31, 41, 51, 61, 71; no \"et\" in 81 and 91\nC'est cinq cents nairas. = It is 500 naira.",
+   "evaluation": "1. Write in words: 45, 61.\n2. Write in figures: soixante-treize, quatre-vingt-six.\n3. Write in words: 80, 95.\n4. Write in figures: mille cinq cents.\n5. Listen and write the price. (Teacher says: deux cent cinquante nairas.)\n6. What comes next? soixante-huit, soixante-neuf, ...\nAnswers:\n1. quarante-cinq, soixante et un\n2. 73, 86\n3. quatre-vingts, quatre-vingt-quinze\n4. 1 500\n5. 250\n6. soixante-dix",
+   "conclusion": "Relay: the first student of each row writes a number that you say in French, runs back and gives the chalk to the next. The row with most right numbers after five calls wins.",
+   "assignment": "1. Write in words: 38, 54, 70, 88, 91.\n2. Write in figures: (a) quatre-vingt-dix-neuf (b) trois cents (c) quatre mille deux cents\n3. Write invented prices in words for a pen, a loaf of bread and a pair of shoes.\nAnswers:\n1. trente-huit, cinquante-quatre, soixante-dix, quatre-vingt-huit, quatre-vingt-onze\n2. (a) 99 (b) 300 (c) 4 200\n3. Example: Le stylo : deux cents nairas.",
+   "from": "j1-french-3-07"
+  },
+  {
+   "topic": "Voici mes amis",
+   "subtopic": "Presenting two friends: name, age, town, nationality with il, elle, ils and elles",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. present a boy and a girl with Voici, C'est and Ce sont\n2. use il, elle, ils and elles with the right verb form\n3. ask for facts about a friend\n4. write five sentences that present two friends",
+   "materials": "Figure 1 on the board, slips of paper for cards, chalkboard.",
+   "previous_knowledge": "Students present themselves with name, age, nationality and town, know avoir and être, and count beyond 31.",
+   "introduction": "Bring two students to the front, one on each side of you. Say nothing for a moment, then shake hands with both and turn to the class: \"Voici Kelechi. Voici Hauwa.\" (Use the real names.) Ask, \"What did I do for these two? When do we do it for a friend in real life?\" (a new pupil, a visitor, a feast) \"Today you open the door for your friends, in French.\"",
+   "presentation": "Step 1: Voici, c'est, ce sont. Write:\nVoici mon ami Kelechi. = Here is my friend Kelechi.\nVoici mon amie Hauwa. = Here is my friend Hauwa.\nC'est un ami. C'est une amie. = He is a friend. She is a friend.\nCe sont mes amis. = They are my friends. (mes = my, for more than one; two girls: mes amies)\nAsk, \"What do you hear in mon ami?\" The n is carried over: \"mo-nami\". That is why we say mon also before amie.\n\nStep 2: Two cards. Draw Figure 1 on the board. One half of the class says sentences about Kelechi with il, the other half about Hauwa with elle:\nIl s'appelle Kelechi. Il a douze ans. Il est nigérian. Il habite à Owerri.\nElle s'appelle Hauwa. Elle a douze ans. Elle est nigérienne. Elle habite à Maradi.\nStop at Hauwa. She is from Niger, not from Nigeria: nigérien, nigérienne = from Niger; nigérian, nigériane = from Nigeria. Say the two words nigériane and nigérienne slowly one after the other.\n\nStep 3: Both together. Ask, \"What is the same for both?\" (the age) Add, \"Both go to school, they are pupils.\" Then we need they:\nIls ont douze ans. = They are twelve years old.\nIls sont élèves. = They are pupils.\nIls for boys, and for boys and girls together; elles only for girls or women.\nIls ont sounds like \"eel-zon\", ils sont like \"eel-son\". A small z or s makes the difference between \"have\" and \"are\". Call the two in a mixed order; students show A (avoir) or E (être) with the hand.\n\nStep 4: Ask about a friend. Write the questions and let the class answer for Hauwa:\nComment s'appelle ton amie ? Elle s'appelle Hauwa.\nQuel âge a-t-elle ? Elle a douze ans.\nOù habite-t-elle ? Elle habite à Maradi.\nElle est nigériane ? Non, elle est nigérienne.\nThe little t in a-t-elle only helps the mouth.\n\nStep 5: A meeting. Read, then act in groups of three with your own names:\nTari : Salut, Simi ! Voici mon ami Kelechi.\nSimi : Enchantée, Kelechi ! Tu habites à Port Harcourt ?\nKelechi : Non, j'habite à Owerri. Et toi ?\nSimi : Moi, j'habite ici. Bienvenue !\n(ici = here)\n\nStep 6: Write. Each student makes two cards for real or invented friends and writes five sentences, one of them with ils or elles. A neighbour reads them and underlines every verb.\n\nBoard summary:\nPrésenter ses amis (to present one's friends)\nVoici mon ami Kelechi. Voici mon amie Hauwa.\nC'est un ami. = He is a friend. Ce sont mes amis. = They are my friends.\nIl a douze ans. Elle a douze ans. Ils ont douze ans. = They are twelve.\nIl est élève. Ils sont élèves. = They are pupils.\nils = they (boys; boys and girls); elles = they (only girls)\nnigérian, nigériane = from Nigeria; nigérien, nigérienne = from Niger\nQuel âge a-t-elle ? = How old is she?\nOù habite-t-il ? = Where does he live?",
+   "evaluation": "1. Present a friend (a girl) called Simi.\n2. Complete with avoir: Ils ... treize ans. Elle ... onze ans.\n3. Complete with être: Elles ... nigérianes. Il ... élève.\n4. Ask for the age of a boy.\n5. A boy is from Niger. Is he nigérian or nigérien?\n6. Put into the plural: Il est élève. Il a douze ans. (Kelechi et Tari)\nAnswers:\n1. Voici mon amie Simi. (or: C'est mon amie Simi.)\n2. ont, a\n3. sont, est\n4. Quel âge a-t-il ?\n5. nigérien\n6. Ils sont élèves. Ils ont douze ans.",
+   "conclusion": "Mystery friend: a student reads three sentences about a classmate without the name, for example \"Il a treize ans. Il habite à ... Il est nigérian.\" Only friendly and true facts. The class answers, \"C'est ... !\"",
+   "assignment": "1. Write six sentences about two friends, real or invented: two with il, two with elle, two with ils or elles.\n2. Translate: (a) Here is my friend Tari (a boy). (b) They (girls) are fourteen years old. (c) Where does she live?\n3. Correct the mistakes: (a) Ils a douze ans. (b) Voici ma amie. (c) Elle est nigérian.\nAnswers:\n2. (a) Voici mon ami Tari. (b) Elles ont quatorze ans. (c) Où habite-t-elle ?\n3. (a) Ils ont douze ans. (or: Il a douze ans.) (b) Voici mon amie. (c) Elle est nigériane.",
+   "id": "j1-french-2025-1-10",
+   "term": 1,
+   "week": 10,
+   "covers": [
+    "Se présenter et présenter ses amis"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Mes amis Kelechi et Hauwa",
+     "alt": "Two cards. Mon ami: Kelechi, 12 ans, le Nigeria, Owerri. Mon amie: Hauwa, 12 ans, le Niger, Maradi."
+    }
+   ]
+  },
+  {
+   "id": "j1-french-2025-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Les parties du corps",
+   "subtopic": "Parts of the body with le, la, l' and les",
+   "minutes": 40,
+   "covers": [
+    "Caractéristiques personnelles"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name twelve parts of the body in French\n2. use le, la, l' and les\n3. touch the part of the body that the teacher names\n4. say what hurts with \"J'ai mal à\"",
+   "materials": "Chalkboard, Figures 1 and 2 drawn large, free space between the seats for the action game.",
+   "previous_knowledge": "Students know un, une and des and the verb avoir.",
+   "introduction": "Stand in front and give the orders in English: \"Touch your head. Touch your knee.\" Go faster. Then say, \"Touchez la tête !\" and touch your head. Students follow. Ask, \"Which words did I say for head?\" The game goes on in French during the lesson.",
+   "presentation": "Step 1: The head and the face. Draw Figure 1. Touch and say: la tête (head), les cheveux (hair), l'œil (eye), les yeux (eyes), l'oreille (ear), le nez (nose), la bouche (mouth), le cou (neck). Note the odd pair: un œil, des yeux. In \"nez\" the z is silent. \"Les cheveux\" is plural in French.\n\nStep 2: The rest of the body. Draw Figure 2 beside the head. l'épaule (shoulder), le bras (arm), la main (hand), le doigt (finger), le ventre (belly), la jambe (leg), le genou (knee), le pied (foot). Silent endings: bras, doigt, pied. The word main has a nose vowel.\nDrill: you say a word, the students touch the part; then you touch and they say the word.\n\nStep 3: The word \"the\". Write the table:\nle + masculine: le nez, le bras\nla + feminine: la tête, la main\nl' + a vowel or silent h: l'œil, l'oreille\nles + all plurals: les yeux, les mains\nCompare: une main = a hand; la main = the hand. Say the nouns without the small word and let students add le, la, l' or les.\n\nStep 4: What hurts? J'ai mal à = I have pain in.\nJ'ai mal à la tête. = I have a headache.\nJ'ai mal à l'oreille. = My ear hurts.\nJ'ai mal au ventre. = I have a stomach ache.\nJ'ai mal aux yeux. = My eyes hurt.\nExplain only this much: à + le becomes au, à + les becomes aux. One student acts a pain, the class says: Il a mal au genou ! or Elle a mal aux dents ! (les dents = teeth).\nTell students that this is a game, but with a real pain they should tell the teacher at once, in any language.\n\nStep 5: Le chef dit. A student leads: \"Le chef dit : touchez le nez !\" Who moves without \"Le chef dit\" sits down. Change the leader three times.\n\nBoard summary:\nLe corps (the body)\nla tête = head; les cheveux = hair; l'œil, les yeux = eye, eyes\nl'oreille = ear; le nez = nose; la bouche = mouth; le cou = neck\nl'épaule = shoulder; le bras = arm; la main = hand; le doigt = finger\nle ventre = belly; la jambe = leg; le genou = knee; le pied = foot\nthe = le (masculine), la (feminine), l' (before a vowel), les (plural)\nJ'ai mal à la tête. = I have a headache.\nà + le = au : J'ai mal au ventre. = I have a stomach ache.\nà + les = aux : J'ai mal aux yeux. = My eyes hurt.",
+   "evaluation": "1. Touch and say in French: head, nose, hand.\n2. Put in le, la, l' or les: ... bouche, ... pied, ... oreille, ... cheveux.\n3. What is the plural of \"l'œil\"?\n4. Translate: J'ai mal au genou.\n5. Say in French: I have a headache.\n6. Complete with au or aux: J'ai mal ... bras. J'ai mal ... dents.\nAnswers:\n1. la tête, le nez, la main\n2. la bouche, le pied, l'oreille, les cheveux\n3. les yeux\n4. My knee hurts. (I have pain in my knee.)\n5. J'ai mal à la tête.\n6. au bras, aux dents",
+   "conclusion": "Point to six parts of the drawings without speaking. The class calls out the words with le, la, l' or les. Correct the small words first.",
+   "assignment": "1. Draw a person and label ten parts of the body in French.\n2. Make three groups: words with le, with la and with l'.\n3. Write three sentences with \"J'ai mal\".\nAnswers:\n2. le: nez, cou, bras, doigt, ventre, genou, pied. la: tête, bouche, main, jambe. l': œil, oreille, épaule.\n3. Examples: J'ai mal au pied. J'ai mal à la jambe. J'ai mal aux dents.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "La tête (the head)",
+     "alt": "A face from the front with labels: les cheveux, l'œil, l'oreille, la bouche on the left; la tête, le nez, les dents, le cou on the right."
+    },
+    {
+     "n": 2,
+     "title": "Le corps (the body)",
+     "alt": "A person from the front with labels: la tête, le cou, la main, le genou and le pied on the left; l'épaule, le bras, le ventre, le doigt and la jambe on the right."
+    }
+   ],
+   "same": "j1-french-1-08"
+  },
+  {
+   "id": "j1-french-2025-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Décrire des traits physiques",
+   "subtopic": "Describing what people look like: size, hair and eyes",
+   "minutes": 80,
+   "covers": [
+    "Caractéristiques personnelles"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. describe the size and shape of a person with être and an adjective\n2. make the adjective agree with a boy, a girl and with more than one person\n3. describe hair and eyes with avoir\n4. write four sentences that describe a person",
+   "materials": "Chalkboard, Figure 1 drawn on the board, two sticks or rulers of different length.",
+   "previous_knowledge": "Students know être, avoir and the parts of the body.",
+   "introduction": "Hold up a long and a short stick. Say, \"Il est grand. Il est petit.\" Then riddle: \"J'ai une trompe. Je suis très grand. Je suis gris.\" (I have a trunk. I am very big. I am grey.) Students who know it say \"elephant\". Say: un éléphant. Today we make riddles about people, in a kind way.",
+   "presentation": "Step 1: Size and shape. Draw Figure 1 with three people. Point and say:\nTunde est grand. (Tunde is tall.) Bola est petite. (Bola is small.) Monsieur Audu est vieux. (Mr Audu is old.)\nWords: grand (tall, big), petit (small, short), mince (slim), gros (fat, big), jeune (young), vieux (old), beau (handsome), fort (strong).\nSay one rule for the whole lesson: we describe people with respect. We do not use gros about a classmate; keep it for an animal or a thing: un gros sac.\n\nStep 2: Boy or girl? The adjective takes the form of the person. Usually we add e, and then the last consonant is heard:\nIl est grand. Elle est grande.\nIl est petit. Elle est petite.\nIl est fort. Elle est forte.\nNo change after an e: Il est jeune. Elle est jeune. Il est mince. Elle est mince.\nLearn these by heart: beau, belle; vieux, vieille; gros, grosse.\nDrill: you say \"Musa est grand. Et Amina ?\" The class: \"Amina est grande.\"\n\nStep 3: More than one. Add s, which is silent: Ils sont grands. (They are tall, boys or boys and girls.) Elles sont grandes. (They are tall, only girls.) Beau becomes beaux: Ils sont beaux.\nStudents write three sentences about people of stories: a hunter, a queen, two giants (deux géants).\nEnd of the first period.\n\nStep 4: Hair and eyes. Now we need avoir:\nIl a les cheveux courts. = He has short hair.\nElle a les cheveux longs. = She has long hair.\nElle a les cheveux tressés. = She has plaited hair.\nIl a les cheveux noirs. = black hair; gris = grey; blancs = white.\nElle a les yeux noirs. = black eyes; Il a les yeux marron. = brown eyes. The word marron never changes.\nMore signs: Il porte des lunettes. = He wears glasses. Il a une barbe. = He has a beard. Let the class describe the three people of Figure 1 again, now with hair.\n\nStep 5: Who is it? Read this description twice. Students listen and answer in French.\n\"Voici ma cousine Hauwa. Elle a quinze ans. Elle est grande et mince. Elle a les cheveux tressés et les yeux noirs. Elle porte des lunettes. Elle est belle.\"\nQuestions: Quel âge a Hauwa ? Elle est petite ? Comment sont ses yeux ? (What are her eyes like?)\nAnswers: Elle a quinze ans. Non, elle est grande. Ses yeux sont noirs.\n\nStep 6: Write. Each student writes four sentences about a person from a story or about a drawn person, with size, age, hair and eyes. Partners check the e for a girl.\n\nBoard summary:\nDécrire une personne (to describe a person)\nêtre + adjective: Il est grand. Elle est grande.\ngrand, grande = tall; petit, petite = small; fort, forte = strong\nbeau, belle = beautiful; vieux, vieille = old; jeune = young; mince = slim\nPlural: Ils sont grands. Elles sont grandes.\navoir + hair and eyes:\nIl a les cheveux courts. = He has short hair.\nElle a les cheveux longs / tressés. = She has long / plaited hair.\nElle a les yeux noirs / marron. = She has black / brown eyes.\nIl porte des lunettes. = He wears glasses.\nWe describe people with respect.",
+   "evaluation": "1. Complete: Musa est grand. Amina est ...\n2. Write for a girl: Il est petit et fort.\n3. Put in est or a: Elle ... les cheveux longs. Elle ... mince.\n4. What is the feminine of beau and of vieux?\n5. Translate: He has short hair and brown eyes.\n6. Make plural: Il est jeune.\nAnswers:\n1. grande\n2. Elle est petite et forte.\n3. a, est\n4. belle, vieille\n5. Il a les cheveux courts et les yeux marron.\n6. Ils sont jeunes.",
+   "conclusion": "One student thinks of a person in Figure 1. The others ask yes or no questions: \"Il est grand ?\" \"Elle a les cheveux longs ?\" until they find the person.",
+   "assignment": "1. Draw a person from a folktale and describe him or her in five French sentences.\n2. Give the feminine: grand, jeune, gros, beau.\n3. Translate: (a) She is old. (b) They (boys) are strong. (c) He wears glasses.\nAnswers:\n2. grande, jeune, grosse, belle\n3. (a) Elle est vieille. (b) Ils sont forts. (c) Il porte des lunettes.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Trois personnes à décrire",
+     "alt": "Three drawn persons. Tunde is tall and has short hair. Bola is small and has plaited hair. Mr Audu is old, has grey hair, a white beard and glasses and holds a stick."
+    }
+   ],
+   "same": "j1-french-1-09"
+  },
+  {
+   "id": "j1-french-2025-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "Parler des caractéristiques personnelles",
+   "subtopic": "Talking about personal qualities: kind, honest, hard-working",
+   "minutes": 40,
+   "covers": [
+    "Caractéristiques personnelles"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name eight personal qualities in French\n2. use the masculine and the feminine form of each\n3. say what they are and are not with \"ne ... pas\"\n4. describe a good friend in five sentences",
+   "materials": "Chalkboard, word cards with qualities, two card boxes or two columns on the board.",
+   "previous_knowledge": "Students can describe the body of a person and make adjectives agree.",
+   "introduction": "Tell this in English: \"Two boys look the same. Both are tall and strong. One helps an old woman to carry her water. The other one laughs at her. Are they really the same?\" Say that last week we spoke of what the eye sees. Today we speak of what the heart shows.",
+   "presentation": "Step 1: New words. Say each pair, masculine then feminine, with a small action.\ngentil, gentille (kind); intelligent, intelligente (clever); poli, polie (polite); patient, patiente (patient); amusant, amusante (funny); bavard, bavarde (talkative); courageux, courageuse (brave); travailleur, travailleuse (hard-working); honnête (honest); calme (calm); timide (shy).\nIn gentil the l is silent; in gentille the end sounds like \"eey\". In poli and polie there is no difference for the ear.\n\nStep 2: Build the feminine. Let students find the groups:\nadd e: patient, patiente; bavard, bavarde\nno change: honnête, calme, timide\n-eux becomes -euse: courageux, courageuse\n-eur becomes -euse: travailleur, travailleuse\nSome words of this kind have other forms, but these are enough now.\n\nStep 3: Yes and no. To say no, put ne and pas around the verb. Before a vowel ne becomes n'.\nJe suis patient. Je ne suis pas timide. = I am patient. I am not shy.\nElle est calme. Elle n'est pas bavarde. = She is calm. She is not talkative.\nDrill: you say \"Musa est bavard.\" The class says no: \"Musa n'est pas bavard.\" Six sentences.\n\nStep 4: Comment es-tu ? This question means \"What are you like?\" About others: Comment est ton ami ? (What is your friend like?)\nNgozi : Comment es-tu, Chidi ?\nChidi : Je suis calme et poli. Et toi ?\nNgozi : Moi, je suis amusante, mais je suis un peu bavarde !\nWords: et = and; mais = but; un peu = a little; très = very.\nStudents ask three classmates. Rule: only good things about others; about ourselves we may laugh a little.\n\nStep 5: Portrait of a friend. Read the model and ask: What does Efe look like? What is he like?\n\"Mon ami s'appelle Efe. Il a douze ans. Il est petit et mince. Il est très gentil et honnête. Il n'est pas bavard. C'est un bon ami.\"\nUnderline in two colours, or with one line and two lines, the words for the body and the words for the character. Students write their own portrait with the same plan: name, age, body, character, last sentence.\n\nBoard summary:\nLes caractéristiques personnelles (personal qualities)\ngentil, gentille = kind; poli, polie = polite; patient, patiente = patient\nintelligent, intelligente = clever; amusant, amusante = funny\nbavard, bavarde = talkative; courageux, courageuse = brave\ntravailleur, travailleuse = hard-working\nhonnête = honest; calme = calm; timide = shy\nComment es-tu ? = What are you like?\nJe suis patient. Je ne suis pas timide. = I am patient. I am not shy.\nne (n') + verb + pas = not\net = and; mais = but; très = very; un peu = a little",
+   "evaluation": "1. Give the feminine: poli, courageux, calme.\n2. Translate: She is kind and honest.\n3. Make negative: Je suis bavard.\n4. Make negative: Elle est timide.\n5. Answer in one sentence: Comment es-tu ?\n6. Which word speaks of character: grand, patient, mince?\nAnswers:\n1. polie, courageuse, calme\n2. Elle est gentille et honnête.\n3. Je ne suis pas bavard.\n4. Elle n'est pas timide.\n5. Examples: Je suis calme et poli. (boy) Je suis calme et polie. (girl)\n6. patient",
+   "conclusion": "Each student writes on a small paper one good quality for the neighbour in French, for example \"Tu es gentille\", and gives it to him or her. Collect a few and read them out.",
+   "assignment": "1. Write a portrait of a good friend or a person in your family in five sentences.\n2. Write in the feminine: Il est grand, travailleur et honnête.\n3. Revise the words of these three weeks: the body, size and hair, personal qualities.\nAnswers:\n2. Elle est grande, travailleuse et honnête.",
+   "from": "j1-french-1-10"
+  },
+  {
+   "id": "j1-french-2025-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Ma famille",
+   "subtopic": "My family: members of the family and mon, ma, mes",
+   "minutes": 40,
+   "covers": [
+    "Se présenter et présenter ses amis",
+    "L'écriture des phrases courtes"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name ten members of the family in French\n2. use mon, ma, mes and son, sa, ses\n3. read a family tree in French\n4. present a family in five sentences",
+   "materials": "Chalkboard, Figure 1 (family tree of an invented family), coloured chalk if there is some.",
+   "previous_knowledge": "Students can present themselves and describe people with être and avoir.",
+   "introduction": "Ask a riddle in English: \"She is the daughter of my mother, but she is not me. Who is she?\" (my sister) Then say it in French: \"C'est ma sœur.\" Tell the class that today they meet the invented family Bello of Kaduna and learn to speak about a family.",
+   "presentation": "Step 1: The family tree. Draw Figure 1. Point and say; the class repeats.\nle grand-père (grandfather), la grand-mère (grandmother), le père (father), la mère (mother), le frère (brother), la sœur (sister), l'oncle (uncle), la tante (aunt), le cousin (male cousin), la cousine (female cousin), le fils (son), la fille (daughter).\nTwo sounds need care: in sœur, œ is one sound, like the vowel in \"bird\" with round lips; in fils the l is silent and the s is heard: \"fiss\". The parents together are les parents.\n\nStep 2: My, your, his and her. Write the table:\nle père: mon père (my father), ton père (your father), son père (his or her father)\nla mère: ma mère, ta mère, sa mère\nles parents: mes parents, tes parents, ses parents\nExplain: in English we look at the owner (his, her). In French we look at the word that follows. So \"sa mère\" means his mother or her mother, because \"mère\" is feminine. Before a vowel, a feminine word also takes mon, ton, son: mon amie.\nDrill: you say \"la tante\", the class says \"ma tante\"; \"les cousins\", \"mes cousins\".\n\nStep 3: Read the tree. Zainab speaks. Read slowly while you point to the persons:\n\"Je m'appelle Zainab. Mon père s'appelle Umar et ma mère s'appelle Rabi. J'ai un frère. Il s'appelle Sani. Mon oncle s'appelle Idris. Il a une fille : c'est ma cousine Laila. Mes grands-parents s'appellent Bello et Hauwa.\"\nAsk: Comment s'appelle le frère de Zainab ? Qui est Laila ? (Qui = who) Qui est Umar ?\nAnswers: Il s'appelle Sani. C'est la cousine de Zainab. C'est le père de Zainab.\nShow the word de: le frère de Zainab = Zainab's brother. French has no 's.\n\nStep 4: How many? Combien de frères et de sœurs as-tu ? J'ai deux frères et une sœur. Je n'ai pas de frère. (I have no brother.) After pas we say de.\nPartners ask each other. Let students choose: they may speak about their own family or about the family Bello. Families are different, and every kind of family is respected.\n\nStep 5: Write. Students write five sentences about a family, real or invented: names, age, one quality of each person. Example: Ma tante s'appelle Rose. Elle est gentille.\n\nBoard summary:\nLa famille (the family)\nle père = father; la mère = mother; les parents = parents\nle frère = brother; la sœur = sister; le fils = son; la fille = daughter\nle grand-père, la grand-mère = grandfather, grandmother\nl'oncle = uncle; la tante = aunt; le cousin, la cousine = cousin\nmy: mon père, ma mère, mes parents\nyour: ton père, ta mère, tes parents\nhis or her: son père, sa mère, ses parents\nBefore a vowel: mon amie\nle frère de Zainab = Zainab's brother\nJ'ai deux sœurs. = I have two sisters. Je n'ai pas de frère. = I have no brother.",
+   "evaluation": "1. Give the feminine partner: le père, le frère, l'oncle.\n2. Put in mon, ma or mes: ... tante, ... cousins, ... grand-père.\n3. Look at Figure 1: Comment s'appelle la mère de Zainab ?\n4. Look at Figure 1: Qui est Idris pour Zainab ? (What is Idris to Zainab?)\n5. Translate: Sani's father.\n6. Say in French: I have one brother and two sisters.\nAnswers:\n1. la mère, la sœur, la tante\n2. ma tante, mes cousins, mon grand-père\n3. Elle s'appelle Rabi.\n4. C'est son oncle.\n5. le père de Sani\n6. J'ai un frère et deux sœurs.",
+   "conclusion": "Quick quiz: \"Le père de mon père, c'est ...\" (mon grand-père). \"La sœur de ma mère, c'est ...\" (ma tante). \"Le fils de mon oncle, c'est ...\" (mon cousin).",
+   "assignment": "1. Draw the tree of an invented family with six people and write the French word for each.\n2. Put in son, sa or ses: (a) Ada et ... frère (b) Musa et ... mère (c) Bola et ... parents\n3. Write three sentences about a member of a family: name, age, one quality.\nAnswers:\n2. (a) son (b) sa (c) ses",
+   "figures": [
+    {
+     "n": 1,
+     "title": "La famille de Zainab",
+     "alt": "A family tree. Bello and Hauwa, the grandparents, have two sons, Umar and Idris. Umar and Rabi are the parents of Zainab and Sani. Idris is the uncle; his daughter Laila is the cousin."
+    }
+   ],
+   "same": "j1-french-2-01"
+  },
+  {
+   "id": "j1-french-2025-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Quelle heure est-il ?",
+   "subtopic": "Telling the time in French",
+   "minutes": 40,
+   "covers": [
+    "Alphabet and numbers 0 to 100",
+    "Lecture des documents simples"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. ask for the time in French\n2. tell the full hour, the quarter, the half hour and the minutes\n3. say at what time something happens\n4. draw the hands of a clock for a time given in French",
+   "materials": "Figure 1, a clock face made of cardboard with two hands of stiff paper, chalkboard.",
+   "previous_knowledge": "Students can count from 0 to 31 in French.",
+   "introduction": "Knock three times on the table, stop, and ask, \"Quelle heure est-il ?\" Look at an imaginary watch and answer, \"Il est trois heures !\" Knock seven times. Let the class find the answer. Ask who can guess what \"heure\" means.",
+   "presentation": "Step 1: Full hours. Quelle heure est-il ? = What time is it? Il est une heure. (1:00) Il est deux heures. (2:00) Il est neuf heures. (9:00)\nExplain: heure is feminine, so one o'clock is \"une heure\" without s. From two on it is \"heures\". The h is silent and the number joins it: \"deux heures\" with z, \"neuf heures\" with v. Il est midi = 12 noon. Il est minuit = 12 midnight. Show full hours on the paper clock; students answer.\n\nStep 2: Quarter and half. Draw Figure 1 and read the four clocks.\nIl est trois heures et quart. (3:15)\nIl est trois heures et demie. (3:30)\nIl est quatre heures moins le quart. (3:45)\nCompare: et quart = and a quarter; et demie = and a half; moins le quart = less the quarter.\n\nStep 3: Minutes. Before the half hour we add: Il est huit heures dix. (8:10) Il est huit heures vingt. (8:20)\nAfter the half hour we take away from the next hour: Il est neuf heures moins vingt. (8:40) Il est neuf heures moins cinq. (8:55)\nIt is also right to read the figures: 8:40 = huit heures quarante. In timetables people use 24 hours: 14 h 30 = quatorze heures trente.\nWork two examples with the class. 10:25: before the half, so dix heures vingt-cinq. 10:50: ten minutes before eleven, so onze heures moins dix.\n\nStep 4: Morning, afternoon, evening. du matin = in the morning; de l'après-midi = in the afternoon; du soir = in the evening. Il est sept heures du matin. Il est quatre heures de l'après-midi. Il est huit heures du soir.\n\nStep 5: At what time? À quelle heure ? = At what time? L'école commence à huit heures. (School begins at eight.) La récréation est à dix heures et demie. (Break is at half past ten.) Students ask and answer in pairs: À quelle heure est le cours de français ? (At what time is the French lesson?) They use the real times of your school.\n\nBoard summary:\nQuelle heure est-il ? = What time is it?\nIl est une heure. (1:00) Il est deux heures. (2:00)\nIl est trois heures et quart. (3:15)\nIl est trois heures et demie. (3:30)\nIl est quatre heures moins le quart. (3:45)\nIl est huit heures dix. (8:10)\nIl est neuf heures moins vingt. (8:40)\nIl est midi. (12 noon) Il est minuit. (12 midnight)\ndu matin = in the morning; de l'après-midi = in the afternoon; du soir = in the evening\nÀ quelle heure ? = At what time?\nL'école commence à huit heures. = School begins at eight o'clock.",
+   "evaluation": "1. Write in French: It is 5:00.\n2. Write in French: It is 7:30.\n3. Write the time in figures: Il est dix heures moins le quart.\n4. Write in French: It is 6:15 in the morning.\n5. Correct the mistake: Il est une heures.\n6. Ask in French: At what time is break?\nAnswers:\n1. Il est cinq heures.\n2. Il est sept heures et demie.\n3. 9:45\n4. Il est six heures et quart du matin.\n5. Il est une heure.\n6. À quelle heure est la récréation ?",
+   "conclusion": "Turn the hands of the paper clock five times. Students write the times in French on paper and exchange them for correction.",
+   "assignment": "1. Draw four clocks and write the time in French under each: 2:00, 4:15, 6:30, 8:45.\n2. Write in figures: (a) onze heures et quart (b) midi (c) six heures moins dix\n3. Write three sentences: at what time you get to school, have lunch and go to bed. Begin: L'école est à ..., Le déjeuner est à ..., Je vais au lit à ...\nAnswers:\n1. Il est deux heures. Il est quatre heures et quart. Il est six heures et demie. Il est neuf heures moins le quart.\n2. (a) 11:15 (b) 12:00 noon (c) 5:50",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Quatre horloges",
+     "alt": "Four clock faces: 3:00, Il est trois heures; 3:15, trois heures et quart; 3:30, trois heures et demie; 3:45, quatre heures moins le quart."
+    }
+   ],
+   "same": "j1-french-2-03"
+  },
+  {
+   "topic": "Qui est-ce ? Deux papiers importants",
+   "subtopic": "Reading an identity card and a birth certificate in French",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the lines of an identity card in French\n2. find six facts in a birth certificate\n3. say when and where a person was born with il est né and elle est née\n4. fill in a card for an invented person\n5. say why real papers must be kept safe",
+   "materials": "Figure 1 and Figure 2 on the board, slips of paper, chalkboard.",
+   "previous_knowledge": "Students know the family, the date, nationality words and numbers up to the thousands.",
+   "introduction": "Ask in English, \"You want to register for an examination. The officer does not know you. How do you show who you are?\" Collect the papers that students name: identity card, birth certificate, school card. Say, \"A traveller from Lomé or Cotonou has the same papers, but every line is in French. Can you read them?\"",
+   "presentation": "Step 1: The identity card. Draw Figure 1 on the board. All names and numbers are invented. Students first guess the lines, then you write the meaning:\nNom = surname; Prénom = first name; Né le = born on; à = in (the place); Sexe : M = masculin, F = féminin; Nationalité = nationality; Taille = height; Signature = signature.\nHelp with \"1,58 m\": French uses a comma where we use a point, and reads \"un mètre cinquante-huit\".\n\nStep 2: Ask the card. Students answer with a finger on the line:\nQuel est son nom ? Son nom, c'est Mensah.\nQuel est son prénom ? Kodjo.\nQuelle est sa nationalité ? Il est togolais. (Togolese)\nQuelle est sa taille ? Un mètre cinquante-huit.\nPoint out nom and prénom once more: many of us write the surname first, many last. On a French form each has its own line.\n\nStep 3: Born. Write: Il est né le 5 mai 2014 à Lomé. = He was born on 5 May 2014 in Lomé. Elle est née ... with one more e for a girl. Je suis né (boy), je suis née (girl). né and née sound the same. For the year read \"deux mille quatorze\". Five students say it about themselves; whoever does not want to give the true date invents one.\n\nStep 4: The birth certificate. Draw Figure 2 on the board: l'acte de naissance = the birth certificate. It tells a bit more than the card. Pairs look for six facts in three minutes:\n1. Comment s'appelle l'enfant ? 2. C'est une fille ou un garçon ? 3. Où est-elle née ? 4. À quelle heure ? 5. Comment s'appelle le père ? 6. Comment s'appelle la mère ?\nAnswers: 1. Elle s'appelle Afi Mensah. 2. C'est une fille. 3. Elle est née à Lomé. 4. À six heures vingt. 5. Il s'appelle Koffi Mensah. 6. Elle s'appelle Akossiwa Amegan.\nNew: fille de ... et de ... = daughter of ... and of ...; fils de ... = son of ...; Fait à Lomé, le ... = made in Lomé on ... Ask, \"Who is Afi for Kodjo?\" (perhaps sa sœur: same surname and same town, but the card alone does not prove it)\n\nStep 5: Make a card. Students draw an identity card for an invented person and fill in all the lines. They exchange cards and say three sentences: Il s'appelle ... Il est né ... Il est ...\n\nStep 6: Keep it safe. Discuss in English: Who may see your real papers? (parents, school, an officer at the office) Who not? (a stranger, a message on the phone, a public page) Learn: Ne montre pas ta carte à un inconnu. = Do not show your card to a stranger.\n\nBoard summary:\nDeux papiers importants (two important papers)\nla carte d'identité = identity card; l'acte de naissance = birth certificate\nle nom = surname; le prénom = first name; la taille = height\nla date et le lieu de naissance = date and place of birth\nla nationalité = nationality; le sexe : masculin, féminin\nIl est né le 5 mai 2014 à Lomé. = He was born on 5 May 2014 in Lomé.\nElle est née à Lomé. = She was born in Lomé.\nfils de, fille de = son of, daughter of\nQuel est son prénom ? = What is his or her first name?\nNe montre pas ta carte à un inconnu. = Do not show your card to a stranger.",
+   "evaluation": "1. What is \"birth certificate\" in French?\n2. Look at Figure 1: Quel est le nom ? Quel est le prénom ?\n3. Complete for a girl: Elle est ... le 4 juin à Kano.\n4. What does \"Taille : 1,58 m\" tell you?\n5. Look at Figure 2: Comment s'appelle la mère ?\n6. Name two facts that stand on the birth certificate but not on the identity card.\nAnswers:\n1. l'acte de naissance\n2. Le nom, c'est Mensah. Le prénom, c'est Kodjo.\n3. née\n4. The person is 1.58 m tall.\n5. Elle s'appelle Akossiwa Amegan.\n6. Two of: the name of the father, the name of the mother, the hour of birth",
+   "conclusion": "Office game: one student is the officer, one the traveller with the invented card. \"Bonjour. Votre nom, s'il vous plaît ?\" \"Votre prénom ?\" \"Votre nationalité ?\" If all answers fit the card, the officer says, \"Merci, bon voyage !\"",
+   "assignment": "1. Draw an identity card for a person from a story and fill in every line in French.\n2. Match: le lieu de naissance, la taille, le prénom, fille de with daughter of, height, first name, place of birth.\n3. Write three sentences about Afi from Figure 2 without looking at your notes.\nAnswers:\n2. le lieu de naissance = place of birth, la taille = height, le prénom = first name, fille de = daughter of\n3. Example: Elle s'appelle Afi Mensah. Elle est née à Lomé. Son père s'appelle Koffi.",
+   "id": "j1-french-2025-2-06",
+   "term": 2,
+   "week": 6,
+   "covers": [
+    "Documents simples",
+    "Lecture des documents simples"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Une carte d'identité (inventée)",
+     "alt": "An invented identity card: Nom Mensah, Prénom Kodjo, Né le 05/05/2014 à Lomé, Sexe M, Nationalité togolaise, Taille 1,58 m, and a signature."
+    },
+    {
+     "n": 2,
+     "title": "Un acte de naissance (inventé)",
+     "alt": "An invented birth certificate: Nom Mensah, Prénom Afi, Sexe féminin, Née le 11 août 2017 à 6 h 20 à Lomé, Fille de Koffi Mensah et de Akossiwa Amegan, made in Lomé on 14 août 2017, with a stamp and a signature."
+    }
+   ]
+  },
+  {
+   "topic": "Une invitation",
+   "subtopic": "Reading an invitation card, saying yes or no, and writing a card",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. find the five facts of an invitation card\n2. say where and when a feast takes place\n3. accept an invitation or refuse it kindly\n4. write a card with short correct sentences",
+   "materials": "Figure 1 on the board, half sheets of paper, chalkboard.",
+   "previous_knowledge": "Students tell the date and the time and know mon, ma, mes.",
+   "introduction": "Read a bad invitation aloud: \"Dear friend, come to my party. It will be nice. Bye.\" Ask, \"Will you come?\" Wait until somebody asks, \"When? Where? Whose party?\" Write the three question words as students say them and add the French ones: Quand ? Où ? Qui ?",
+   "presentation": "Step 1: The card. Draw Figure 1 on the board. Read it aloud and let the class follow.\n\"Chère Uche, je t'invite à mon anniversaire. C'est le vendredi 20 mars, à quatre heures de l'après-midi, chez moi, 5 rue de l'Église, à Makurdi. Il y a de la musique et un gâteau ! Réponds avant le 15 mars. À bientôt ! Terver\"\nNew words: cher (to a boy), chère (to a girl) = dear; je t'invite = I invite you; un anniversaire = birthday; chez moi = at my home; un gâteau = a cake; réponds avant ... = answer before ...; il y a = there is, there are.\n\nStep 2: Five facts. Students look for the answers and say them in short sentences:\nQui invite ? C'est Terver.\nPourquoi ? C'est son anniversaire. (pourquoi = why)\nQuand ? Le vendredi 20 mars. (quand = when)\nÀ quelle heure ? À quatre heures de l'après-midi.\nOù ? Chez Terver, à Makurdi.\nCover one line of the card with a sheet of paper after the other and ask, \"What happens if this line is missing?\"\n\nStep 3: Yes, with pleasure. Viens à ma fête ! = Come to my party!\nOui, merci ! = Yes, thank you!\nAvec plaisir ! = With pleasure!\nD'accord, à vendredi ! = All right, see you on Friday!\nInvite ten students quickly with other days; each gives one of the answers.\n\nStep 4: No, but kindly. A kind no has three parts: sorry, reason, good wish.\nJe suis désolé. (boy) Je suis désolée. (girl) = I am sorry.\nJe ne peux pas. = I cannot.\nVendredi, je suis chez ma tante. = On Friday I am at my aunt's.\nJoyeux anniversaire ! = Happy birthday!\nLearn je ne peux pas as a whole. Ask the class which answer keeps a friend: \"Non.\" or the three parts.\n\nStep 5: Write a card. Every student writes an invitation of five or six short sentences: an anniversary, a school feast, a match. Check with fingers: qui, pourquoi, quand, à quelle heure, où. Then look at the writing: a capital letter at the beginning of a sentence and for names, small letters for days and months, a full stop at the end. The neighbour answers on the back, yes or no, in two sentences.\n\nBoard summary:\nUne invitation (an invitation)\nChère Uche, / Cher Idoko, = Dear ...,\nJe t'invite à mon anniversaire. = I invite you to my birthday.\nC'est le vendredi 20 mars, à quatre heures, chez moi.\nFive facts: qui, pourquoi, quand, à quelle heure, où\nViens à ma fête ! = Come to my party!\nOui : Avec plaisir ! D'accord !\nNon : Je suis désolé(e), je ne peux pas. = I am sorry, I cannot.\nJoyeux anniversaire ! = Happy birthday!\nRéponds avant le 15 mars. = Answer before 15 March.",
+   "evaluation": "1. Name the five facts of an invitation in French or English.\n2. Look at Figure 1: Où est la fête ?\n3. Say yes to an invitation in French.\n4. Say no kindly and give a reason.\n5. Which is right for a girl: Cher Uche or Chère Uche?\n6. What is missing? \"Je t'invite à ma fête, le samedi 2 mai, chez moi. Simi\"\nAnswers:\n1. who, why (which feast), on which day, at what time, where\n2. Elle est chez Terver, 5 rue de l'Église, à Makurdi.\n3. Avec plaisir ! (or: Oui, merci ! D'accord !)\n4. Example: Je suis désolée, je ne peux pas. Samedi, je suis chez ma tante.\n5. Chère Uche\n6. the time (and a date for the answer would help)",
+   "conclusion": "Lay all cards on a table. Each student takes one and reads only the day and the hour aloud. The writer calls \"C'est ma carte !\" and the reader says \"Avec plaisir !\"",
+   "assignment": "1. Write an invitation to the feast of your school on a neat card. Think of the five facts.\n2. Put the card in order: (a) À bientôt ! (b) C'est le lundi 1er juin, à midi, à l'école. (c) Cher Idoko, (d) Je t'invite à une fête.\n3. Write a kind answer to Terver: you cannot come.\nAnswers:\n2. c, d, b, a\n3. Example: Cher Terver, merci ! Je suis désolée, je ne peux pas. Vendredi, je suis à Jos. Joyeux anniversaire ! Uche",
+   "id": "j1-french-2025-2-07",
+   "term": 2,
+   "week": 7,
+   "covers": [
+    "Documents simples",
+    "L'écriture des phrases courtes"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Une carte d'invitation",
+     "alt": "An invitation card from Terver to Uche: birthday on vendredi 20 mars at four in the afternoon, at his home, 5 rue de l'Église, Makurdi; music and a cake; answer before 15 mars."
+    }
+   ]
+  },
+  {
+   "id": "j1-french-2025-2-08",
+   "term": 2,
+   "week": 8,
+   "topic": "Où vas-tu ?",
+   "subtopic": "Going to places: the verb aller with au, à la, à l' and aux",
+   "minutes": 40,
+   "covers": [
+    "Annonces, signes de route et panneaux"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. conjugate the verb aller in the present tense\n2. name eight places in a town or village\n3. use au, à la, à l' and aux correctly\n4. ask and say where somebody is going",
+   "materials": "Figure 1 on the board, cards with the names of places, chalkboard.",
+   "previous_knowledge": "Students know J'habite à + town, the time and days, and chez moi from the invitation card.",
+   "introduction": "Walk to the door with a bag on your shoulder. Stop and say, \"Je vais au marché. Au revoir !\" Come back with a book and say, \"Je vais à l'école.\" Ask, \"What is the same in the two sentences? What changes?\" Write their observations on the board.",
+   "presentation": "Step 1: The verb aller (to go). It ends in -er but it is not regular. Learn it by heart:\nje vais, tu vas, il / elle va, nous allons, vous allez, ils / elles vont.\nMarch to the rhythm: a step for each form. Ask: Où vas-tu ? or Tu vas où ? = Where are you going? Où allez-vous ? to an adult or a group.\n\nStep 2: The places.\nle marché (market), le stade (stadium), le cinéma (cinema), la mosquée (mosque), la maison (home), la rivière (river), l'école (school), l'église (church), l'hôpital (hospital), la poste (post office), les toilettes (toilets).\nSort them on the board under le, la, l' and les.\n\nStep 3: à with the small words. Draw Figure 1 and explain line by line:\nà + le = au: Je vais au marché.\nà + la = à la: Je vais à la mosquée.\nà + l' = à l': Je vais à l'école.\nà + les = aux: Je vais aux toilettes.\nOnly two pairs melt together: à + le and à + les. For a town there is no small word: Je vais à Benin City. For the house of a person we say chez: Je vais chez ma tante. (I am going to my aunt's.) Je vais chez le médecin. (I am going to the doctor.)\nPractice: you say a place, the class says \"Je vais ...\".\n\nStep 4: Where and why? Join a place with an activity: Je vais au stade pour jouer au football. (I am going to the stadium to play football.) pour + infinitive = in order to. Let students join:\nla bibliothèque (library) - lire (to read); le marché - acheter des tomates (to buy tomatoes); la rivière - pêcher (to fish).\nAnswers: Je vais à la bibliothèque pour lire. Je vais au marché pour acheter des tomates. Je vais à la rivière pour pêcher.\n\nStep 5: Meeting in the street.\nKemi : Bonjour, Musa ! Où vas-tu ?\nMusa : Je vais au stade avec mon frère. Et toi ?\nKemi : Je vais à la bibliothèque pour lire.\nMusa : Bon après-midi !\nKemi : Merci. Toi aussi !\nBon après-midi = have a good afternoon. Pairs draw a place card and act their own meeting.\n\nBoard summary:\naller (to go): je vais, tu vas, il / elle va, nous allons, vous allez, ils / elles vont\nOù vas-tu ? = Where are you going?\nà + le = au : Je vais au marché. (market)\nà + la : Je vais à la mosquée. (mosque)\nà + l' : Je vais à l'école. (school)\nà + les = aux : Je vais aux toilettes. (toilets)\nTown: Je vais à Benin City.\nPerson: Je vais chez ma tante. = I am going to my aunt's.\npour + infinitive = in order to: Je vais au stade pour jouer au football.\nle stade = stadium; l'église = church; l'hôpital = hospital; la bibliothèque = library",
+   "evaluation": "1. Complete with aller: Tu ... à l'école. Nous ... au stade.\n2. Put in au, à la, à l' or aux: Je vais ... hôpital. Il va ... poste. Elles vont ... marché.\n3. Translate: I am going to my friend's (Musa's) house.\n4. Correct the mistake: Nous allons à le cinéma.\n5. Ask an adult where he is going.\n6. Finish the sentence: Je vais à la bibliothèque pour ...\nAnswers:\n1. vas, allons\n2. à l'hôpital, à la poste, au marché\n3. Je vais chez Musa. / Je vais chez mon ami Musa.\n4. Nous allons au cinéma.\n5. Où allez-vous, Monsieur ?\n6. lire",
+   "conclusion": "Throw the paper ball and call a place without the small word: \"stade !\" The catcher answers \"Je vais au stade !\" and throws on with a new place.",
+   "assignment": "1. Write aller in all forms from memory.\n2. Write five places you go to in a week, with the reason: Je vais à l'église pour prier. Je vais à la mosquée pour prier. (prier = to pray)\n3. Translate: (a) They (girls) are going to the river. (b) Where are you going, Ada?\nAnswers:\n1. je vais, tu vas, il / elle va, nous allons, vous allez, ils / elles vont\n3. (a) Elles vont à la rivière. (b) Où vas-tu, Ada ?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "À + le, la, l', les",
+     "alt": "Four rows. à + le becomes au, Je vais au marché. à + la stays à la, Je vais à la mosquée. à + l' stays, Je vais à l'école. à + les becomes aux, Je vais aux toilettes. The two boxes with a change are thick."
+    }
+   ],
+   "from": "j1-french-3-03"
+  },
+  {
+   "id": "j1-french-2025-2-09",
+   "term": 2,
+   "week": 9,
+   "topic": "Les moyens de transport",
+   "subtopic": "Travelling 1: means of transport with en and à",
+   "minutes": 40,
+   "covers": [
+    "Annonces, signes de route et panneaux"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name eight means of transport in French\n2. use en or à before the means of transport\n3. say how they go to school and to other towns\n4. give two rules of safety on the road in simple French",
+   "materials": "Figure 1 on the board, a sketch map of Nigeria, chalkboard.",
+   "previous_knowledge": "Students can use the verb aller with places.",
+   "introduction": "Ask for a show of hands, \"Who came to school on foot today? By bus? On a motorcycle?\" Count and write the numbers beside three small drawings. Then write the French words beside them: à pied, en bus, à moto. The class has made its first French table.",
+   "presentation": "Step 1: The means of transport. Draw Figure 1 and name:\nune voiture (car), un bus (bus), une moto (motorcycle), un vélo (bicycle), un train (train), un avion (aeroplane), un bateau (boat), une pirogue (canoe).\nAlso: un taxi, un camion (lorry), un keke (tricycle taxi, the Nigerian word). Sounds: avion has a nose vowel at the end; bateau ends in o; moto and vélo are short words for motocyclette and vélocipède.\n\nStep 2: en or à? Say: if you sit inside, take en. If you sit on it or walk, take à.\nen voiture, en bus, en train, en avion, en bateau, en taxi\nà pied (on foot), à vélo, à moto, à cheval (on horseback)\nNo small word stands between: \"en la voiture\" is wrong.\n\nStep 3: How do you go? Comment vas-tu à l'école ? = How do you go to school?\nJe vais à l'école à pied. = I go to school on foot.\nMon père va au travail en bus. = My father goes to work by bus.\nNous allons à Abuja en voiture. = We go to Abuja by car.\nShow that \"Comment vas-tu ?\" alone asks for health; with a place it asks for the means of transport. Pairs ask each other for school, market and grandparents.\n\nStep 4: Fast, slow, dear, cheap. Learn: rapide (fast), lent, lente (slow), cher, chère (expensive).\nL'avion est rapide, mais il est cher. = The aeroplane is fast, but it is expensive.\nLe vélo est lent, mais il est bon pour la santé. = The bicycle is slow, but it is good for the health.\nprendre (to take): je prends, tu prends, il / elle prend, nous prenons, vous prenez, ils / elles prennent. Je prends le bus. (I take the bus.) Students write two sentences with mais.\n\nStep 5: On the road. La sécurité (safety):\nAttachez la ceinture ! = Fasten the seat belt! Portez un casque ! = Wear a helmet! Regardez à gauche et à droite ! = Look left and right! Ne courez pas ! = Do not run!\nStudents act the rule while the others call it. Remind them: a helmet belongs on every head on a motorcycle, also on a short way.\n\nBoard summary:\nLes moyens de transport (means of transport)\nune voiture = car; un bus = bus; une moto = motorcycle; un vélo = bicycle\nun train = train; un avion = aeroplane; un bateau = boat; une pirogue = canoe\nen (inside): en voiture, en bus, en train, en avion, en bateau\nà (on top, or walking): à pied, à vélo, à moto, à cheval\nComment vas-tu à l'école ? Je vais à l'école à pied. = How do you go to school? I go on foot.\nprendre (to take): je prends, tu prends, il / elle prend, nous prenons, vous prenez, ils / elles prennent\nrapide = fast; lent, lente = slow; cher, chère = expensive\nPortez un casque ! = Wear a helmet!",
+   "evaluation": "1. Put in en or à: ... bus, ... pied, ... moto, ... avion.\n2. Translate: My mother goes to the market by taxi.\n3. Complete with prendre: Nous ... le train. Je ... le bus.\n4. Answer: Comment vas-tu à l'école ?\n5. Which means of transport is it? Il est très rapide. Il est dans le ciel. (le ciel = the sky)\n6. What must you wear on a motorcycle? Answer in French.\nAnswers:\n1. en bus, à pied, à moto, en avion\n2. Ma mère va au marché en taxi.\n3. prenons, prends\n4. Example: Je vais à l'école à pied.\n5. l'avion\n6. un casque",
+   "conclusion": "Call \"en !\" or \"à !\" when students name a means of transport. Then count again how the class comes to school, this time with French sentences: \"Vingt élèves vont à l'école à pied.\"",
+   "assignment": "1. Draw four means of transport and write a sentence for each, for example: Je vais à Lagos en bus.\n2. Correct: (a) Je vais à l'école en pied. (b) Il va à Kano à avion. (c) Tu prend le bus.\n3. Write three safety rules for the road in French or in English.\nAnswers:\n2. (a) à pied (b) en avion (c) Tu prends le bus.\n3. Examples: Portez un casque ! Attachez la ceinture ! Regardez à gauche et à droite !",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Les moyens de transport (not to scale)",
+     "alt": "Eight means of transport with name and small word: une voiture, en voiture; un bus, en bus; un train, en train; un avion, en avion; une moto, à moto; un vélo, à vélo; un bateau, en bateau; une pirogue, en pirogue."
+    }
+   ],
+   "same": "j1-french-3-04"
+  },
+  {
+   "topic": "Les signes de la route",
+   "subtopic": "Reading road signs: shape, colour and meaning",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. name the three important shapes of road signs\n2. say in French what eight signs mean\n3. use il faut and il ne faut pas to explain a sign\n4. cross a road safely and say the rules",
+   "materials": "Figure 1 on the board, three shapes of carton (a triangle, a circle, a rectangle), chalkboard.",
+   "previous_knowledge": "Students know means of transport, aller with places and the safety orders of the last lesson.",
+   "introduction": "Whistle and hold your flat hand up. Everybody stops talking. Ask, \"I said nothing. Why did you stop?\" (Everybody knows the sign.) \"A driver from Cotonou, a driver from Kano and a driver from Yaoundé speak different languages, but all of them can read one thing. What is it?\" (road signs)",
+   "presentation": "Step 1: Shape speaks first. Hold up the three shapes.\nun triangle = a triangle: Attention ! Danger ! (It warns.)\nun cercle = a circle: with a red border it forbids, all blue it gives an order.\nun rectangle = a rectangle: it informs.\nThe three colours to know: rouge (red), bleu (blue), blanc (white). One sign has a shape of its own: le stop, with eight sides, so that it is known even when it is dirty or seen from behind.\n\nStep 2: Eight signs. Draw Figure 1 on the board. Say each name two times; students repeat.\n1 Stop = stop\n2 Cédez le passage = give way\n3 Sens interdit = no entry (for vehicles)\n4 Vitesse limitée à 50 = speed limit 50\n5 Attention, enfants ! = look out for children\n6 Virage à droite = bend to the right\n7 Passage pour piétons = pedestrian crossing (un piéton = a person on foot)\n8 Hôpital = hospital\nPlay: call a number, the class gives the name; then the other way round.\n\nStep 3: What must we do? Two patterns are enough. They never change:\nil faut + infinitive = one must; il ne faut pas + infinitive = one must not.\nIl faut s'arrêter. = One must stop. (1)\nIl ne faut pas entrer. = One must not go in. (3)\nIl ne faut pas rouler à 80. = One must not drive at 80. (4)\nIl faut faire attention. = One must be careful. (5)\nStudents match: you say the sentence, they show the sign. Then ask, \"Which sentence fits sign 6?\" (Il faut rouler lentement. = One must drive slowly.)\n\nStep 4: On foot. Act a crossing with two chalk lines on the floor. The class says the rules while two students show them:\nJe m'arrête. = I stop.\nJe regarde à gauche, à droite et encore à gauche. = I look left, right and left again.\nJe traverse. = I cross.\nJe ne cours pas. = I do not run.\nAlso: Je ne joue pas sur la route. = I do not play on the road. At night, light clothes help the driver to see us.\n\nStep 5: Signs around us. In pairs students write down two signs or boards that they have seen on the way to school and say them in French with Il y a: Il y a un stop. Il y a un passage pour piétons près de l'école. (près de = near) Not every dangerous place has a sign, so eyes and ears stay open.\n\nBoard summary:\nLes signes de la route (road signs); un panneau = a sign, a board\nun triangle : danger; un cercle rouge : interdit; un cercle bleu : ordre; un rectangle : information\nStop; Cédez le passage = give way; Sens interdit = no entry\nVitesse limitée à 50 = speed limit 50\nVirage à droite = bend to the right; un passage pour piétons = pedestrian crossing\nIl faut s'arrêter. = One must stop.\nIl ne faut pas entrer. = One must not go in.\nJe regarde à gauche, à droite et encore à gauche. = I look left, right and left again.\nJe traverse. = I cross.",
+   "evaluation": "1. Which shape warns of danger? Say it in French.\n2. What does \"Cédez le passage\" mean?\n3. Look at Figure 1, number 3. What must a driver not do? Answer in French.\n4. Complete: Il ... s'arrêter. (at the stop sign)\n5. What is \"un piéton\"?\n6. Say in French: I look left and right.\nAnswers:\n1. un triangle\n2. Give way.\n3. Il ne faut pas entrer.\n4. faut\n5. a person who goes on foot\n6. Je regarde à gauche et à droite.",
+   "conclusion": "Living signs: a student shows a sign with the arms or draws it in the air. The class calls the French name and does what it says. Last sign: Stop ! Everybody stands still.",
+   "assignment": "1. Draw four road signs with the right shape and colour and write the French name under each.\n2. Write il faut or il ne faut pas: (a) ... regarder à gauche. (b) ... jouer sur la route. (c) ... traverser au passage pour piétons.\n3. Show somebody at home how to cross a road and say the steps in French.\nAnswers:\n2. (a) Il faut (b) Il ne faut pas (c) Il faut",
+   "id": "j1-french-2025-2-10",
+   "term": 2,
+   "week": 10,
+   "covers": [
+    "Annonces, signes de route et panneaux"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Huit panneaux",
+     "alt": "Eight road signs. 1: a red sign with eight sides, Stop. 2: a triangle with its point down, Cédez le passage. 3: a red circle with a white bar, Sens interdit. 4: a circle with red border and 50, Vitesse limitée. 5: a triangle with two children. 6: a triangle with a bend to the right. 7: a blue square with a person who crosses. 8: a blue square with H, Hôpital."
+    }
+   ]
+  },
+  {
+   "topic": "Écrire des phrases courtes",
+   "subtopic": "Verbs in -er and five rules for a good short sentence",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. form the present tense of verbs in -er\n2. put the words of a sentence in the right order\n3. check a sentence with five rules\n4. write five short sentences about a day",
+   "materials": "Word cards for three sentences, chalkboard.",
+   "previous_knowledge": "Students have used habiter, regarder and traverser with je and know days, times and places.",
+   "introduction": "Write this without a word and wait: \"zainab mange du riz le lundi a midi\". Some students will frown. Ask, \"How many little things are wrong?\" Let pairs count. (the capital letter, the accent of à, the full stop) \"The words are right, and still it looks like a shirt without buttons. Today we sew the buttons on.\"",
+   "presentation": "Step 1: One family of verbs. Most French verbs end in -er. Take away -er and add the endings. Model: parler (to speak):\nje parle, tu parles, il / elle parle, nous parlons, vous parlez, ils / elles parlent\nFour forms sound the same: parle, parles, parle, parlent. Only nous and vous are different for the ear. Say the verb in two rows like a song.\nIn the same way: habiter (to live), regarder (to look at), écouter (to listen), travailler (to work), manger (to eat), aider (to help), arriver (to arrive). Before a vowel je becomes j': j'aide, j'arrive. Note nous mangeons with e, which keeps the soft sound.\n\nStep 2: The train of words. A short sentence is a train: who + does + what + when or where.\nZainab + mange + du riz + à midi.\nNous + écoutons + le professeur + en classe.\nGive the word cards of a sentence to students; they stand in order. The time word may also be the engine in front: Le lundi, Zainab mange du riz.\n\nStep 3: Five rules. Number them with the fingers of a hand:\n1. A capital letter at the beginning and for names.\n2. The verb agrees with the person: tu parles, ils parlent.\n3. The noun has its small word: le, la, un, une, des, mon ...\n4. Accents and apostrophes stand in their place: à, école, j'habite.\n5. A full stop at the end. Days and months stay small: lundi, mars.\nReturn to the sentence of the beginning and correct it: Zainab mange du riz le lundi à midi.\n\nStep 4: The sentence doctor. Write four ill sentences; groups heal them.\na) Tu parle français. b) Nous habitons a Yola. c) Élève arrive à huit heures. d) Mon frère travailler à Lagos.\nAnswers: a) Tu parles français. b) Nous habitons à Yola. c) L'élève arrive à huit heures. (or: Un élève arrive ...) d) Mon frère travaille à Lagos.\nAsk each time for the number of the rule (2, 4, 3, 2).\n\nStep 5: Join two sentences. et = and, mais = but.\nJ'aide ma mère et je regarde la télévision.\nJ'habite à Yola, mais mon père travaille à Abuja.\nThen students write five sentences about a real or invented day, with at least three verbs in -er, one time and one et or mais. They read them through five times, one finger for each rule, and exchange papers.\n\nBoard summary:\nLes verbes en -er : parler (to speak)\nje parle, tu parles, il / elle parle, nous parlons, vous parlez, ils / elles parlent\nhabiter, regarder, écouter, travailler, aider, arriver\nmanger : nous mangeons\nOrder: who + verb + what + when or where\nZainab mange du riz à midi. = Zainab eats rice at noon.\nFive rules: 1 capital letter, 2 verb form, 3 small word, 4 accents, 5 full stop\net = and; mais = but\nJ'habite à Yola, mais mon père travaille à Abuja.",
+   "evaluation": "1. Give the forms: nous (regarder), ils (aider), tu (arriver).\n2. Put in order: à / arrive / huit heures / Femi\n3. Correct: elle habitent à Warri\n4. What is \"nous\" with manger?\n5. Join with mais: Je parle anglais. Mon ami parle français.\n6. Name the five rules.\nAnswers:\n1. nous regardons, ils aident, tu arrives\n2. Femi arrive à huit heures.\n3. Elle habite à Warri. (or: Elles habitent à Warri.)\n4. nous mangeons\n5. Je parle anglais, mais mon ami parle français.\n6. capital letter, verb form, small word, accents and apostrophes, full stop",
+   "conclusion": "Dictate one sentence: \"Le samedi, nous aidons nos parents.\" (nos = our) Count the fingers of the hand aloud, one rule at a time. Who has all five buttons on the shirt?",
+   "assignment": "1. Conjugate écouter and travailler in the present tense.\n2. Heal the sentences: (a) ils habite à Kano (b) Je regarde télévision. (c) le mardi, ma sœur arrive a midi.\n3. Write six short sentences about a person in your family and check them with the five rules.\nAnswers:\n1. j'écoute, tu écoutes, il / elle écoute, nous écoutons, vous écoutez, ils / elles écoutent; je travaille, tu travailles, il / elle travaille, nous travaillons, vous travaillez, ils / elles travaillent\n2. (a) Ils habitent à Kano. (or: Il habite à Kano.) (b) Je regarde la télévision. (c) Le mardi, ma sœur arrive à midi.",
+   "id": "j1-french-2025-3-01",
+   "term": 3,
+   "week": 1,
+   "covers": [
+    "L'écriture des phrases courtes"
+   ]
+  },
+  {
+   "id": "j1-french-2025-3-02",
+   "term": 3,
+   "week": 2,
+   "topic": "Les loisirs",
+   "subtopic": "Free time 1: what we do to enjoy ourselves; jouer à and jouer de",
+   "minutes": 40,
+   "covers": [
+    "Goûts et préférences"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name eight free-time activities in French\n2. use jouer à for games and jouer de for musical instruments\n3. ask a friend what he or she does in free time\n4. carry out a small class survey in French",
+   "materials": "Figure 1 on the board, a ball, a drum or an empty tin, chalkboard.",
+   "previous_knowledge": "Students can conjugate verbs in -er in the present tense.",
+   "introduction": "Bounce a ball twice, drum on the table, then pretend to read a book and laugh. Ask, \"What do these three have in common? Is it work?\" (No, it is fun.) Write \"les loisirs\" on the board: the things we do when work is finished.",
+   "presentation": "Step 1: Activities. Draw Figure 1 and say each activity with an action:\njouer au football (to play football), danser (to dance), chanter (to sing), écouter de la musique (to listen to music), regarder la télévision (to watch television), dessiner (to draw), nager (to swim), lire (to read), jouer du tambour (to play the drum).\nAdd: bavarder avec des amis (to chat with friends), jouer aux cartes (to play cards). All except lire are regular verbs in -er. For lire learn now: je lis, tu lis, il / elle lit.\nNager has a small extra e with nous: nous nageons, so that g keeps its soft sound.\n\nStep 2: Two little words after jouer. A game takes à, an instrument takes de:\nà + le = au: jouer au football, au ludo; à + les = aux: jouer aux cartes, aux dames (draughts)\nde + le = du: jouer du tambour, du piano; de + la: jouer de la guitare\nQuick test: you say the noun, the class says the whole: \"le basket\" - \"jouer au basket\"; \"la guitare\" - \"jouer de la guitare\".\n\nStep 3: Question and answer. pendant le temps libre = in free time.\nQu'est-ce que tu fais pendant ton temps libre ? = What do you do in your free time?\nJe joue au football et j'écoute de la musique.\nPour me distraire, je lis. = To enjoy myself, I read.\nLearn the verb faire (to do, to make): je fais, tu fais, il / elle fait, nous faisons, vous faites, ils / elles font.\n\nStep 4: Dialogue.\nEmeka : Qu'est-ce que tu fais le samedi, Fatima ?\nFatima : Le samedi, je dessine et je regarde la télévision. Et toi ?\nEmeka : Moi, je joue au football avec mes amis. Le soir, je joue du tambour.\nFatima : Mon frère chante très bien !\nExplain: le samedi = on Saturdays, every Saturday. Read it, act it, change the activities.\n\nStep 5: Survey. Every student asks five others: Qu'est-ce que tu fais pendant ton temps libre ? and makes a tick on a list. Then they report: Trois élèves dansent. Un élève nage. (Three pupils dance. One pupil swims.) Add in English: we swim only where an adult watches and the water is safe.\n\nBoard summary:\nLes loisirs (free-time activities)\ndanser = to dance; chanter = to sing; dessiner = to draw; nager = to swim\nécouter de la musique = to listen to music\nregarder la télévision = to watch television\nlire = to read: je lis, tu lis, il / elle lit\nGames: jouer à: jouer au football, jouer aux cartes\nInstruments: jouer de: jouer du tambour, jouer de la guitare\nfaire: je fais, tu fais, il / elle fait, nous faisons, vous faites, ils / elles font\nQu'est-ce que tu fais pendant ton temps libre ? = What do you do in your free time?\nPour me distraire, je lis. = To enjoy myself, I read.",
+   "evaluation": "1. Name four free-time activities in French.\n2. Complete: Je joue ... football. Il joue ... guitare.\n3. Complete with faire: Nous ... du sport.\n4. Translate: On Saturdays, I listen to music.\n5. Ask a friend in French what he or she does in free time.\n6. Correct the mistake: Elle joue au tambour.\nAnswers:\n1. Any four, for example: danser, chanter, lire, dessiner.\n2. au, de la\n3. faisons\n4. Le samedi, j'écoute de la musique.\n5. Qu'est-ce que tu fais pendant ton temps libre ?\n6. Elle joue du tambour.",
+   "conclusion": "Two students act a free-time activity together; the class calls \"Vous jouez aux cartes !\" or \"Vous dansez !\" Close with the result of the survey: which activity has most ticks?",
+   "assignment": "1. Write four sentences about what you do in your free time.\n2. Put in au, aux, du or de la: (a) jouer ... basket (b) jouer ... piano (c) jouer ... dames (d) jouer ... guitare\n3. Ask an older person how children played in the past and write two sentences in French with \"Les enfants ...\"\nAnswers:\n2. (a) au (b) du (c) aux (d) de la\n3. Example: Les enfants jouent aux dames. Ils racontent des contes. (The present tense is enough.)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Les loisirs",
+     "alt": "Nine drawn persons in their free time: jouer au football, danser, chanter, écouter de la musique at a radio, regarder la télévision, dessiner at a table, nager, lire a book, jouer du tambour."
+    }
+   ],
+   "same": "j1-french-3-01"
+  },
+  {
+   "id": "j1-french-2025-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "J'aime, je n'aime pas",
+   "subtopic": "Free time 2: likes and dislikes with aimer, adorer, préférer and détester",
+   "minutes": 40,
+   "covers": [
+    "Goûts et préférences"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what they love, like, do not like and hate\n2. put a second verb in the infinitive after aimer\n3. use ne ... pas with activities\n4. compare their tastes with those of a partner",
+   "materials": "Chalkboard, four signs for the corners of the room (Figure 1), slips of paper.",
+   "previous_knowledge": "Students can name free-time activities and use jouer à and jouer de.",
+   "introduction": "Draw four faces on the board: a very happy one, a happy one, a sad one and an angry one. Say \"le football\" and point to the face that shows your own feeling. Say \"laver les marmites\" (washing the pots) and point again. Students laugh and guess the meaning of the faces.",
+   "presentation": "Step 1: Four steps of liking. Draw Figure 1 and read from the top:\nJ'adore danser. = I love dancing.\nJ'aime danser. = I like dancing.\nJe n'aime pas danser. = I do not like dancing.\nJe déteste danser. = I hate dancing.\nAlso: J'aime beaucoup lire. = I like reading very much. Je préfère dessiner. = I prefer drawing.\n\nStep 2: Two verbs together. The first verb changes with the person; the second stays in the infinitive, the form of the dictionary:\nj'aime nager, tu aimes nager, il aime nager, nous aimons nager\nA common mistake is \"j'aime nage\". Let students correct it.\nAfter these verbs a noun takes le, la, l' or les: J'aime le football. J'aime la musique. J'aime les contes. In English we say \"I like music\" without \"the\"; in French the small word must stand.\n\nStep 3: Say no. Je n'aime pas le bruit. Tu n'aimes pas chanter ? Elle ne danse pas. Remember n' before a vowel and ne before a consonant. After pas in this kind of sentence le, la and les do not change: Je n'aime pas la télévision.\nPractice: students turn round four sentences: J'aime lire. Il regarde la télévision. Nous jouons aux cartes. Elles adorent danser.\nAnswers: Je n'aime pas lire. Il ne regarde pas la télévision. Nous ne jouons pas aux cartes. Elles n'adorent pas danser.\n\nStep 4: Four corners. Hang the four signs in the corners. Call \"chanter\", \"le football\", \"lire\", \"les dames\". Students go to the corner of their feeling and say the sentence together. For a crowded class: they stay at their place and show four, three, two or one finger.\n\nStep 5: Same or different? Partners compare:\nSade : J'aime danser. Et toi ?\nJohn : Moi aussi ! (Me too!) J'adore danser. Mais je n'aime pas dessiner.\nSade : Moi non plus. (Me neither.) Je préfère lire.\nRule: moi aussi after a yes sentence; moi non plus after a no sentence. Then each student writes two things that are the same for both: Nous aimons lire. Nous n'aimons pas le bruit.\n\nBoard summary:\nLes goûts (tastes)\nJ'adore ... = I love; J'aime ... = I like; J'aime beaucoup ... = I like very much\nJe n'aime pas ... = I do not like; Je déteste ... = I hate\nJe préfère ... = I prefer\naimer + infinitive: J'aime danser. Nous aimons lire.\naimer + le, la, l', les: J'aime le football. J'aime la musique.\nNegative: Je n'aime pas chanter. Elle ne danse pas.\nMoi aussi. = Me too. Moi non plus. = Me neither.\nExample: Sade aime danser, mais elle n'aime pas dessiner. Elle préfère lire.",
+   "evaluation": "1. Put in order from love to hate: je déteste, j'aime, j'adore, je n'aime pas.\n2. Correct the mistake: Il aime joue au football.\n3. Translate: I like music, but I do not like noise.\n4. Make negative: Ils regardent la télévision.\n5. Your friend says \"Je n'aime pas les cartes\". You feel the same. What do you say?\n6. Write one true sentence with \"Je préfère\".\nAnswers:\n1. j'adore, j'aime, je n'aime pas, je déteste\n2. Il aime jouer au football.\n3. J'aime la musique, mais je n'aime pas le bruit.\n4. Ils ne regardent pas la télévision.\n5. Moi non plus.\n6. Example: Je préfère nager.",
+   "conclusion": "Each student whispers one like to the neighbour, who tells the class: \"Bala aime dessiner.\" The class answers with \"Moi aussi !\" where it is true.",
+   "assignment": "1. Write six sentences: two with \"J'aime\", two with \"Je n'aime pas\", one with \"J'adore\" and one with \"Je préfère\".\n2. Write in French: (a) She loves reading. (b) We like football. (c) They (boys) do not like dancing.\n3. Interview somebody at home about his or her tastes and write three sentences with il or elle.\nAnswers:\n2. (a) Elle adore lire. (b) Nous aimons le football. (c) Ils n'aiment pas danser.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Quatre degrés : adorer, aimer, ne pas aimer, détester",
+     "alt": "Four faces from left to right: a laughing face with hearts, J'adore; a smiling face, J'aime; a sad face, Je n'aime pas; an angry face, Je déteste."
+    }
+   ],
+   "same": "j1-french-3-02"
+  },
+  {
+   "id": "j1-french-2025-3-04",
+   "term": 3,
+   "week": 4,
+   "topic": "Un voyage à Calabar",
+   "subtopic": "Travelling 2: preparing a journey, at the motor park and telling about a trip",
+   "minutes": 80,
+   "covers": [
+    "Lecture des documents simples",
+    "L'écriture des phrases courtes"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. name six things for a journey in French\n2. buy a bus ticket in a short dialogue\n3. say what they are going to do with aller and the infinitive\n4. write a short text about a journey",
+   "materials": "Figure 1 (a bus ticket) on the board, a small travelling bag with real things, slips of paper as tickets.",
+   "previous_knowledge": "Students know the means of transport, the time, the verb aller and big numbers.",
+   "introduction": "Come in with a small travelling bag. Take out a toothbrush, a water bottle and a shirt, one after the other. Ask, \"What am I going to do?\" When somebody says \"travel\", write: \"Je vais voyager.\" Ask which other things should be in the bag.",
+   "presentation": "Step 1: Pack the bag. voyager = to travel (nous voyageons, like nager). un voyage = a journey. Je prépare mon sac. (I prepare my bag.)\ndes vêtements (clothes), des chaussures (shoes), une brosse à dents (toothbrush), du savon (soap), une bouteille d'eau (bottle of water), un livre, un billet (ticket), de l'argent (money).\nGame: \"Dans mon sac, il y a ...\" Each student repeats and adds one thing.\n\nStep 2: What are we going to do? French makes an easy future with aller + infinitive:\nJe vais voyager demain. = I am going to travel tomorrow.\nTu vas prendre le bus. = You are going to take the bus.\nNous allons visiter le musée. = We are going to visit the museum.\nOnly aller changes; the second verb stays in the infinitive. For a person we say aller voir: Je vais voir ma tante. (I am going to see my aunt.)\nStudents say three plans for the next holidays.\n\nStep 3: Read a ticket. Draw Figure 1 and ask: Où va le bus ? À quelle heure est le départ ? Quel est le prix ? le départ (departure), l'arrivée (arrival), le prix (price), la place (seat).\nAnswers: Il va à Calabar. Le départ est à sept heures et demie. Le prix est neuf mille cinq cents nairas.\nEnd of the first period.\n\nStep 4: At the motor park. la gare routière = motor park.\nVoyageur : Bonjour, Madame. Je voudrais un billet pour Calabar, s'il vous plaît.\nEmployée : Pour aujourd'hui ou pour demain ?\nVoyageur : Pour demain matin. À quelle heure est le départ ?\nEmployée : À sept heures et demie. Voici votre billet. C'est la place douze.\nVoyageur : Merci, Madame. Le voyage est long ?\nEmployée : Oui, un peu. Bon voyage !\nExplain: je voudrais = I would like; voici = here is; votre = your (polite); bon voyage = have a good journey. Read, then act with other towns and times.\n\nStep 5: Read about a trip.\n\"Demain, Aisha va voyager avec son père. Ils habitent à Enugu et ils vont à Calabar. Ils vont prendre le bus à sept heures et demie. À Calabar, ils vont voir la rivière et visiter un musée. Aisha va manger du poisson. Elle est très contente !\"\nNew: du poisson (fish), content, contente (happy). Questions: Avec qui voyage Aisha ? Comment vont-ils à Calabar ? Que va-t-elle manger ? (What is she going to eat?)\nAnswers: Elle voyage avec son père. Ils vont à Calabar en bus. Elle va manger du poisson.\n\nStep 6: Write. Students write six sentences about a journey they are going to make or dream of: where, with whom, how, at what time, what they are going to see, how they feel.\n\nBoard summary:\nUn voyage (a journey); voyager = to travel; la gare routière = motor park\nun billet = ticket; le départ = departure; l'arrivée = arrival; le prix = price\ndes vêtements = clothes; une brosse à dents = toothbrush; de l'argent = money\nGoing to do: aller + infinitive\nJe vais voyager demain. = I am going to travel tomorrow.\nNous allons prendre le bus. = We are going to take the bus.\nJe voudrais un billet pour Calabar, s'il vous plaît. = I would like a ticket to Calabar, please.\nÀ quelle heure est le départ ? = At what time is the departure?\nvisiter un musée = to visit a museum; aller voir ma tante = to go and see my aunt\nBon voyage ! = Have a good journey!",
+   "evaluation": "1. Name four things for the travelling bag in French.\n2. Complete: Demain, je ... voyager. Nous ... prendre le train.\n3. Ask politely for a ticket to Jos.\n4. Read Figure 1: À quelle heure est le départ ?\n5. Correct the mistake: Elle va mange du poisson.\n6. What do you say to somebody who starts a journey?\nAnswers:\n1. Any four, for example: des vêtements, du savon, un livre, une brosse à dents.\n2. vais, allons\n3. Je voudrais un billet pour Jos, s'il vous plaît.\n4. Le départ est à sept heures et demie.\n5. Elle va manger du poisson.\n6. Bon voyage !",
+   "conclusion": "The class sits in two rows like in a bus. The \"driver\" asks five passengers: \"Où allez-vous ?\" \"Qu'est-ce que vous allez faire ?\" At the end all say \"Bon voyage !\"",
+   "assignment": "1. Copy your text about a journey without mistakes.\n2. Translate: (a) I am going to see my grandmother. (b) They (boys) are going to visit Abuja. (c) The departure is at nine o'clock.\n3. Write a dialogue of six lines at the motor park with another town.\nAnswers:\n2. (a) Je vais voir ma grand-mère. (b) Ils vont visiter Abuja. (c) Le départ est à neuf heures.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Un billet de bus (invented)",
+     "alt": "An invented bus ticket: from Enugu to Calabar, date lundi 12 mai, departure 7 h 30, seat 12, price 9 500 nairas."
+    }
+   ],
+   "from": "j1-french-3-05"
+  },
+  {
+   "topic": "Lire une affiche, un emploi du temps, une étiquette",
+   "subtopic": "How to read simple papers of daily life quickly",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. look for one fact in a paper without reading every word\n2. read a poster, a school timetable and a label\n3. answer questions on the three papers in French\n4. make a small poster of their own",
+   "materials": "Figure 1 on the board, empty packets or bottles with labels if possible, half sheets of paper.",
+   "previous_knowledge": "Students can read a ticket and an invitation, the time, dates, days and big numbers.",
+   "introduction": "Hold up a packet or bottle for three seconds and hide it. \"What is in it? How much? How did you know so fast?\" Students explain: big letters, a picture, a number. \"You did not read every word. You fished for what you needed. We do the same with French papers.\"",
+   "presentation": "Step 1: Fish, do not drink the river. Write three steps:\n1. What kind of paper is it? Look at the shape, the picture, the biggest word.\n2. What do I want to know? One question.\n3. Where can the answer stand? Near a number, a day, a name of a place.\nUnknown words may stay unknown if the question does not need them.\n\nStep 2: The poster. Draw Figure 1, or write the three papers on the board. Look at paper A, une affiche = a poster:\n\"GRAND MATCH DE FOOTBALL. JSS 1 contre JSS 2. Samedi 9 mai, à 10 h. Stade de l'école. Entrée gratuite.\"\ncontre = against; entrée gratuite = free entrance; 10 h = dix heures.\nAsk: C'est quel jour ? C'est à quelle heure ? C'est où ? Quel est le prix ?\nAnswers: C'est le samedi 9 mai. C'est à dix heures. C'est au stade de l'école. C'est gratuit.\n\nStep 3: The timetable. Paper B, un emploi du temps = a timetable. Read a line across and a line down.\nles maths, l'anglais, le français, les sciences, le sport, la récréation (break)\nLe lundi, à huit heures, il y a maths. Le mardi, à neuf heures, il y a français.\nAsk: Qu'est-ce qu'il y a le mercredi à huit heures ? (français) Quel jour est-ce qu'il y a sport ? (le mercredi) À quelle heure est la récréation ? (à dix heures)\nStudents then ask each other two questions.\n\nStep 4: The label. Paper C, une étiquette = a label:\n\"JUS D'ANANAS. 50 cl. Ingrédients : ananas, eau, sucre. À boire frais. À consommer avant le 30/11. Prix : 600 nairas.\"\nQuestions: C'est quoi ? Combien ça coûte ? What are the three things in it? Until when can one drink it?\nAnswers: C'est du jus d'ananas. Ça coûte six cents nairas. Pineapple, water, sugar. Until 30 November.\nWords: le jus = juice; l'ananas = pineapple; le sucre = sugar; frais = cool, fresh; à consommer avant le ... = to be used before ...\nSay why the last line matters: old food and drink can make us ill.\n\nStep 5: Race. Close the books. Ask eight mixed questions on the three papers; groups answer with one word in French. A right answer gives one point, a full sentence two.\n\nStep 6: Our poster. Pairs make a poster for a real or invented event of the class: what, who, day, hour, place, price. At most fifteen words, one of them very big. They hang it up; others read it and ask one question.\n\nBoard summary:\nLire vite (to read quickly): 1 kind of paper, 2 my question, 3 where to look\nune affiche = poster; un emploi du temps = timetable; une étiquette = label\ncontre = against; entrée gratuite = free entrance\nla récréation = break; les maths, l'anglais, les sciences, le sport\nles ingrédients; le jus = juice; le sucre = sugar\nà consommer avant le ... = to be used before ...\nC'est où ? C'est quel jour ? C'est à quelle heure ?\nCombien ça coûte ? Ça coûte six cents nairas. = How much is it? It costs 600 naira.",
+   "evaluation": "1. Look at the poster in Figure 1: Le match, c'est quel jour ?\n2. What does \"entrée gratuite\" mean?\n3. Look at the timetable: Qu'est-ce qu'il y a le lundi à neuf heures ?\n4. Name two things in the juice in French.\n5. Today is 2 December. May we still drink the juice? Which line tells you?\n6. What is \"une étiquette\"?\nAnswers:\n1. C'est le samedi 9 mai.\n2. One does not pay to go in.\n3. Il y a anglais.\n4. Two of: l'ananas, l'eau, le sucre\n5. No. À consommer avant le 30/11.\n6. a label",
+   "conclusion": "Each pair reads the biggest word of another pair's poster aloud and says whether they will come: \"Oui, avec plaisir !\" or \"Désolés, nous ne pouvons pas !\" (Sorry, we cannot!)",
+   "assignment": "1. Write your own timetable for two days in French.\n2. Find a packet or label at home with any French word on it, or make a French label for a drink. Write what, how much, and until when.\n3. Answer with the poster: (a) Qui joue contre JSS 2 ? (b) Où est le match ? (c) À quelle heure ?\nAnswers:\n3. (a) JSS 1 (b) Au stade de l'école. (c) À dix heures.",
+   "id": "j1-french-2025-3-05",
+   "term": 3,
+   "week": 5,
+   "covers": [
+    "Lecture des documents simples"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Trois papiers (inventés)",
+     "alt": "Three invented papers. A, a poster: Grand match de football, JSS 1 contre JSS 2, samedi 9 mai à 10 h, stade de l'école, entrée gratuite. B, a timetable for lundi, mardi, mercredi: 8 h maths, sciences, français; 9 h anglais, français, maths; 10 h récréation; 11 h français, anglais, sport. C, a label: Jus d'ananas, 50 cl, ananas, eau, sucre, à consommer avant le 30/11, 600 nairas."
+    }
+   ]
+  },
+  {
+   "topic": "Votre attention, s'il vous plaît !",
+   "subtopic": "Hearing, reading and making announcements",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. understand the main facts of three short announcements\n2. name the parts of a good announcement\n3. repeat a fact that was not heard well\n4. make an announcement for the class or the school",
+   "materials": "The three announcements on a paper for the teacher, a rolled sheet of paper as a loudspeaker, chalkboard with an empty table.",
+   "previous_knowledge": "Students read posters and tickets and know places, times, prices and the near future with aller.",
+   "introduction": "Roll a sheet of paper, hold it to your mouth and say with a nasal voice, \"Votre attention, s'il vous plaît !\" Stop. Everybody looks at you. Ask, \"Where do we hear such a voice?\" (motor park, church or mosque, market, school assembly, radio) \"Does the speaker wait until you find your pencil? No. So we must train our ears.\"",
+   "presentation": "Step 1: How it is built. Write four parts on the board:\n1 the call: Votre attention, s'il vous plaît ! = Your attention, please!\n2 the fact: what, when, where\n3 what to do: Venez ... ! Apportez ... ! Attendez ... ! (Come! Bring! Wait!)\n4 the end: Merci. / Merci de votre attention.\n\nStep 2: Before listening. Draw a table on the board with the columns Qui ? Quoi ? Quand ? Où ? and three empty rows. Give the new words: le départ (departure), en retard (late), une réunion (a meeting), perdu (lost), trouvé (found). Students only write key words while they listen, not sentences.\n\nStep 3: Listen. Read each text three times: once without writing, once with writing, once for checking.\nA. At school: \"Votre attention, s'il vous plaît ! Il y a une réunion du club de français demain, mercredi, à deux heures, dans la classe de JSS 1. Apportez un stylo et un cahier. Merci.\"\nB. At the motor park: \"Chers voyageurs, attention ! Le bus pour Cotonou est en retard. Le départ est à onze heures et demie, et non à dix heures. Attendez près de la porte trois. Merci.\"\nC. On the radio: \"Un enfant de quatre ans est au commissariat du marché central. Il s'appelle Sunday. Il porte une chemise bleue. Chers parents, venez vite, s'il vous plaît !\"\nNew: le commissariat = police station; une chemise bleue = a blue shirt; vite = quickly.\n\nStep 4: Compare. Fill the table together:\nA: le club de français | une réunion | demain, à deux heures | classe de JSS 1\nB: les voyageurs pour Cotonou | bus en retard | départ à onze heures et demie | porte trois\nC: les parents de Sunday | un enfant perdu | maintenant | commissariat, marché central\nAsk, \"Which word told you that there is a problem in B?\" (en retard) \"Which number in B is the wrong one for the traveller?\" (dix heures)\n\nStep 5: If I did not hear. Practise two kind questions: Pardon, à quelle heure ? = Sorry, at what time? Pouvez-vous répéter, s'il vous plaît ? = Can you repeat, please? Read A again and cough on the hour; students ask.\n\nStep 6: Make one. Groups of three write an announcement of four or five short sentences with the four parts: a match, a lost bag, a visit, clean-up day. They read it through the paper loudspeaker, slowly and clearly. The class notes quoi, quand, où. If all have the same facts, it was a good announcement.\n\nBoard summary:\nUne annonce (an announcement)\n1 Votre attention, s'il vous plaît ! = Your attention, please!\n2 quoi, quand, où = what, when, where\n3 Venez ! Apportez ! Attendez ! = Come! Bring! Wait!\n4 Merci de votre attention. = Thank you for your attention.\nune réunion = meeting; en retard = late; perdu = lost; trouvé = found\nLe bus pour Cotonou est en retard. = The bus to Cotonou is late.\nPouvez-vous répéter, s'il vous plaît ? = Can you repeat, please?",
+   "evaluation": "1. How does an announcement begin in French?\n2. Listen again to B: À quelle heure est le départ ?\n3. What must the members of the French club bring?\n4. What does \"en retard\" mean?\n5. You did not hear well. What do you ask politely?\n6. What is missing? \"Votre attention ! Il y a un match demain, au stade. Merci.\"\nAnswers:\n1. Votre attention, s'il vous plaît !\n2. À onze heures et demie.\n3. a pen and an exercise book (un stylo et un cahier)\n4. late\n5. Pouvez-vous répéter, s'il vous plaît ?\n6. the time",
+   "conclusion": "One announcement goes through the room as a whisper from row to row: \"Réunion demain, à deux heures.\" The last student says it through the loudspeaker. What is left of it?",
+   "assignment": "1. Write an announcement for a lost school bag: what, where, when, to whom to bring it.\n2. Put in order: (a) Merci. (b) Le départ est à neuf heures. (c) Chers voyageurs, attention !\n3. Listen to an announcement in any language today and write down quoi, quand and où in French or English.\nAnswers:\n1. Example: Votre attention, s'il vous plaît ! Un sac bleu est perdu. Il y a un livre dans le sac. Apportez le sac au directeur, s'il vous plaît. Merci.\n2. c, b, a",
+   "id": "j1-french-2025-3-06",
+   "term": 3,
+   "week": 6,
+   "covers": [
+    "Annonces, signes de route et panneaux",
+    "Clips audio et vidéo"
+   ]
+  },
+  {
+   "id": "j1-french-2025-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Quel temps fait-il ?",
+   "subtopic": "Talking about the weather",
+   "minutes": 40,
+   "covers": [
+    "Clips audio et vidéo"
+   ],
+   "objectives": "By the end of the lesson, students should be able to:\n1. ask what the weather is like\n2. describe the weather with \"il fait\", \"il y a\" and \"il pleut\"\n3. match weather pictures with French sentences\n4. give a short weather report",
+   "materials": "Figure 1 on the board, the view from the window, a leaf of paper as microphone.",
+   "previous_knowledge": "Students know days, months and numbers up to 31.",
+   "introduction": "Let students look out of the window for ten seconds in silence. Ask in English for three words about the sky, the wind and the heat. Then point outside and say one true sentence in French, for example \"Il fait chaud !\" while you fan yourself, or \"Il pleut !\" while your fingers make rain.",
+   "presentation": "Step 1: The question. Quel temps fait-il ? = What is the weather like? Watch the trap: here temps means weather, not time. For the clock we ask \"Quelle heure est-il ?\". In temps the letters m, p and s are silent; the sound is a nose vowel.\n\nStep 2: The pictures. Draw Figure 1 and say one sentence for each picture:\nIl y a du soleil. = It is sunny. (Il fait du soleil is also said.)\nIl pleut. = It is raining.\nIl y a des nuages. = It is cloudy.\nIl y a du vent. = It is windy.\nIl y a de l'orage. = There is a thunderstorm.\nIl fait chaud. = It is hot. Il fait froid. = It is cold.\nAlso: Il fait beau. = The weather is fine. Il fait mauvais. = The weather is bad. Il fait frais. = It is cool.\nGive each sentence an action (fan, shiver, blow, fingers for rain). Say the sentence, the class acts; act, and the class says it.\n\nStep 3: Sort the sentences. Let students find three groups on the board:\nil fait + word: chaud, froid, frais, beau, mauvais\nil y a + thing: du soleil, du vent, des nuages, de l'orage\none verb alone: il pleut\nIn all of them \"il\" does not mean \"he\"; it means \"it\".\n\nStep 4: Where and when? Combine with what you know:\nÀ Jos, il fait frais. = In Jos it is cool.\nÀ Maiduguri, il fait très chaud en avril. = In Maiduguri it is very hot in April.\nAujourd'hui, il pleut à Calabar. = Today it is raining in Calabar.\nen + month: en août, en décembre. Students make three sentences of their own with a town, a month and the weather.\n\nStep 5: Le bulletin météo. (The weather report) Read the model, then students prepare in groups of three and present with the paper microphone.\n\"Bonjour ! Nous sommes le mardi 10 juin. À Lagos, il pleut et il y a du vent. À Kano, il y a du soleil et il fait chaud. À Jos, il y a des nuages et il fait frais. Merci et au revoir !\"\nThe class answers: Quel temps fait-il à Kano ?\n\nBoard summary:\nQuel temps fait-il ? = What is the weather like?\nIl fait beau. = It is fine. Il fait mauvais. = The weather is bad.\nIl fait chaud. = It is hot. Il fait froid. = It is cold. Il fait frais. = It is cool.\nIl y a du soleil. = It is sunny.\nIl y a du vent. = It is windy.\nIl y a des nuages. = It is cloudy.\nIl y a de l'orage. = There is a thunderstorm.\nIl pleut. = It is raining.\nÀ Jos, il fait frais. = In Jos it is cool.\nen août = in August\nLe temps means weather here; the clock is l'heure.",
+   "evaluation": "1. Ask in French: What is the weather like?\n2. Complete with fait or y a: Il ... du vent. Il ... froid.\n3. Write in French: It is raining in Lagos.\n4. Translate: Il y a des nuages, mais il fait chaud.\n5. Say what the weather is like today.\n6. Which question asks for the clock: Quel temps fait-il ? or Quelle heure est-il ?\nAnswers:\n1. Quel temps fait-il ?\n2. Il y a du vent. Il fait froid.\n3. Il pleut à Lagos.\n4. It is cloudy, but it is hot.\n5. According to the day, for example: Il fait chaud et il y a du soleil.\n6. Quelle heure est-il ?",
+   "conclusion": "Silent game: a student acts one kind of weather in front of the class. The first one to say the right French sentence acts the next.",
+   "assignment": "1. Draw three weather pictures and write the French sentence under each.\n2. Keep a weather diary for four days in French: Lundi, il ... Mardi, il ...\n3. Write the weather report for your town with three sentences.\nAnswers:\n2. Example: Lundi, il pleut. Mardi, il fait chaud et il y a du soleil.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Quel temps fait-il ?",
+     "alt": "Seven small pictures with sentences: sun, Il y a du soleil; rain, Il pleut; clouds, Il y a des nuages; a tree bent by the wind, Il y a du vent; cloud with lightning, Il y a de l'orage; thermometer at 37 degrees, Il fait chaud; at 8 degrees, Il fait froid."
+    }
+   ],
+   "same": "j1-french-2-04"
+  },
+  {
+   "topic": "Écouter un clip audio",
+   "subtopic": "Listening to a short recording in three rounds",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. prepare their ears with a picture and key words\n2. listen for the main idea first and for details later\n3. complete a text with missing words\n4. speak a short message of their own",
+   "materials": "The text of the clip for the teacher; if there is a phone or radio, the text recorded before the lesson by a colleague or by you; Figure 1 on the board; an exercise book.",
+   "previous_knowledge": "Students know announcements, the weather, family and likes, and the verbs in -er.",
+   "introduction": "Ask for one minute of silence. Everybody writes down what the ear catches: a bird, a motorcycle, a voice. Compare. \"Nobody heard all, but together we heard much. That is the way to listen to French: not every word, but more at every round.\"",
+   "presentation": "Step 1: A clip without internet. Explain the plan in English. The clip is a voice message from Aminata, an invented girl from Parakou in Benin. Play your recording, or read the text aloud behind the students, at a normal speed, so that they have only the voice. If you record it, use your own voice or that of a colleague who agrees.\n\nStep 2: Before. Draw Figure 1 on the board. Ask, \"What may Aminata speak about?\" Students guess from the four pictures: la pluie, la famille, le football, le riz. Write the words on the board. Guessing first makes listening easy.\n\nStep 3: Round one, the whole. Students put the pencils down. Read:\n\"Salut, Dauda ! C'est Aminata. J'habite à Parakou, avec mes parents et mes deux frères. Aujourd'hui, c'est samedi. Il pleut et il fait frais. Je suis à la maison. Mes frères regardent un match de football à la télévision, mais moi, j'aide ma mère. Nous préparons du riz et du poisson. J'adore le poisson ! Et toi, qu'est-ce que tu fais le samedi ? À bientôt !\"\nAsk only: Who speaks? To whom? What is it about? (Aminata, to Dauda, about her Saturday)\nNew: préparer = to prepare, to cook.\n\nStep 4: Round two, details. Write the questions first, then read again. Students answer with key words.\n1. Où habite Aminata ? 2. Combien de frères a-t-elle ? 3. Quel temps fait-il ? 4. Que font ses frères ? 5. Qui aide la mère ?\nAnswers: 1. À Parakou. 2. Deux frères. 3. Il pleut et il fait frais. 4. Ils regardent un match de football. 5. Aminata.\n\nStep 5: Round three, every word. Write with gaps; read slowly:\nAujourd'hui, c'est ... Il ... et il fait frais. Nous ... du riz et du ... J'... le poisson !\nAnswers: samedi, pleut, préparons, poisson, adore.\nThen students read the whole text with the voice of Aminata and try her melody.\n\nStep 6: Answer her. Each student writes four sentences for a voice message back: greeting, town, what I do on Saturday, what I like, goodbye. Pairs sit back to back and speak the message; the partner repeats two facts: \"Tu habites à ... Tu aimes ...\"\n\nBoard summary:\nÉcouter un clip audio (to listen to an audio clip)\nBefore: look at the picture, guess words\nRound 1: who speaks, to whom, about what?\nRound 2: questions: où, combien, quel temps, qui\nRound 3: missing words\nun message vocal = voice message\nAujourd'hui, c'est samedi. Il pleut. = Today is Saturday. It is raining.\nMes frères regardent un match. = My brothers are watching a match.\nNous préparons du riz. = We are cooking rice.\nQu'est-ce que tu fais le samedi ? = What do you do on Saturdays?",
+   "evaluation": "1. What do we listen for in the first round?\n2. Quel jour est-ce dans le message ?\n3. Vrai ou faux ? Aminata regarde le match.\n4. What does she like very much? Answer in French.\n5. Complete: Mes frères ... (regarder) un match.\n6. Answer her question: Qu'est-ce que tu fais le samedi ?\nAnswers:\n1. the whole: who speaks, to whom, about what\n2. C'est samedi.\n3. Faux. Elle aide sa mère.\n4. Elle adore le poisson.\n5. regardent\n6. Example: Le samedi, je joue au football.",
+   "conclusion": "Say three sentences from the message with one wrong word each, for example \"Il fait chaud et il pleut.\" Students knock on the table as soon as they hear the mistake and say it right.",
+   "assignment": "1. Write down your message to Aminata and learn to say it in less than half a minute.\n2. Listen to the radio or to people at home for five minutes and write five French or English words for the sounds and topics you heard.\n3. Right or wrong? Correct the wrong ones: (a) Aminata a trois frères. (b) Il fait frais. (c) Sa mère prépare du pain.\nAnswers:\n1. Example: Salut, Aminata ! C'est Dauda. J'habite à Bauchi. Le samedi, j'écoute la radio et j'aide mon père. J'aime le riz. À bientôt !\n3. (a) Wrong: Elle a deux frères. (b) Right. (c) Wrong: Elle prépare du riz et du poisson.",
+   "id": "j1-french-2025-3-08",
+   "term": 3,
+   "week": 8,
+   "covers": [
+    "Clips audio et vidéo"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Avant d'écouter",
+     "alt": "Four pictures to guess from before listening: la pluie, la famille, le football, le riz."
+    }
+   ]
+  },
+  {
+   "topic": "Regarder un clip vidéo",
+   "subtopic": "Understanding a scene with the eyes and the ears",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, students should be able to:\n1. say what they see in a silent scene\n2. guess what the people say\n3. understand a short dialogue with the help of pictures\n4. act and speak a scene for a clip",
+   "materials": "Figure 1 on the board (four pictures of a scene); if there is power and a phone or projector, a short clip played by two students and filmed before the lesson with their agreement; simple things: a bag, a bottle, a coin.",
+   "previous_knowledge": "Students have listened to a voice message in three rounds and know places, transport, the time and polite words.",
+   "introduction": "Move your lips and your hands for ten seconds as if you talk, but give no sound. Ask, \"What did I say?\" The class guesses from your face. \"You read my eyebrows and my hands. A film gives us two languages at the same time, the language of pictures and the language of words.\"",
+   "presentation": "Step 1: A clip with or without power. With a device, play the clip without sound first. Without one, the four pictures of Figure 1 are our film, and two students are the actors. Draw Figure 1 on the board and cover the balloons. Everything in this lesson works in both ways.\n\nStep 2: First look, no sound. Ask in French; students answer with what they see.\nOù sont-ils ? Ils sont à la gare routière.\nQui est-ce ? C'est une femme et un garçon. (une femme = a woman)\nQu'est-ce que tu vois ? = What do you see? Je vois un bus et un sac. = I see a bus and a bag.\nComment est le garçon ? Il est content ? Non, il est triste. (triste = sad)\nJe vois ... and tu vois ... are enough today.\n\nStep 3: Guess the words. Groups write what the people may say in pictures 2, 3 and 4, one short sentence each. Collect ideas; all good French is welcome.\n\nStep 4: Second look, with sound. Uncover the balloons. Two students read with good voices:\nLe garçon : Excusez-moi, Madame ! Où est le bus pour Abeokuta ?\nLa femme : Il est là, à droite. Mais attention, le départ est à trois heures !\nLe garçon : Et quelle heure est-il ?\nLa femme : Il est trois heures moins cinq. Vite !\nLe garçon : Oh, mon sac ! Où est mon sac ?\nLa femme : Le voici ! Bon voyage !\nLe garçon : Merci beaucoup, Madame !\nNew: là = there; le voici = here it is; merci beaucoup = thank you very much.\nWhich groups had nearly the same words?\n\nStep 5: Questions. 1. Où va le garçon ? 2. À quelle heure est le départ ? 3. Pourquoi est-ce qu'il est triste ? 4. Qui trouve le sac ?\nAnswers: 1. Il va à Abeokuta. 2. À trois heures. 3. Il cherche son sac. (chercher = to look for) 4. La femme.\nAsk, \"Which answer came from the picture, and which only from the words?\" The time came only from the words.\n\nStep 6: Our scene. Groups of three change the place, the town, the lost thing and the hour. One directs and calls \"Silence ! Action ! Coupez !\" (Cut!) They play it once without sound and once with sound. If somebody films, ask all actors first; the film stays in the class and is not put on the internet.\n\nBoard summary:\nRegarder un clip vidéo (to watch a video clip)\nFirst look: no sound, only the picture\nQu'est-ce que tu vois ? = What do you see?\nJe vois un bus et un sac. = I see a bus and a bag.\nSecond look: picture and words\nExcusez-moi, Madame ! Où est le bus pour Abeokuta ?\nIl est là, à droite. = It is there, on the right.\nchercher = to look for; trouver = to find; triste = sad\nLe voici ! = Here it is! Merci beaucoup ! = Thank you very much!\nAsk before you film somebody.",
+   "evaluation": "1. What do we do in the first look?\n2. Look at picture 1 of Figure 1. Qu'est-ce que tu vois ?\n3. What does \"Je cherche mon sac\" mean?\n4. Ask politely where the bus to Ibadan is.\n5. Translate: Here it is!\n6. What must we ask people before we film them?\nAnswers:\n1. We watch without sound and look at the people, the place and the things.\n2. Example: Je vois un garçon, une femme et un bus.\n3. I am looking for my bag.\n4. Excusez-moi, Madame (Monsieur) ! Où est le bus pour Ibadan ?\n5. Le voici !\n6. whether they agree",
+   "conclusion": "Silent film: a group plays its scene without sound, and another group speaks the words for them. Laughing is allowed. The class claps for the lips that fit best.",
+   "assignment": "1. Draw your own scene in four pictures and write a short sentence or balloon for each.\n2. Complete: Je ... un bus. Elle ... son livre (to look for). Le garçon ... triste.\n3. Watch people in the street or at the market for three minutes, or a film without sound, and write four sentences with Je vois ...\nAnswers:\n2. vois, cherche, est\n3. Example: Je vois une femme. Je vois des enfants. Je vois une moto. Je vois un marché.",
+   "id": "j1-french-2025-3-09",
+   "term": 3,
+   "week": 9,
+   "covers": [
+    "Clips audio et vidéo",
+    "Lecture des documents simples"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Un film en quatre images",
+     "alt": "Four pictures. 1: a boy, a woman, a bag and a bus at the motor park. 2: the boy asks, Excusez-moi, Madame ! Où est le bus pour Abeokuta ? 3: a clock shows five to three, the woman says, Il est trois heures moins cinq. Vite ! 4: the woman gives him the bag, Le voici ! Bon voyage !"
+    }
+   ]
+  },
+  {
+   "topic": "Notre journal de classe",
+   "subtopic": "Looking back on the year: a class paper with portraits, signs, announcements and letters",
+   "minutes": 80,
+   "objectives": "By the end of the lesson, students should be able to:\n1. find out what they know well and what they must practise\n2. write a page with short correct sentences\n3. correct a friend's page with the five rules\n4. present a page aloud to others\n5. read the pages of others and answer questions",
+   "materials": "One sheet of paper for each group of four, string or a nail to hang up the pages, chalkboard.",
+   "previous_knowledge": "Students have worked on people, numbers, papers, signs, announcements, journeys, likes and clips.",
+   "introduction": "Write 10 × 3 on the board. \"Three terms of ten weeks each. What can you say today that you could not say on the first day?\" Each student gives one French sentence without thinking long. Write ten of them down just as they come. \"This is already half a newspaper. Today we make the whole one.\"",
+   "presentation": "Step 1: Quick check. Read ten tasks; students write short answers, and then correct their own with you.\n1. Spell JOS in French. 2. Write 76 in words. 3. Greet a headmaster. 4. Plural: Il est grand. 5. She: Il est travailleur. 6. Write 8:15 in words. 7. Put in au or à la: Je vais ... marché. 8. Negative: J'aime le thé. 9. Which sign is a triangle? 10. Yes to an invitation.\nAnswers: 1. ji, o, esse 2. soixante-seize 3. Bonjour, Monsieur. 4. Ils sont grands. 5. Elle est travailleuse. 6. huit heures et quart 7. au 8. Je n'aime pas le thé. 9. danger, a warning 10. Avec plaisir !\nNobody gets a mark. Each student ticks two strong points and circles one weak point.\n\nStep 2: The plan of the paper. Draw six boxes on the board, one for each page. Each group takes a page:\nA Portrait : deux amis (names, age, town, qualities)\nB Une invitation à la fête de fin d'année (feast at the end of the year)\nC Les signes de la route : trois dessins et trois phrases\nD Une annonce\nE Un voyage : où, comment, quand\nF Nos goûts : J'aime, je n'aime pas\nIf the class is large, two groups write about the same page.\n\nStep 3: The model. Read page A of an invented class and let students say what they find in it:\n\"Voici nos amis Ebi et Rukayya. Ebi a treize ans. Il habite à Yenagoa. Il est calme et poli. Rukayya a douze ans. Elle est amusante et très travailleuse. Ils aiment la musique, mais Ebi n'aime pas danser. Ce sont de bons amis.\"\nAsk for the verbs: a, habite, est, a, est, aiment, aime, sont.\n\nStep 4: Draft. Groups write their page on rough paper, six to eight short sentences. Everybody writes at least one sentence. Walk round and ask, \"Which rule are you checking now?\"\nEnd of the first period.\n\nStep 5: The correctors. Groups exchange drafts. With a pencil they mark with the numbers of the five rules: 1 capital letter, 2 verb form, 3 small word, 4 accents, 5 full stop. They do not write the right answer, only the number. The writers correct it themselves and write the page neatly with a drawing.\n\nStep 6: The gallery. Hang the pages on the string. Half of the students stand beside their page and present it: \"Voici notre page. C'est une annonce ...\" The others walk round, read and write one fact from each page in French. After ten minutes they change.\n\nStep 7: Questions. Ask about the pages: Où habite ... ? C'est quel jour, la fête ? Qui aime la danse ? Comment vont-ils à ... ? The class answers in full sentences. Give the paper a name together, for example \"Le Petit Journal de JSS 1\", and keep it for next year's class.\n\nBoard summary:\nNotre journal (our paper): six pages\nA Portrait: Voici nos amis Ebi et Rukayya. Ils aiment la musique.\nB Invitation: Je t'invite à la fête, le ..., à ... heures.\nC Signes: Il faut s'arrêter. Il ne faut pas entrer.\nD Annonce: Votre attention, s'il vous plaît !\nE Voyage: Je vais à ... en bus. Je vais voir ma tante.\nF Goûts: J'aime lire, mais je n'aime pas chanter.\nFive rules: capital letter, verb form, small word, accents, full stop\nnotre, nos = our\nJe sais ... = I can ... Je vais travailler ... = I am going to work on ...\nBonnes vacances ! = Have a good holiday!",
+   "evaluation": "1. Present two friends in three sentences.\n2. Write in words: 8:30, 94.\n3. Complete with the right form: Nous (aimer) le français. Ils (aller) au stade.\n4. What does \"Il ne faut pas entrer\" mean?\n5. Invite a friend to a feast in one sentence with the day.\n6. Correct with the five rules: elle habitent a Jos\n7. Say one thing that you can do in French and one that you are going to practise.\nAnswers:\n1. Example: Voici Ebi et Rukayya. Ils sont élèves. Ils habitent à Yenagoa.\n2. huit heures et demie, quatre-vingt-quatorze\n3. aimons, vont\n4. One must not go in.\n5. Example: Je t'invite à ma fête samedi.\n6. Elle habite à Jos. (or: Elles habitent à Jos.)\n7. Example: Je sais compter. Je vais travailler les verbes.",
+   "conclusion": "All stand in a circle. Each student says one sentence from a page that is not his or her own. Close with \"Bravo à tous ! Bonnes vacances !\" and the answer \"Merci, et à bientôt !\"",
+   "assignment": "1. Write a page for a paper of your family: a portrait, a like and a dislike, a plan for the holidays.\n2. Practise your weak point: write ten numbers, one verb in all forms, or five sentences with ne ... pas.\n3. Read one French text of this year aloud to somebody every week of the holidays.\nAnswers:\n1. Example: Voici ma sœur Ene. Elle a neuf ans. Elle aime le riz, mais elle n'aime pas le thé. Nous allons voir notre grand-mère.",
+   "id": "j1-french-2025-3-10",
+   "term": 3,
+   "week": 10,
+   "covers": [
+    "L'écriture des phrases courtes",
+    "Se présenter et présenter ses amis",
+    "Lecture des documents simples"
+   ]
+  }
+ ]
+}

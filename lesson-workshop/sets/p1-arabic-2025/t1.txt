@@ -1,0 +1,151 @@
+=== K p1-arabic-1-01 1 1 | 4
+=== K p1-arabic-1-02 1 2 | 4
+=== K p1-arabic-1-05 1 3 | 1
+=== K p1-arabic-1-06 1 4 | 1
+=== K p1-arabic-1-07 1 5 | 1
+=== K p1-arabic-1-08 1 6 | 1
+=== K p1-arabic-2-02 1 7 | 1
+=== A p1-arabic-2-06 1 8 | 2
+R conclusion
+"ahlan wa sahlan!"
+=>
+"marḥaban!"
+=== K p1-arabic-2-03 1 9 | 1
+=== K p1-arabic-2-05 1 10 | 1
+=== A p1-arabic-2-08 1 11 | 4
+R presentation
+The end of the word is -ka for a boy and -ki for a girl, as in the question for the name.
+=>
+The end of the word is -ka for a boy and -ki for a girl. Let pupils listen for it twice before they speak.
+=== K p1-arabic-2-07 2 1 | 1
+=== K p1-arabic-2-09 2 2 | 1
+=== N 2 3 | 2 | نَعُدُّ مِنْ ٦ إِلَى ١٠ | We count on from six to ten | 30
+O: say the Arabic number words from six to ten
+count up to ten things and name the number
+find the missing number in a row
+M: Ten small stones or beans and a strip of paper with ten boxes for each group, Figure 1.
+P: Pupils count from one to five in Arabic. They have seen the number signs from one to five.
+I: Show the paper strip. Lay five stones on the first five boxes while the class counts in Arabic. Point to the empty boxes. "The strip is hungry. It has eaten five stones and wants five more. What does it say when it eats number six?"
+S: Feed the strip. Lay one stone after the other on the strip. Say the new word each time; pupils repeat it three times, first loudly, then softly, then with lips only.
+six, sittatun: سِتَّةٌ
+seven, sabʿatun: سَبْعَةٌ
+eight, thamāniyatun: ثَمَانِيَةٌ
+nine, tisʿatun: تِسْعَةٌ
+ten, ʿasharatun: عَشَرَةٌ
+Three of the words have ʿayn: sabʿatun, tisʿatun and ʿasharatun. Say them slowly and let pupils feel the throat with two fingers.
+S: Full and not full. Show Figure 1. Five boxes stand in the upper row and five in the lower row. "The upper row is always full: khamsatun. So we begin with five and count on." Cover the number words. Pupils count the stones of each strip, and then you uncover the word.
+S: The strip eats and gives back. Every group has a strip and ten stones. Call a number. The group lays so many stones and counts them aloud. Then say, "The strip gives back two stones." Pupils take two away and count the rest. Check with them: eight, take away two, is six.
+S: Who is missing? Ten pupils are the numbers from one to ten and stand in a row that begins at the right. The class closes its eyes and one number hides behind you. "Open your eyes! Who is missing?" Pupils count along the row until they find the gap. Play it five times with new children.
+S: Count what we hear. Clap between six and ten times. Pupils count silently on their fingers and then call the word together. At the end a pupil claps and the others count. A child who has lost count simply listens once more.
+B: six, sittatun: سِتَّةٌ
+seven, sabʿatun: سَبْعَةٌ
+eight, thamāniyatun: ثَمَانِيَةٌ
+nine, tisʿatun: تِسْعَةٌ
+ten, ʿasharatun: عَشَرَةٌ
+(Pupils draw a strip with ten boxes and colour seven of them.)
+E: Count from six to ten in Arabic.|sittatun, sabʿatun, thamāniyatun, tisʿatun, ʿasharatun
+How many stones are these? (Show eight.)|thamāniyatun: ثَمَانِيَةٌ
+Which number comes after sittatun?|sabʿatun: سَبْعَةٌ
+Which number is missing: sabʿatun, thamāniyatun, ..., ʿasharatun?|tisʿatun: تِسْعَةٌ
+What does this word mean? عَشَرَةٌ|Ten
+C: Count the stones back into the tin, all groups together, from one to ten. When the tenth stone falls, everybody whispers "ʿasharatun" and sits as still as a stone.
+T: Count ten beans or stones at home in Arabic, forwards.
+Count the plates or cups of your family and say the number in Arabic.
+Draw nine small circles. Count them for somebody.
+=== A p1-arabic-3-01 2 4 | 1
+R conclusion
+Pupils close one eye when you show ʿayn, and flap when you show ghayn. Welcome the class back to the last term of the year with ahlan wa sahlan.
+=>
+Pupils close one eye when you show ʿayn, and flap when you show ghayn. At the end the crow flies home: all flap to their seats and say "maʿa s-salāma".
+=== A p1-arabic-3-03 2 5 | 1
+W previous_knowledge
+Pupils know nineteen letters, among them ṭā and ẓā with their heavy sounds.
+=== N 2 6 | 5 | كَبِيرٌ وَصَغِيرٌ وَطَوِيلٌ وَقَصِيرٌ | Sizes: big and small, long and short | 30
+O: say big, small, long and short in Arabic
+choose the right word for the size of a thing
+put three things in order from small to big
+M: A big and a small stone, a long and a short pencil, a long and a short string, Figure 1.
+P: Pupils compare things in English. They know the Arabic words for a camel, a frog and a pencil from the letter lessons.
+I: Hide a big stone in one hand behind your back and a small one in the other. "In one hand I have a mountain, in the other a grain of corn. Which hand do you want?" Let pupils choose; show what they have got and laugh together. "For this we need words: words for the size."
+S: Big and small. Lift the big stone with a deep voice and the small stone with a high voice. Pupils stretch their arms wide, or show a tiny gap between two fingers.
+big, kabīrun: كَبِيرٌ
+small, ṣaghīrun: صَغِيرٌ
+The first word begins with the light k. The second has the heavy ṣād and ghayn, the gargling sound.
+S: Long and short. Hold up the two pencils, then the two strings. Pupils pull an invisible string very long and then make it short.
+long or tall, ṭawīlun: طَوِيلٌ
+short, qaṣīrun: قَصِيرٌ
+Tell pupils that the same two words are used for a tall tree or a short tree. Say also that no one in class is measured or teased: tall and short children are equally good at Arabic.
+S: Thing and size. Show Figure 1 and read the four lines with the class. In Arabic the thing comes first and its size comes after it.
+a big camel, jamalun kabīrun: جَمَلٌ كَبِيرٌ
+a small frog, ḍifdaʿun ṣaghīrun: ضِفْدَعٌ صَغِيرٌ
+a long pencil, qalamun ṭawīlun: قَلَمٌ طَوِيلٌ
+a short pencil, qalamun qaṣīrun: قَلَمٌ قَصِيرٌ
+S: Show me! Say one of the four size words. Pupils run with their eyes through the room, point to something that fits and name it in English. "ṭawīlun!" (the board, a stick) "ṣaghīrun!" (a button, a bean) Accept every answer that fits.
+S: In a row. Three pupils bring three stones and lay them from small to big, beginning at the right. The class says "ṣaghīrun" at the first and "kabīrun" at the last. Do it again with three sticks, from short to long.
+B: big, kabīrun: كَبِيرٌ
+small, ṣaghīrun: صَغِيرٌ
+long or tall, ṭawīlun: طَوِيلٌ
+short, qaṣīrun: قَصِيرٌ
+a big camel, jamalun kabīrun: جَمَلٌ كَبِيرٌ
+(Pupils draw one long and one short pencil.)
+E: What does this word mean? كَبِيرٌ|Big
+Say "small" in Arabic.|ṣaghīrun: صَغِيرٌ
+Hold up something long and say the word.|ṭawīlun: طَوِيلٌ
+Is a bean kabīrun or ṣaghīrun?|ṣaghīrun
+What is a short pencil in Arabic?|qalamun qaṣīrun: قَلَمٌ قَصِيرٌ
+C: All are trees that grow: crouch and say "ṣaghīrun", rise slowly and say "ṭawīlun" with the arms up high. A soft wind blows and the trees sit down.
+T: Find one big and one small thing at home. Say the Arabic word for each.
+Draw a tall tree and a short tree.
+Lay three spoons or sticks in order, from short to long, and say the first and the last word.
+=== K p1-arabic-3-05 2 7 | 1
+=== K p1-arabic-3-07 2 8 | 1
+=== A p1-arabic-3-08 2 9 | 1
+R introduction
+"ahlan wa sahlan!"
+=>
+"marḥaban!"
+=== K p1-arabic-3-09 2 10 | 1
+=== N 2 11 | 4 | هَلْ أَدْخُلُ؟ سَامِحْنِي | May I? and Forgive me: asking first, and making peace | 30
+O: ask in Arabic whether they may come in, go out or drink
+answer a friend who asks
+ask for forgiveness and forgive
+M: The classroom door, a cup, a paper heart, Figure 1.
+P: Pupils greet, say please and thank you, and say "I am sorry".
+I: Walk to a pupil's desk, take the cup that stands there and lift it to your mouth. Stop. Look at the class with big eyes. "Is it my cup? Did I ask?" Put it back. "A clever child asks first. We ask with the little word hal."
+S: May I come in? Go out, close the door, knock and look in. Ask with a friendly voice. Pupils repeat and knock on their tables.
+May I come in?, hal adkhulu: هَلْ أَدْخُلُ؟
+The class gives the answer with an open hand:
+please, come in! (to a boy), tafaḍḍal: تَفَضَّلْ
+please, come in! (to a girl), tafaḍḍalī: تَفَضَّلِي
+Three pupils go out, knock, ask and come in. Each says "shukran".
+S: Two more questions. Only one word changes. Show the cup and the door.
+May I drink?, hal ashrabu: هَلْ أَشْرَبُ؟
+May I go out?, hal akhruju: هَلْ أَخْرُجُ؟
+The answer can be yes or "one moment". Then we wait and are not angry.
+yes, naʿam: نَعَمْ
+one moment, laḥẓatan: لَحْظَةً
+S: Forgive me. Act it: you push a pencil to the floor and it breaks. First say "anā āsifun" or "anā āsifatun". Then ask for peace again.
+forgive me (to a boy), sāmiḥnī: سَامِحْنِي
+forgive me (to a girl), sāmiḥīnī: سَامِحِينِي
+The friend answers:
+it does not matter, lā baʾsa: لَا بَأْسَ
+Give the paper heart to the friend. Say, "Sorry, a good word and a helping hand: then we are friends again. If somebody hurts you again and again, tell a grown-up."
+S: Look and say. Show Figure 1, from right to left. "What does this child want? Which words are needed?" Pupils answer in Arabic. Then pairs act one picture and the class guesses which.
+S: The asking game. Pupils sit in a circle with the cup in the middle. A child may take it only after a question: "hal ashrabu?" The circle answers "naʿam, tafaḍḍal" or "laḥẓatan". Help shy children by asking together with them.
+B: May I come in?, hal adkhulu: هَلْ أَدْخُلُ؟
+May I go out?, hal akhruju: هَلْ أَخْرُجُ؟
+May I drink?, hal ashrabu: هَلْ أَشْرَبُ؟
+please, come in! tafaḍḍal: تَفَضَّلْ
+forgive me (to a boy), sāmiḥnī: سَامِحْنِي
+forgive me (to a girl), sāmiḥīnī: سَامِحِينِي
+it does not matter, lā baʾsa: لَا بَأْسَ
+(Pupils do not copy. They draw two friends who shake hands.)
+E: You stand at the door of the class. What do you ask?|hal adkhulu: هَلْ أَدْخُلُ؟
+What does this question mean? هَلْ أَشْرَبُ؟|May I drink?
+You have broken Musa's pencil. What do you ask him?|sāmiḥnī: سَامِحْنِي
+Your friend asks you for forgiveness. What do you answer?|lā baʾsa: لَا بَأْسَ
+Somebody says "laḥẓatan" to you. What do you do?|Wait for a moment.
+C: At the end of the term each pupil goes to the door and asks "hal akhruju?" You answer "naʿam" and wave. The last one out says "maʿa s-salāma" for the whole class.
+T: Ask in Arabic before you enter a room at home. Explain what it means.
+Ask "hal ashrabu?" before you take water today.
+Draw a heart and give it to somebody you want to make glad.

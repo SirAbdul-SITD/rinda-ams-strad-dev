@@ -1,0 +1,328 @@
+=== new 1 3
+cov: Purple Hibiscus
+top: Purple Hibiscus 1: Meeting the Book
+sub: The author, a reading calendar and three kinds of questions
+min: 80
+care: Read this first: The class needs its own copies of the novel; this note does not tell the story. The book may touch students who know fear at home: force nobody to speak of private things, and follow the school's rules for protecting children.
+[obj] 1. state the main facts about Chimamanda Ngozi Adichie and the novel.
+2. plan the reading of a whole novel with dates.
+3. ask questions of fact, of inference and of judgement.
+4. start a question log with page numbers.
+[mat] The class's own copies of "Purple Hibiscus", the short text of Step 2 on the board, Figure 1, a school calendar. This is a double period.
+[prev] Students can build a claim with evidence and know what background can and cannot do (weeks 1 and 2).
+[intro] Say, "Yesterday my neighbour painted only one window of her house yellow." Stop. Students may ask anything for two minutes; write the questions up and answer none. Then sort them: which could a photograph answer, which needs thinking, which could we argue about till evening? "You have just done the work of a reader."
+[pres] Step 1: The facts. Chimamanda Ngozi Adichie was born in Enugu in 1977 and grew up in the university town of Nsukka. "Purple Hibiscus", published in 2003, was her first novel. It won the Commonwealth Writers' Prize for the best first book in 2005. She has written other novels, short stories and essays. Add from your own copy: publisher, year of your edition, number of chapters or parts, dedication. Hibiscus is a flowering shrub that many students pass every day. Ask, "Which colours have you seen?" Note the answers; the title will need them.
+
+Step 2: Three kinds of questions. Read this text, written for practice.
+"The Yellow Window
+On Sunday Mrs Bassey painted one window yellow. The others stayed brown, as they had been since the house was built. She stood on the chair that her husband used for reading. When he came back from Calabar, he put down his bag and looked at the house for a long time. 'There was not enough paint,' she said. He went in, and we heard him move the chair back to its place."
+Question of fact: the answer stands on the page. What did she paint?
+Question of inference: the answer stands between the lines. Was there really not enough paint?
+Question of judgement: readers may differ and must give reasons. Was the yellow window a brave act?
+
+Step 3: Climb the ladder. Draw Figure 1. Pairs write one more question of each kind on the text, exchange them with another pair and answer with proof. Point out: inference needs words from the page as much as fact does. "He put the chair back" is a proof; "men are like that" is none.
+End of the first period.
+
+Step 4: The reading calendar. Count the pages of your copy and the days until the lesson of week 6. Divide. Whoever had the book in the holidays is already ahead. Mark on the calendar: who reads to which page by which day, two days of rest, one day to catch up. Each group leads the talk on one part. Students who share a copy agree on hours. A plan that nobody can keep is worthless: if the number is more than twenty pages a day, begin earlier or read some pages in class.
+
+Step 5: First pages. Read the opening of your own copy aloud, two pages or so. No comment yet. Then everybody writes in the question log: page; question; kind (fact, inference, judgement); answer found on page ... The last column stays open. Let five students read their best question. The class names the kind. Choose two for the wall; they will be crossed out when the book has answered them.
+
+Step 6: Good manners of a reader. Do not tell others the end. Do not write in borrowed books. If a page troubles you, you may stop and speak with the teacher alone.
+
+Board summary:
+Chimamanda Ngozi Adichie, born in Enugu in 1977, grew up in Nsukka. "Purple Hibiscus": first novel, 2003; prize for the best first book 2005.
+Three kinds of questions (Figure 1): fact: on the page. Inference: between the lines. Judgement: we may differ and give reasons.
+Every answer needs words from the page.
+Question log: page; question; kind; answer found on page ...
+Reading calendar: pages divided by days, a day to catch up, a group for each part.
+[eval] 1. State three facts about the author or the publication of the novel.
+2. Name the kind of question: (a) Where had Mr Bassey been? (b) Why did he put the chair back? (c) Should she have asked him first?
+3. Prove from the text that the paint was not the real reason.
+4. Which four columns has the question log?
+5. A novel has 300 pages, the class has 20 reading days. How many pages a day?
+6. What must a good question of inference on the set novel contain?
+Answers:
+1. Any three: born in Enugu in 1977; grew up in Nsukka; first novel; published in 2003; prize for the best first book in 2005
+2. (a) fact (b) inference (c) judgement
+3. For example: she stands on his reading chair, he looks at the house for a long time, and he silently moves the chair back: both know that more than paint is meant.
+4. Page, question, kind, page of the answer
+5. 15
+6. A place in the book (page), a detail that is shown but not explained, and a question that can be answered with words from the text
+[conc] Return to the neighbour and her yellow window. Each student says one question that he or she would ask her, and one that would be impolite. "In a novel we may ask both. That is one of the gifts of fiction."
+[assi] 1. Copy the reading calendar and read the first part by the day agreed.
+2. Write six questions on the first part, two of each kind, with pages.
+3. Write the next five sentences of "The Yellow Window" from the view of Mr Bassey.
+4. Find a hibiscus or another flower near your home and describe it in four sentences without using the word "beautiful".
+=== new 1 5
+cov: Purple Hibiscus
+top: Purple Hibiscus 2: What Is Said and What Is Not Said
+sub: A speech and silence table for the people of the novel
+min: 80
+care: Read this first: The class needs its own copies of the novel; this note does not tell the story. Talk about fear and silence in families can hurt: speak only about characters, never ask for private stories, and know whom a troubled student can go to.
+[obj] 1. distinguish four kinds of silence in a story.
+2. compare what a character says, does and leaves unsaid.
+3. fill a speech and silence table for the novel with pages.
+4. write a paragraph on a character's silence.
+[mat] The class's own copies of the novel, question logs, the passage of Step 2, Figure 1. This is a double period.
+[prev] Students have read the first parts of the novel, keep a question log and can follow a motif (last week).
+[intro] Ask two students to come forward. One asks, "Did you break the cup?" The other answers nothing, first looking at the floor, then a second time looking straight into the eyes of the first. Ask, "Were these the same silence?" They were not. "Silence has a grammar. Today we learn it."
+[pres] Step 1: Four silences. Fear: I do not dare. Respect: it is not my place. Protest: I refuse to answer. Care: I do not want to hurt you. One person can move from one to another. So never write only "she is quiet"; write which silence it is and how you know.
+
+Step 2: A passage for practice.
+"Supper at the Okes'
+'Who has touched my radio?' Father asked. Bolaji moved a piece of yam to the other side of his plate. 'The soup is very good,' he said. Father looked at Mother. Mother asked who wanted water. Grandmother, who was supposed to be deaf, put down her spoon. 'In 1961,' she said, 'your father took my clock apart. It had eleven wheels.' For a while only the rain spoke. Then Father laughed, very softly, and pushed the meat across the table to the boy."
+
+Step 3: The table. Draw Figure 1 and read it. What is asked? What is said? What is not said, and which silence? Bolaji speaks of soup: fear. Mother speaks of water: care. Grandmother breaks the silence. Father's gesture with the meat says what he cannot say in words. Ask, "Who changes the supper, and by what?" By one remembered clock.
+Notice how the writer shows silence: another subject, an object that is moved, a pause filled with rain.
+End of the first period.
+
+Step 4: The novel. Each group takes two characters and a part that has been read. Table for your own copy: page; who is together; what is asked or expected; what is said; what is not said; kind of silence; sign (object, body, weather, other subject). Fifteen minutes, at least four entries from different chapters. Where you are not sure of the kind, write two kinds and the reason for each. The teacher goes round and asks only one thing: "Show me the line."
+
+Step 5: Look for change. Put the entries of one character in the order of the book. Three questions: Does the person speak more or less than before? With whom is he or she free to speak? What makes it possible? Compare two characters: whose silence weighs more on the others?
+
+Step 6: Write. Model on the practice passage: "Bolaji's silence is that of fear. Asked about the radio, he answers that 'the soup is very good'. By letting him change the subject instead of saying that he is afraid, the writer makes us sit at the table and notice it ourselves." Now one paragraph on a character of the novel: claim with the kind of silence, short quotation with page, explanation, one sentence on change. Twelve minutes, then exchange.
+
+Board summary:
+Four silences: fear, respect, protest, care. Name the kind and prove it.
+How writers show silence: another subject, a moved object, a look, a pause, weather.
+"Supper at the Okes'": Figure 1. Bolaji: fear. Mother: care. Grandmother breaks the silence. Father's gesture speaks.
+Table for the novel: page; who; what is asked; what is said; what is not said; kind; sign
+Change: more or less speech? With whom is he or she free?
+Paragraph: claim, quotation with page, explanation, change
+[eval] 1. Name the four kinds of silence.
+2. Why does Bolaji praise the soup?
+3. What does Mother's question about water do?
+4. How does Father answer in the end without words?
+5. Name two means by which a writer shows silence.
+6. What must a good paragraph on the silence of a character in the set novel contain?
+Answers:
+1. Fear, respect, protest, care
+2. He has touched the radio, is afraid to say so and changes the subject.
+3. It protects the boy and takes the tension from the table.
+4. He laughs softly and pushes the meat to his son: he forgives him and remembers himself.
+5. Any two: a change of subject, a moved object, a look or gesture, a pause, weather
+6. The kind of silence; a short exact quotation with page; an explanation of the sign; if possible a change in the course of the book. General remarks about shy people do not count.
+[conc] Repeat the scene of the beginning with the cup. This time the class says before each answer which silence it wants to see. Finish with a real silence of ten seconds and the question, "Which kind was this?"
+[assi] 1. Add four entries from the next part of the novel to your table.
+2. Write the supper again as a play with stage directions; let the silences be seen.
+3. Write 100 words: "Sometimes silence is stronger than speech." Use one place of the novel with its page.
+4. Cross out the questions in your log that the book has answered and add three new ones.
+=== new 1 6
+cov: Purple Hibiscus
+top: Purple Hibiscus 3: One Character at Five Doors
+sub: How to prove that a person in a novel changes
+min: 80
+care: Read this first: The class needs its own copies of the novel and should have finished it, or nearly. This note does not tell the story. Judge characters with care: explain harm clearly, excuse none, and do not speak of any real family.
+[obj] 1. choose five places in a novel that show the development of a character.
+2. put the same questions to the character at each place.
+3. explain the causes of a change or of its absence.
+4. plan and begin an essay on a character of the novel.
+[mat] The class's own copies, question logs, speech and silence tables, Figure 1, strips of paper. This is a double period.
+[prev] Students have nearly finished the novel and have notes with page numbers on several characters.
+[intro] Draw five doors on the board. Ask, "You at six years, you today: which of the two would knock at the head teacher's door and ask for a pencil?" Students laugh and discuss. "You have the same name and another way of knocking. In a novel we look at how people knock."
+[pres] Step 1: What is development? A character may grow, harden, break or remain. To prove it we need the same test at different times. Without a test we only say, "At the end she is different."
+
+Step 2: The practice story in five doors, written for this lesson. Its hero is Lami, who sells groundnuts.
+Door 1: Lami waits outside the clinic until somebody calls her. Nobody does; she goes home.
+Door 2: She knocks once and runs away.
+Door 3: Her brother has a fever. She knocks with both hands.
+Door 4: The nurse says, "Come tomorrow." Lami puts her foot in the door.
+Door 5: A small boy waits outside. Lami opens the door from inside.
+Put the same three questions to Lami each time: What does she dare to do? Whom does she trust? What does she want?
+
+Step 3: Draw the figure. Figure 1 shows the doors as steps. Ask, "Where is the turning point?" Door 3: love is greater than fear. "What is the proof in the last door that the change is real?" She now does for another what nobody did for her. A change is complete when it is used for somebody else, or when it costs something.
+End of the first period.
+
+Step 4: Five doors for the novel. Each group chooses one character, not all the same. Write five strips, each with page, one short quotation and the situation in half a sentence: near the beginning; a first crack; the moment of greatest pressure; a decision, or a failure to decide; near the end. Put the three questions to each strip. Lay the strips on the floor. Another group walks along and may move or reject a strip: "This one proves nothing, because ..."
+
+Step 5: Causes. Change does not fall from the sky. Look for the cause between two doors: another person, a new place, a loss, a discovery, the character's own thinking. Write it on a small strip between the two. If you find a character who does not change, ask what this costs him or her and others.
+
+Step 6: The essay. Question: "Trace the development of one character in the novel." Plan: introduction with the change in one sentence; three body paragraphs (door 1, turning point, last door), each with quotation, page, cause and effect; conclusion: what does this development say about the theme? Warn against the word "then" at the beginning of sentences: it is the sign of retelling. Better openings: "The first sign of ...", "What makes this possible is ...", "How complete the change is can be seen when ...". Students write introduction and first paragraph in fifteen minutes.
+
+Board summary:
+Development: a character grows, hardens, breaks or remains.
+Same test each time: What does he or she dare? Whom does he or she trust? What does he or she want?
+Five doors: beginning, first crack, greatest pressure, decision, end (Figure 1: Lami).
+Strips: page, quotation, situation.
+Causes: a person, a new place, a loss, a discovery, own thinking
+A change is proved when it costs something or helps another.
+Essay: the change in one sentence; three paragraphs; meaning for the theme. No chain of "then ... then".
+[eval] 1. What are the three questions at every door?
+2. Where is Lami's turning point, and what causes it?
+3. What does the last door prove?
+4. Why do we need the same test at different places?
+5. Improve: "Then she went to the clinic again and then she put her foot in the door."
+6. What must a good essay on the development of a character in the set novel show?
+Answers:
+1. What does the character dare to do? Whom does he or she trust? What does he or she want?
+2. At door 3; her brother's fever makes love stronger than fear.
+3. Her courage has become lasting: she uses it for a child who waits as she once did.
+4. Only then can we compare and prove a change.
+5. For example: How far her courage has grown can be seen when she puts her foot in the door.
+6. The change in one clear sentence; at least three places from different parts of the novel with page and quotation; causes; the meaning for a theme. The teacher checks the places in the book.
+[conc] One student opens and closes the classroom door in the manner of a character of the novel, without a word. The class guesses who it is and at which point of the book, and gives a proof. Two or three rounds are enough.
+[assi] 1. Finish the essay (about 350 words).
+2. Draw the five doors for a second character who changes less.
+3. Tell door 4 of Lami's story from the view of the nurse (80 words).
+4. Write a short review of the novel for the school notice board: 100 words, no word about the end.
+=== new 1 8
+cov: Dreams of Trespass: Tales of a Harem Girlhood by Fatema Mernissi
+top: Dreams of Trespass 1: A Childhood Told
+sub: Author, place and time; fact, memory and invention
+min: 80
+care: Read this first: The class needs its own copies; this note does not tell the book. The word harem has been misused in films and jokes. Explain it soberly, respect Muslim students and their families, and allow no mockery of any custom or faith.
+[obj] 1. state the main facts about Fatema Mernissi and her book.
+2. explain the words harem and trespass without prejudice.
+3. distinguish fact, memory and invention in a story of childhood.
+4. mark these three in the opening of the book.
+[mat] The class's own copies, the text of Step 3 on the board, Figure 1, pencils in three colours. This is a double period.
+[prev] Students know memoir, first person narration and narrators who may not be reliable (last week).
+[intro] Ask, "What is the first thing in your life that you remember?" Three volunteers tell it in two sentences. Then ask each, "Do you remember it, or has somebody told you?" Most are no longer sure. "On this thin bridge between memory and story a whole book can stand."
+[pres] Step 1: The facts. Fatema Mernissi (1940 to 2015) was born in Fez, an old city in Morocco, in North Africa. She became a sociologist, a scholar who studies how people live together, and wrote much about women, power and Islam. "Dreams of Trespass: Tales of a Harem Girlhood" appeared in 1994, in English. It tells of a childhood in the Fez of the 1940s, when France ruled most of Morocco and Spain a part. The book is usually described as a memoir, but it also has invented parts. So we say "the narrator" or "the girl", not simply "Mernissi".
+
+Step 2: Two hard words. Harem comes from an Arabic word family that means forbidden, protected, sacred. In this book it means a family house in which several related households live behind one gate and the movement of women is limited by rule. It was the life of certain families in certain places and times, not of all Muslims, and it had nothing to do with the pictures in old foreign films. To trespass means to go over a border without permission. Ask, "What may it mean to trespass in a dream?" Collect ideas; do not choose one yet.
+
+Step 3: Practice text.
+"Counting Boats
+When I was five, the hill behind our market was the highest place in the world. In the year of the great flood my uncle Zubairu carried me up there. I remember that the river was blue, though everybody tells me that it was brown. 'If you count the boats,' he said, 'the water will feel ashamed and go home.' I counted to eleven. The water went home on Thursday."
+Mark in three colours. Could be checked as fact: a flood, a year, an uncle. Memory: how high the hill was, the blue river. Shaped or invented: perhaps the exact words of the uncle, the joke about Thursday.
+End of the first period.
+
+Step 4: Why the mixture is no lie. Draw Figure 1. The child saw; the adult remembers; the writer shapes. Each adds something. Ask, "Which sentence is the truest?" Many choose the blue river, because it tells how the child felt. A memoir promises truth of experience; a novel promises none; a history book must give its sources. Know which promise a book has made before you blame it.
+
+Step 5: Your own copy. Read the first two or three pages aloud. In pairs mark with light pencil in your own copy, or on paper in a borrowed one: F (could be checked), M (memory or feeling of the child), S (shaped: speech, comparison, joke, story). Note the page. Then answer from the text: Where are we? Who lives there? What is allowed, what is not? Who explains the world to the child?
+
+Step 6: Share and doubt. Groups report one F, one M and one S. Others may object with a reason. Write the objections down; they are good material for essays. End with the question of Step 2: has the opening given a first idea of "trespass"?
+
+Board summary:
+Fatema Mernissi, 1940 to 2015, born in Fez, Morocco; sociologist. "Dreams of Trespass", 1994; childhood in the Fez of the 1940s.
+Harem (in this book): a house of related families behind one gate, with rules that limit the movement of women. Trespass: to go over a border without permission.
+Kind: memoir with invented parts; say "the narrator".
+Three hands (Figure 1): the child saw, the adult remembers, the writer shapes.
+Mark F (fact), M (memory), S (shaped), with page.
+Memoir: truth of experience. Novel: no such promise. History: sources.
+[eval] 1. Give three facts about Fatema Mernissi or her book.
+2. What is a sociologist?
+3. Why should we write "the narrator" and not "Mernissi"?
+4. In "Counting Boats", why does the narrator keep the blue river although it was brown?
+5. What does "trespass" mean?
+6. What must a good answer on fact and memory in the set book contain?
+Answers:
+1. Any three: born in Fez in 1940; died in 2015; Moroccan sociologist; book of 1994; written in English; childhood in the 1940s
+2. A scholar who studies how people live together in society
+3. The book mixes life and invention; the girl in the book is a shaped figure.
+4. It is how the child saw it; it shows her wonder and is true as memory.
+5. To go over a border or into a place without permission
+6. At least two places with page; for each a reason why it is fact, memory or shaped; the effect on the reader; no claim about the author's real life that cannot be proved
+[conc] The three volunteers of the beginning tell their first memory again and add, "What can be checked is ...". The class thanks each by naming the sentence that felt truest. No story is corrected.
+[assi] 1. Read the next part by the day agreed and mark two places each with F, M and S.
+2. Write your own first memory in 100 words. Underline what you have shaped.
+3. Ask a relative about the same event. What is different? Write four sentences.
+4. Explain in 60 words why a word such as harem needs care.
+=== new 1 9
+cov: Dreams of Trespass: Tales of a Harem Girlhood by Fatema Mernissi
+top: Dreams of Trespass 2: A Map of Borders
+sub: Gates, rules and ways across: space as meaning
+min: 80
+care: Read this first: The class needs its own copies; this note does not tell the book. Rules for women and girls are a tender subject. Let girls and boys speak equally, discuss the book and not the homes of students, and respect every faith.
+[obj] 1. tell visible from invisible borders.
+2. draw a map of borders for a story.
+3. explain what a place means for those inside and outside.
+4. write a paragraph on space in the book with pages.
+[mat] The class's own copies, chalk, the text of Step 2, Figure 1, large paper or the floor. This is a double period.
+[prev] Students have read the opening part and marked fact, memory and shaping. They know setting as place, time and society.
+[intro] Draw a chalk line on the floor across the front of the room. Say nothing. Watch who walks round it. After a minute ask, "Who forbade you to cross?" Nobody. "How thick is this border?" As thick as a little chalk, and yet it has moved your feet.
+[pres] Step 1: Two kinds of borders. Visible: wall, gate, river, curtain, fence. Invisible: custom, age, money, fear, language, the look of a neighbour. Every border has four questions. Who made it? Whom does it stop? What does it protect or hide? How is it crossed: by permission, by a trick, by courage, in imagination?
+
+Step 2: Practice text.
+"The Bench
+In our compound in Lokoja the men sat on the bench under the mango tree, and the women sat on the steps. There was no rule. If you asked, people said, 'Sit where you like.' My sister Ene, who was nine, sat down on the bench one evening and began to shell beans. Nobody spoke. Then Grandfather moved a little to the left. The next evening there were two bowls of beans on the bench, and one of them was his."
+
+Step 3: Map it. Draw Figure 1 together. Tree, bench, steps, and the line that nobody admits. Who made it? Nobody, or everybody. Whom does it stop? The women, and the men too, who never shell beans. How is it crossed? A child sits down and works. What answers her? A small movement to the left. Ask, "Why did the writer choose a child?" A child can ask with her body what an adult must ask in words.
+End of the first period.
+
+Step 4: The book. Each group draws the main place of the part it has read, from above, as far as the text allows. Every wall, door, stair, roof or window needs a page number. Use one sign for a closed border, one for a border open to some, and an arrow for a crossing. Beside each crossing: who, how, page. Do not draw what the book does not say; put a question mark.
+
+Step 5: Read the map. Walk round and compare. Four questions: Where is the centre of power? Which place belongs to whom at what time of day? From which place can one see the outside? Which crossing happens only in stories, plays or dreams? Then the harder question: does the border also give something, such as company or safety? A good reader can hold both answers. For each, find a page.
+
+Step 6: Write. Model: "In 'The Bench' the border is invisible. 'There was no rule', yet the women sit on the steps. When Grandfather moves 'a little to the left', the smallest movement in the story changes the largest thing. Space here shows power, and how gently it can shift." Students write on one border of the book: place with page, who is stopped, how it is crossed, meaning.
+
+Board summary:
+Borders: visible (wall, gate, curtain) and invisible (custom, age, money, fear).
+Four questions: Who made it? Whom does it stop? What does it protect or hide? How is it crossed?
+"The Bench" (Figure 1): an unspoken line; crossed by a child; answered by a small movement.
+Map of the book: only what the text says, each with page; question mark where the text is silent.
+Crossings: by permission, trick, courage, imagination.
+A border can limit and can also shelter: prove both.
+Paragraph: place with page, who is stopped, crossing, meaning
+[eval] 1. Give two visible and two invisible borders.
+2. How can there be a border in "The Bench" although "there was no rule"?
+3. What does Grandfather's movement mean?
+4. What do the two bowls on the next evening show?
+5. Why may you not draw a staircase that the book does not mention?
+6. What must a good paragraph on space in the set book contain?
+Answers:
+1. For example: wall, gate; custom, fear
+2. Everybody follows a habit that nobody admits; the line is in people's minds.
+3. He makes room and so gives permission without a speech.
+4. He now shares the work; the crossing has changed both sides.
+5. A claim needs proof; an invented detail is none. Write a question mark.
+6. One place with page and exact words; who is limited by it and who is not; how it is crossed or not; what this means for a theme. It should avoid general opinions about a religion or a country.
+[conc] Go back to the chalk line. Each student crosses it once in his or her own way and says one word: politely, secretly, singing, late. Then wipe it out together. Ask, "Which borders in the book could be wiped out like this, and which not?"
+[assi] 1. Complete your map with two more crossings and pages.
+2. Describe a border in a public place, such as a counter or a school gate, with the four questions.
+3. Tell "The Bench" from the view of the grandfather (100 words).
+4. Read the next part and note every question that the girl asks, with its page.
+=== new 1 10
+cov: Dreams of Trespass: Tales of a Harem Girlhood by Fatema Mernissi
+top: Dreams of Trespass 3: A Child Asks, Many Answer
+sub: Question chains, a class seminar and the essay on an idea
+min: 80
+care: Read this first: The class needs its own copies; this note does not tell the book. The seminar needs rules: speak to the text, let others finish, attack no person, faith or family. Different views on freedom and tradition are welcome.
+[obj] 1. follow one question of a book through several answers.
+2. compare answers by the position of the speaker.
+3. take part in a seminar with page numbers.
+4. write a balanced essay plan on an idea of the book.
+[mat] The class's own copies, lists of the girl's questions, Figure 1, a ball or a knotted cloth as speaking token. This is a double period.
+[prev] Students have read most of the book, have maps of borders and a list of the questions that the girl asks.
+[intro] Let a student go round with one question: "When is a person grown up?" Five people answer: with a beard, with money, with a child, when the mother stops waking you, never. Write the answers up. "One question, five answers. Are four of them wrong?" No: each shows where the speaker stands.
+[pres] Step 1: Why children ask in books. A child may ask what adults have stopped asking. The answers show the adults, often more than the matter itself. So we write down three things: the answer, the speaker's position, what the answer hides.
+
+Step 2: Practice text.
+"Why Is the Library Locked?
+'So that the books stay clean,' said the headmaster, who had the key. 'So that the rats stay out,' said the cleaner. 'So that we have something to talk about,' said my grandmother. My mother said that I should ask when I was older. I was older the next morning and asked again. 'So that you keep asking,' she said, and she did not smile."
+
+Step 3: The chain. Draw Figure 1. The headmaster has the key and speaks of order. The cleaner thinks of his work. Grandmother jokes, but the joke has a tooth. Mother first puts the child off, then gives the most serious answer. Ask, "Whose answer does the narrator put last, and why?" The last answer has the greatest weight. Order is a judgement.
+End of the first period.
+
+Step 4: Chains from the book. Each group takes one question from its list, such as one about rules, freedom, beauty, learning or men and women. Find at least three answers in the book, spoken or acted, each with page, speaker, position, what it hides or wants. Note the order. If the book leaves the question open, say so: an open question can be the strongest end.
+
+Step 5: The seminar, twenty minutes. Half of the class sits in the inner circle, the others outside with paper. Only the holder of the cloth speaks. Every speech begins with "On page ..." and may add, answer or ask. The outer circle notes the best proof and one question that nobody has answered. After ten minutes change places. The teacher speaks only to ask for the page.
+
+Step 6: From talk to essay. Question type: "How does the book treat the idea of ...?" Plan: 1. the question as it is first asked; 2. an answer that defends the rule; 3. an answer that resists it; 4. a way of living between them (a story, a joke, a dream, a plan); 5. where the narrator leaves us. Under each: page, speaker, short quotation. The thesis should hold two sides: "The book shows that ..., yet it also ...". Write the plan and the thesis now.
+
+Board summary:
+A child's question shows the adults: answer, position of the speaker, what it hides.
+"Why Is the Library Locked?" (Figure 1): headmaster: order; cleaner: his work; grandmother: a joke with a tooth; mother: keep asking.
+The order of the answers is a judgement.
+Chain from the book: question; three answers with page, speaker, position.
+Seminar: "On page ..."; add, answer or ask; let others finish.
+Essay on an idea: question, defence, resistance, a way between, where the narrator leaves us. Thesis with two sides.
+[eval] 1. Why are children useful askers in a story?
+2. What does the headmaster's answer not mention?
+3. Why does the mother's second answer carry more weight than her first?
+4. What does it mean that "she did not smile"?
+5. How must a speech in the seminar begin, and why?
+6. What must a good essay on an idea of the set book contain?
+Answers:
+1. They ask what adults take for granted, and the answers show the adults' positions.
+2. That clean books are of no use if nobody reads them, and that he has the power of the key
+3. It stands at the end and takes the child seriously; the first only puts her off.
+4. She means it seriously; asking is perhaps the only key she can give.
+5. With a page number, so that the talk stays with the text and can be checked
+6. A thesis with two sides; at least three answers or positions with page, speaker and short quotation; the place where the book leaves the question; the student's own reasoned view at the end. General talk about tradition earns little.
+[conc] The outer circle reads the questions that nobody answered. Choose one and hang it beside the title of the book. Let the class vote: which character of the book would give the best answer? One sentence of proof for each vote.
+[assi] 1. Write the essay from your plan (about 350 words).
+2. Ask five people of different ages one harmless question, for example "What is a good neighbour?", and write the chain of answers with each speaker's position.
+3. Add two more answers to "Why Is the Library Locked?": one by a bookseller, one by a book.
+4. Compare the narrator of this book with the narrator of "Purple Hibiscus" under two points, each with pages.

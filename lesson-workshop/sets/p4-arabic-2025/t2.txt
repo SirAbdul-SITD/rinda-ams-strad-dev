@@ -1,0 +1,440 @@
+=== A p4-arabic-2-01 2 1 | 4
+W previous_knowledge
+Pupils use hādhā and hādhihi for things and people and can read short sentences.
+R assignment
+مِذْيَاعٌ ، شَاحِنَةٌ ، تِلْفَازٌ
+=>
+مِذْيَاعٌ ، قُبَّعَةٌ ، تِلْفَازٌ
+R assignment
+شَاحِنَةٌ (a lorry)
+=>
+قُبَّعَةٌ (a cap)
+=== N 2 2 | 4 | الْهَاتِفُ الْمَحْمُولُ وَالْإِنْتَرْنِتُ | Mobile phone, internet and recharge card: what each one does | 40
+O: name four things of the modern phone in Arabic
+say what we do with a phone, a radio and a computer
+buy a recharge card in a small talk
+tell two rules for safe use
+M: Figure 1, a used recharge card or a card of paper, a block as phone.
+P: Pupils know the telephone, the radio, the television and the computer in Arabic.
+I: Hold the block to your ear. "Hello? Hello?" Look at it with worry. "The phone is charged, the sun shines, but nobody hears me. What is missing?" (credit, network) "So a phone needs more than a battery. Let us name what it needs."
+S: New words. Show Figure 1 and say the words.
+a mobile phone, hātifun maḥmūlun: هَاتِفٌ مَحْمُولٌ
+the internet, al-intarnit: الْإِنْتَرْنِتُ
+a recharge card, biṭāqatu shaḥnin: بِطَاقَةُ شَحْنٍ
+phone credit, raṣīdun: رَصِيدٌ
+maḥmūl means "carried": a phone that we carry with us. "Internet" keeps its foreign name.
+S: What does it do? Each device has its work. Pupils act it and repeat.
+I talk on the phone, atakallamu bi-l-hātifi: أَتَكَلَّمُ بِالْهَاتِفِ.
+I hear the news on the radio: أَسْمَعُ الْأَخْبَارَ فِي الْمِذْيَاعِ.
+I watch the television: أُشَاهِدُ التِّلْفَازَ.
+I send a message, ursilu risālatan: أُرْسِلُ رِسَالَةً.
+I look for a word on the internet: أَبْحَثُ عَنْ كَلِمَةٍ فِي الْإِنْتَرْنِتِ.
+al-akhbār is the news, abḥathu ʿan means "I look for".
+S: At the kiosk. Tunde buys a card for his mother. Read with two voices.
+تُونْدِي: مَرْحَبًا! أُرِيدُ بِطَاقَةَ شَحْنٍ مِنْ فَضْلِكَ.
+الْبَائِعُ: بِكَمْ؟
+تُونْدِي: بِمِائَةِ نَيْرَا.
+الْبَائِعُ: تَفَضَّلْ.
+تُونْدِي: شُكْرًا. مَعَ السَّلَامَةِ!
+bi-kam means "for how much?", bi-miʾati nayrā "for a hundred naira". The price is only an example. Partners play the talk with a paper card.
+S: Match. Write four devices at the right of the board and four actions at the left, mixed. Pupils draw lines: hātif and atakallamu, midhyāʿ and asmaʿu, tilfāz and ushāhidu, ḥāsūb and aktubu. Ask for each, "What did people do before they had it?"
+S: Use it safely. Talk with the class: an adult knows when I use the internet; I never send my name, school or picture to strangers; the number on a recharge card is a secret until it is used; if something on the screen makes me afraid, I tell an adult at once. Each pupil says one rule to the neighbour.
+B: a mobile phone, hātifun maḥmūlun: هَاتِفٌ مَحْمُولٌ
+the internet, al-intarnit: الْإِنْتَرْنِتُ
+a recharge card, biṭāqatu shaḥnin: بِطَاقَةُ شَحْنٍ
+phone credit, raṣīdun: رَصِيدٌ
+I talk on the phone.
+أَتَكَلَّمُ بِالْهَاتِفِ.
+I watch the television.
+أُشَاهِدُ التِّلْفَازَ.
+I send a message.
+أُرْسِلُ رِسَالَةً.
+I want a recharge card, please. (to a man)
+أُرِيدُ بِطَاقَةَ شَحْنٍ مِنْ فَضْلِكَ.
+For how much?
+بِكَمْ؟
+An adult knows when I use the internet. I tell strangers nothing about me.
+The number on the card stays a secret until it is used.
+E: What is a mobile phone in Arabic?|هَاتِفٌ مَحْمُولٌ
+What does this mean? بِطَاقَةُ شَحْنٍ|A recharge card
+What do we do with a radio? Say it in English or Arabic.|We hear the news: أَسْمَعُ الْأَخْبَارَ.
+Say in Arabic: I send a message.|أُرْسِلُ رِسَالَةً.
+What does the seller ask Tunde?|For how much? بِكَمْ؟
+Name one rule for safe use of the internet.|For example: I do not send my picture to strangers.
+C: Play "dead battery". Pupils move like robots and say "atakallamu", softer and softer, until the battery is empty. Call "raṣīd!" and all wake up.
+T: Copy the four new words with their meanings.
+Write what you do with two devices.|For example: أُشَاهِدُ التِّلْفَازَ. أَتَكَلَّمُ بِالْهَاتِفِ.
+Ask an adult how people sent news when he or she was a child. Tell the class.
+=== K p4-arabic-2-02 2 3 | 4
+=== N 2 4 | 5 | أَجْزَاءُ الْحَاسُوبِ | The parts of the computer | 40
+O: name five parts of a computer in Arabic
+say what each part is for
+show and read the parts on a picture
+make a paper computer with Arabic labels
+M: Figure 1, a real computer if there is one, cardboard or paper, pencils.
+P: Pupils know the word for a computer and for a key. They know how to talk on the telephone.
+I: Say a riddle: "I have a face but no eyes. I have more than fifty keys but no door. I have a mouse but no cat is interested in it." (a computer) "Who has seen one from near? What did it do?"
+S: The screen and the keys. Draw Figure 1 or point to a real computer.
+the computer, al-ḥāsūbu: الْحَاسُوبُ
+the screen, ash-shāshatu: الشَّاشَةُ
+the keyboard, lawḥatu l-mafātīḥi: لَوْحَةُ الْمَفَاتِيحِ
+lawḥa is a board, mafātīḥ are keys. One key is miftāḥ, as for a door. In ash-shāsha the l is silent, because shīn is a sun letter.
+S: Three helpers. Say, repeat, point.
+the mouse, al-faʾratu: الْفَأْرَةُ
+the printer, aṭ-ṭābiʿatu: الطَّابِعَةُ
+the loudspeaker or earphone, as-sammāʿatu: السَّمَّاعَةُ
+faʾra is the word for the animal too. Ask, "Why did people call it so?" (small, with a tail)
+S: What is it for? Read the sentences; pupils show the part.
+أَرَى الصُّورَةَ عَلَى الشَّاشَةِ.
+أَكْتُبُ بِلَوْحَةِ الْمَفَاتِيحِ.
+أَسْمَعُ الصَّوْتَ مِنَ السَّمَّاعَةِ.
+I see the picture on the screen. I write with the keyboard. I hear the sound from the loudspeaker. ṣūra is a picture, ṣawt a sound: both begin with the heavy ṣād.
+S: Make your own. Each pupil folds a sheet so that it stands up. The upper half is the screen: draw a picture on it. The lower half is the keyboard: draw three rows of keys, and a paper mouse with a string. Write at least three Arabic names on the parts. The words are copied from the board with all their dots.
+S: Partner test. One says an Arabic name, the other lays a finger on the part of the paper computer. After five words they change. A pupil who is quick says the name of a part that is not on the paper: "aṭ-ṭābiʿa!"
+B: the computer, al-ḥāsūbu: الْحَاسُوبُ
+the screen, ash-shāshatu: الشَّاشَةُ
+the keyboard, lawḥatu l-mafātīḥi: لَوْحَةُ الْمَفَاتِيحِ
+the mouse, al-faʾratu: الْفَأْرَةُ
+the printer, aṭ-ṭābiʿatu: الطَّابِعَةُ
+the loudspeaker or earphone, as-sammāʿatu: السَّمَّاعَةُ
+I see the picture on the screen.
+أَرَى الصُّورَةَ عَلَى الشَّاشَةِ.
+I write with the keyboard.
+أَكْتُبُ بِلَوْحَةِ الْمَفَاتِيحِ.
+I hear the sound from the loudspeaker.
+أَسْمَعُ الصَّوْتَ مِنَ السَّمَّاعَةِ.
+The printer puts the work on paper. With the mouse we point and choose.
+Wires and plugs are for adults. I do not touch them.
+E: What is the screen in Arabic?|الشَّاشَةُ
+What does this mean? لَوْحَةُ الْمَفَاتِيحِ|The keyboard
+Which part puts the work on paper?|The printer: الطَّابِعَةُ
+Which part has the name of a small animal?|The mouse: الْفَأْرَةُ
+Say in Arabic: I write with the keyboard.|أَكْتُبُ بِلَوْحَةِ الْمَفَاتِيحِ.
+What do we hear in ash-shāsha: the l or a double sh?|A double sh
+C: The class is one big computer. Six groups are the six parts. Call a part in Arabic: this group stands and makes its movement or its sound. Then "switch off" the computer group by group.
+T: Finish the paper computer and write all the names you know on it.
+Write the meaning beside each word: الشَّاشَةُ ، الْفَأْرَةُ ، الطَّابِعَةُ|the screen, the mouse, the printer
+Tell somebody at home what each part does.
+=== N 2 5 | 5 | شَغِّلْ، اُكْتُبْ، اِحْفَظْ | Using the computer: switch on, press, write, save | 40
+O: understand and follow five computer commands in Arabic
+put the steps of work at a computer in order
+say what they do, with "I"
+name three good habits at the computer
+M: The paper computers of last week, or a real one, Figure 1, five cards with the commands.
+P: Pupils know the parts of the computer and commands such as qif and unẓur.
+I: Stand like a robot. "I do only what you say. But I understand only commands." Let pupils command you in English: stand, turn, write. Do exactly what they say, also the silly things. "A computer is like this robot. It needs clear commands in the right order."
+S: Five commands. Say and act each on the paper computer. This is how we speak to one person.
+switch on! shaghghil: شَغِّلْ!
+press! iḍghaṭ: اِضْغَطْ!
+write! uktub: اُكْتُبْ!
+save! iḥfaẓ: اِحْفَظْ!
+switch off! close! aghliq: أَغْلِقْ!
+Each ends with a letter that rests. To a girl we add a long ī: shaghghilī, iḍghaṭī, uktubī, iḥfaẓī, aghliqī.
+S: The right order. Draw Figure 1. Hand out the five cards to five pupils. They stand in the right order from right to left. The class checks: "Can I write before I switch on? What happens if I switch off before I save?" (the work may be lost)
+S: Commands with things. When a word with al- follows, the last letter gets a small i, so that the tongue can go on.
+Switch on the computer! shaghghili l-ḥāsūba: شَغِّلِ الْحَاسُوبَ!
+Press the key! iḍghaṭ ʿala l-miftāḥi: اِضْغَطْ عَلَى الْمِفْتَاحِ!
+Write your name! uktubi smaka: اُكْتُبِ اسْمَكَ!
+Save the work! iḥfaẓi l-ʿamala: اِحْفَظِ الْعَمَلَ!
+Switch off the computer! aghliqi l-ḥāsūba: أَغْلِقِ الْحَاسُوبَ!
+One partner commands, the other does it on the paper computer.
+S: Now I. Pupils tell what they do. The verb begins with a hamza for "I".
+أُشَغِّلُ الْحَاسُوبَ.
+أَكْتُبُ اسْمِي.
+أَحْفَظُ الْعَمَلَ.
+أُغْلِقُ الْحَاسُوبَ.
+I switch on the computer. I write my name. I save the work. I switch off the computer.
+S: Good habits. Collect with the class and act them: dry and clean hands, no food or drink near the keys, a straight back, the eyes an arm's length from the screen, a break after twenty minutes, take turns. Whoever waits says "min faḍlik", and whoever is ready says "tafaḍḍal".
+B: switch on! shaghghil: شَغِّلْ!
+press! iḍghaṭ: اِضْغَطْ!
+write! uktub: اُكْتُبْ!
+save! iḥfaẓ: اِحْفَظْ!
+switch off! aghliq: أَغْلِقْ!
+Switch on the computer!
+شَغِّلِ الْحَاسُوبَ!
+Save the work!
+اِحْفَظِ الْعَمَلَ!
+I switch on the computer. I write my name.
+أُشَغِّلُ الْحَاسُوبَ. أَكْتُبُ اسْمِي.
+I save the work. I switch off the computer.
+أَحْفَظُ الْعَمَلَ. أُغْلِقُ الْحَاسُوبَ.
+Save first, then switch off.
+Clean hands, no drinks near the keys, a straight back, and take turns.
+I work, then I let the next child work.
+E: What does this command mean? اِحْفَظْ!|Save!
+Say in Arabic: Write!|اُكْتُبْ!
+Which command comes first at the computer?|Switch on: شَغِّلْ!
+What must we do before we switch off?|Save the work: اِحْفَظِ الْعَمَلَ!
+What does this sentence mean? أَكْتُبُ اسْمِي.|I write my name.
+Why do we keep drinks away from the keyboard?|Water can spoil the computer and is dangerous with electricity.
+C: The teacher is the robot once more, and this time the class commands in Arabic. At "aghliq!" the robot bends forward and is silent.
+T: Write the five commands in the right order with their meanings.
+Write three sentences with "I" about work at a computer.|For example: أُشَغِّلُ الْحَاسُوبَ. أَكْتُبُ اسْمِي. أَحْفَظُ الْعَمَلَ.
+Draw a poster with two good habits at the computer.
+=== N 2 6 | 5 | نَصٌّ: فِي غُرْفَةِ الْحَاسُوبِ | Reading a text: in the computer room | 40
+O: read a text of eight sentences aloud
+tell in the right order what Amina does
+find the "I" verbs in the text
+write three sentences of their own after the text
+M: The text on the board, Figure 1, the paper computers.
+P: Pupils know the parts of the computer and the sentences "I switch on, I write, I save".
+I: Draw on the board a house with a door, a window and a sun, in very straight lines. "Amina drew this. She had no pencil and no paper. How did she do it?" (with a mouse, on a screen) "Read how her lesson went."
+S: New words. Say, repeat, read.
+a room, ghurfatun: غُرْفَةٌ
+I draw, arsumu: أَرْسُمُ
+with the mouse, bi-l-faʾrati: بِالْفَأْرَةِ
+then, thumma: ثُمَّ
+my friend (a girl), ṣadīqatī: صَدِيقَتِي
+we learn, nataʿallamu: نَتَعَلَّمُ
+S: Read silently, then listen. Pupils look for words they know. Then read it to them twice.
+أَنَا أَمِينَةُ.
+فِي مَدْرَسَتِي غُرْفَةُ الْحَاسُوبِ.
+أَجْلِسُ مَعَ صَدِيقَتِي أَمَامَ الشَّاشَةِ.
+أُشَغِّلُ الْحَاسُوبَ وَأَكْتُبُ اسْمِي.
+ثُمَّ أَرْسُمُ بَيْتًا بِالْفَأْرَةِ.
+صَدِيقَتِي تَرْسُمُ شَجَرَةً.
+أَحْفَظُ الْعَمَلَ وَأُغْلِقُ الْحَاسُوبَ.
+نَتَعَلَّمُ وَنَلْعَبُ مَعًا.
+S: Meaning. I am Amina. In my school is a computer room. I sit with my friend in front of the screen. I switch on the computer and write my name. Then I draw a house with the mouse. My friend draws a tree. I save the work and switch off the computer. We learn and play together. Draw Figure 1 and let pupils find the sentence for each of the four pictures.
+S: Verb hunters. Pupils underline all verbs for "I" (ajlisu, ushaghghilu, aktubu, arsumu, aḥfaẓu, ughliqu). "What is the first letter of each?" Then they look for "she draws" and "we learn". The friend's verb begins with ta-, "we" begins with na-.
+S: My lesson. Pupils change the text: another name, another drawing. They may use the words for a tree, a car, a flower, a boat. Three read theirs to the class.
+أَنَا بِلَالٌ. أَرْسُمُ سَيَّارَةً.
+If the school has no computer, tell them, "We know the words and the steps already. When you sit before a real one, you will not be a stranger to it."
+B: فِي غُرْفَةِ الْحَاسُوبِ
+أَنَا أَمِينَةُ.
+فِي مَدْرَسَتِي غُرْفَةُ الْحَاسُوبِ.
+أَجْلِسُ مَعَ صَدِيقَتِي أَمَامَ الشَّاشَةِ.
+أُشَغِّلُ الْحَاسُوبَ وَأَكْتُبُ اسْمِي.
+ثُمَّ أَرْسُمُ بَيْتًا بِالْفَأْرَةِ.
+صَدِيقَتِي تَرْسُمُ شَجَرَةً.
+أَحْفَظُ الْعَمَلَ وَأُغْلِقُ الْحَاسُوبَ.
+نَتَعَلَّمُ وَنَلْعَبُ مَعًا.
+a room, ghurfatun: غُرْفَةٌ
+then, thumma: ثُمَّ
+I draw, arsumu: أَرْسُمُ
+she draws, tarsumu: تَرْسُمُ
+we learn, nataʿallamu: نَتَعَلَّمُ
+I am Amina. In my school is a computer room. I sit with my friend in front of the screen. I switch on the computer and write my name. Then I draw a house. My friend draws a tree. I save the work and switch off the computer.
+E: With whom does Amina sit in front of the screen?|With her friend
+What does Amina draw? Answer in Arabic.|بَيْتًا
+What does the friend draw?|A tree
+What does this word mean? ثُمَّ|Then
+What does Amina do before she switches off?|She saves the work.
+Which word means "we learn"? أَرْسُمُ ، نَتَعَلَّمُ|نَتَعَلَّمُ
+C: Read the text as a chain. At each verb the class makes its movement: sit, press, type, draw with the mouse, save with a thumb, close.
+T: Read the text three times aloud.
+Write three sentences about your own lesson at the computer, real or invented.|For example: أَنَا مُوسَى. أُشَغِّلُ الْحَاسُوبَ. أَرْسُمُ قَارِبًا.
+Put the sentences in order: أَحْفَظُ الْعَمَلَ. / أُشَغِّلُ الْحَاسُوبَ. / أَكْتُبُ اسْمِي.|أُشَغِّلُ الْحَاسُوبَ. / أَكْتُبُ اسْمِي. / أَحْفَظُ الْعَمَلَ.
+=== N 2 7 | 6 | قِصَّةٌ: الْحَسُودُ وَالْبَخِيلُ | A story to hear: the envious man and the miser | 40
+O: explain in English what an envious man and a miser are
+listen to the story and say what happened in the right order
+name six words of the story in Arabic
+tell why both men lost in the end
+M: Ten bottle tops as cows, paper crown, Figure 1.
+P: Pupils know the words for a king and a cow. They have heard, read and played the story of the king's shoe.
+I: Give one pupil two bottle tops and the neighbour four. Ask the class, "What might the first child feel now?" (joy, or envy) "And if the second child holds his hand shut and gives nothing away, what do we call him?" Collect the bottle tops. "These two feelings have a story."
+S: Two men and a king. Say the words with a face and a movement. The envious man looks sideways at others; the miser holds his fist tightly shut.
+an envious man, ḥasūdun: حَسُودٌ
+a miser, bakhīlun: بَخِيلٌ
+a king, malikun: مَلِكٌ
+a cow, baqaratun: بَقَرَةٌ
+the double, aḍ-ḍiʿfu: الضِّعْفُ
+he lost, khasira: خَسِرَ
+Envy means: I am sad because another has something good.
+S: Listen. Tell it slowly and use the Arabic words.
+A ḥasūd and a bakhīl came to the malik and begged for a gift. The king knew them well. He said, "The first of you takes what he asks for. The second takes the ḍiʿf of it." Then it became very quiet. The bakhīl thought, "I shall not speak first. I want the double." The ḥasūd thought, "If I ask for a cow, he gets two. I cannot bear it!" They pushed each other: "You first!" "No, you first!" At last the ḥasūd called, "Take away one of my cows!" So the king took one baqara from him, and two from the bakhīl. Both went home poorer than they had come.
+S: Play it with cows. Two pupils get five bottle tops each. One calls, "Take one of mine!" The king takes one from him and two from the other. Count what is left: four and three. Ask, "Who has won?" (nobody) Then play it with a good wish: the first asks for one cow, and now they have six and seven. "Is anybody poorer?" (no)
+S: In the right order. Show Figure 1. Groups tell one sentence for each of the four pictures. Ask, "In which picture could the story still have turned out well?" (in the second, when they think)
+S: Think and talk. "Do we sometimes feel envy?" Everyone may say, "Yes, a little." Say, "The feeling comes by itself. What we do next is our choice. We can say a good word: mubārak!" Nobody is called a miser or envious in class; we speak about the men in the story.
+مُبَارَكٌ
+B: The envious man and the miser:
+الْحَسُودُ وَالْبَخِيلُ
+an envious man, ḥasūdun: حَسُودٌ
+a miser, bakhīlun: بَخِيلٌ
+a king, malikun: مَلِكٌ
+a cow, baqaratun: بَقَرَةٌ
+the double, aḍ-ḍiʿfu: الضِّعْفُ
+he lost, khasira: خَسِرَ
+The story in four steps:
+1 Two men ask the king for a gift.
+2 The second man will get the double. Nobody wants to speak first.
+3 The envious man asks the king to take a cow away.
+4 One loses one cow, the other loses two.
+Envy means to be sad because another person has something good. A miser does not want to give.
+E: What is a miser in Arabic?|بَخِيلٌ
+What does this word mean? حَسُودٌ|An envious man
+What does the second man get, according to the king?|The double of what the first one asks for
+What did the envious man ask for?|That the king should take away one of his cows
+How many cows did the miser lose?|Two
+What could the envious man have asked for, so that both were glad?|For example: one cow; then the other would have had two.
+C: Two rows face each other. One row has something new and shows it with a smile. The other row answers, "mubārak!" Then they change. That is how the story should have ended.
+T: Draw the story in four pictures, from right to left.
+Write the words for a king, a cow and a miser in Arabic.|مَلِكٌ ، بَقَرَةٌ ، بَخِيلٌ
+Say "mubārak" to somebody this week who has something good. Tell how it felt.
+=== N 2 8 | 6 | نَصٌّ: الْحَسُودُ وَالْبَخِيلُ | Reading the story: the envious man and the miser | 40
+O: read a story of eight lines aloud
+say what each person thinks or says
+answer questions on the text
+find words with al- and say whether the l is spoken
+M: The text on the board or on cardboard, Figure 1, paper crown.
+P: Pupils have heard the story and know its six words.
+I: Put on the crown, look from one side of the class to the other and say slowly, "al-awwalu ... ath-thānī ..." Ask, "Who can guess which words these are?" (the first, the second) "They decide our story."
+S: Helping words. Read them with the class.
+he came, jāʾa: جَاءَ
+the first, al-awwalu: الْأَوَّلُ
+the second, ath-thānī: الثَّانِي
+he takes, yaʾkhudhu: يَأْخُذُ
+he asks for, yaṭlubu: يَطْلُبُ
+he took, akhadha: أَخَذَ
+two cows, baqaratayni: بَقَرَتَيْنِ
+For exactly two things Arabic has an ending of its own: -ayni.
+S: Listen and follow. Read the text twice.
+جَاءَ حَسُودٌ وَبَخِيلٌ إِلَى الْمَلِكِ.
+قَالَ الْمَلِكُ: الْأَوَّلُ يَأْخُذُ مَا يَطْلُبُ.
+وَالثَّانِي يَأْخُذُ الضِّعْفَ.
+الْبَخِيلُ لَا يَتَكَلَّمُ. هُوَ يُرِيدُ الضِّعْفَ.
+الْحَسُودُ لَا يُرِيدُ الْخَيْرَ لِلْبَخِيلِ.
+قَالَ الْحَسُودُ: خُذْ مِنِّي بَقَرَةً!
+أَخَذَ الْمَلِكُ بَقَرَةً مِنَ الْحَسُودِ وَبَقَرَتَيْنِ مِنَ الْبَخِيلِ.
+خَسِرَ الْحَسُودُ وَخَسِرَ الْبَخِيلُ.
+S: What does it say? An envious man and a miser came to the king. The king said, "The first takes what he asks for, and the second takes the double." The miser does not speak. He wants the double. The envious man does not want good for the miser. The envious man said, "Take a cow from me!" The king took one cow from the envious man and two cows from the miser. The envious man lost and the miser lost. Pupils show each line while you say the English in mixed order.
+S: Read with parts. One half reads the king, a strong pupil or a group reads the envious man, the others read what is told. In line four the miser closes his mouth and shakes his head. Breathe at the full stops.
+S: Ear and eye. Pupils read al-malik, al-bakhīl, al-ḥasūd and aḍ-ḍiʿf, ath-thānī. Where do they hear the l? (in the first three) Draw Figure 1, which shows with cows what each man had before and after.
+B: الْحَسُودُ وَالْبَخِيلُ
+جَاءَ حَسُودٌ وَبَخِيلٌ إِلَى الْمَلِكِ.
+قَالَ الْمَلِكُ: الْأَوَّلُ يَأْخُذُ مَا يَطْلُبُ.
+وَالثَّانِي يَأْخُذُ الضِّعْفَ.
+الْبَخِيلُ لَا يَتَكَلَّمُ. هُوَ يُرِيدُ الضِّعْفَ.
+الْحَسُودُ لَا يُرِيدُ الْخَيْرَ لِلْبَخِيلِ.
+قَالَ الْحَسُودُ: خُذْ مِنِّي بَقَرَةً!
+أَخَذَ الْمَلِكُ بَقَرَةً مِنَ الْحَسُودِ وَبَقَرَتَيْنِ مِنَ الْبَخِيلِ.
+خَسِرَ الْحَسُودُ وَخَسِرَ الْبَخِيلُ.
+the first: الْأَوَّلُ
+the second: الثَّانِي
+he takes: يَأْخُذُ
+he took: أَخَذَ
+An envious man and a miser came to the king. The first takes what he asks for, the second takes the double. The king took one cow from the envious man and two cows from the miser. Both lost.
+E: To whom did the two men come? Answer in Arabic.|إِلَى الْمَلِكِ
+Who takes the double: the first or the second?|The second: الثَّانِي
+Why does the miser not speak?|He wants the double.
+What does this mean? خُذْ مِنِّي بَقَرَةً!|Take a cow from me!
+How many cows does the miser lose? Answer in Arabic.|بَقَرَتَيْنِ
+In which word do we not hear the l? الْمَلِكُ ، الثَّانِي|الثَّانِي
+C: Read the last line together, first sadly like the two men, then thoughtfully like the king. Ask each pupil to keep one word of the story in the head until tomorrow.
+T: Read the text three times aloud.
+Copy the words of the king and the words of the envious man.
+Put the words in order: الْمَلِكُ ، بَقَرَةً ، أَخَذَ|أَخَذَ الْمَلِكُ بَقَرَةً.
+=== N 2 9 | 6 | نِهَايَةٌ جَدِيدَةٌ | A new end: generous instead of envious | 40
+O: say generous, a gift and a friend in Arabic
+play the story with a new, good end
+write three sentences of the new end
+give two examples of generous behaviour
+M: Paper crown, bottle tops as cows, Figure 1, strips of paper.
+P: Pupils can read the story of the envious man and the miser.
+I: Write on the board two doors with numbers. "Behind door 1 two men go home with less. Behind door 2 they go home with more. We know door 1. Who opens door 2?" A pupil "opens" it. "Then the men must change something inside them."
+S: Words behind the second door. Say them with an open hand, the opposite of the miser's fist.
+generous (a man), karīmun: كَرِيمٌ
+generous (a woman), karīmatun: كَرِيمَةٌ
+a gift, hadiyyatun: هَدِيَّةٌ
+he gives, yuʿṭī: يُعْطِي
+together, maʿan: مَعًا
+Opposites: bakhīl and karīm. Say one word; pupils answer with the other.
+S: The new end. Read it with the class. The two men think again.
+قَالَ الْأَوَّلُ: أُرِيدُ بَقَرَةً، وَلَكَ بَقَرَتَانِ يَا صَدِيقِي.
+قَالَ الثَّانِي: شُكْرًا! أَنْتَ كَرِيمٌ.
+خُذْ بَقَرَةً هَدِيَّةً مِنِّي.
+الْآنَ عِنْدَ كُلِّ رَجُلٍ بَقَرَتَانِ جَدِيدَتَانِ.
+The first said, "I want a cow, and you have two cows, my friend." The second said, "Thank you! You are generous. Take a cow as a gift from me." Now each man has two new cows. Check it with bottle tops: the first gets one and the second gets two. The second gives one away: two and one. So is the last line right? Not yet! One cow is missing.
+S: The king joins in. Let pupils find it out: the king is so glad that he gives one cow more to the second man. Add the line before the last one, and count again: two and two.
+قَالَ الْمَلِكُ: وَهٰذِهِ بَقَرَةٌ مِنِّي!
+"And this is a cow from me!" Draw Figure 1 and compare both ends of the story.
+S: Play it. Groups of three: the first man, the second man, the king. They choose which end they play; the class calls "door 1" or "door 2". Every group says at least three Arabic lines.
+S: Generous every day. Ask, "Can somebody without money be generous?" (yes: with time, help, a kind word) Pupils write or draw one example on a strip: I lend a pencil, I share my seat, I let another child go first. Say also: we may say no when somebody demands our things; a gift is free. Hang up the strips under the word karīm.
+الْكَرِيمُ يُعْطِي.
+B: generous: كَرِيمٌ / كَرِيمَةٌ
+a miser: بَخِيلٌ
+a gift, hadiyyatun: هَدِيَّةٌ
+he gives, yuʿṭī: يُعْطِي
+together, maʿan: مَعًا
+The new end:
+أُرِيدُ بَقَرَةً، وَلَكَ بَقَرَتَانِ يَا صَدِيقِي.
+شُكْرًا! أَنْتَ كَرِيمٌ.
+خُذْ بَقَرَةً هَدِيَّةً مِنِّي.
+وَهٰذِهِ بَقَرَةٌ مِنِّي!
+الْآنَ عِنْدَ كُلِّ رَجُلٍ بَقَرَتَانِ جَدِيدَتَانِ.
+The generous person gives.
+الْكَرِيمُ يُعْطِي.
+Envy makes two people poor. Generosity makes two people glad.
+We can be generous with time, help and kind words.
+A gift is free: we may also say no when somebody demands our things.
+E: What is the opposite of bakhīl? Write it in Arabic.|كَرِيمٌ
+What does this word mean? هَدِيَّةٌ|A gift
+Say to a girl in Arabic: You are generous.|أَنْتِ كَرِيمَةٌ.
+Who gives the last cow in the new end?|The king
+How many new cows has each man at the end? Answer in Arabic.|بَقَرَتَانِ
+Give an example of a generous deed that costs no money.|For example: I help a friend with his homework.
+C: Pass an invisible gift round the class. Each says "hadiyya" and the name of the next child; the receiver says "shukran". The last one gives it to the whole class.
+T: Write the new end in three sentences.|For example: أُرِيدُ بَقَرَةً، وَلَكَ بَقَرَتَانِ. أَنْتَ كَرِيمٌ. خُذْ بَقَرَةً هَدِيَّةً.
+Do one generous thing at home and draw it.
+Write the opposite: كَرِيمٌ ، صَغِيرٌ ، بَعِيدٌ|بَخِيلٌ ، كَبِيرٌ ، قَرِيبٌ
+=== N 2 10 | 3 | حِوَارٌ: يَوْمُ الرِّيَاضَةِ | Talking about an event: the sports day | 40
+O: ask a friend where he or she was yesterday
+tell an event in three Arabic sentences
+say who won and congratulate the winner
+report in the right order
+M: Figure 1, a ribbon as a finishing line, a ball.
+P: Pupils know the words for first and second, "congratulations" and some past verbs from the stories, such as qāla and akhadha.
+I: Come in out of breath, wipe your forehead and sit down heavily. "What a day yesterday! Ask me!" Pupils ask in English: Where were you? What happened? Who was there? Write the three question words on the board: where, what, who. "When people tell about an event, they answer these."
+S: Words for the day. Say, act, repeat.
+yesterday, amsi: أَمْسِ
+sport, ar-riyāḍatu: الرِّيَاضَةُ
+the playground, al-malʿabu: الْمَلْعَبُ
+a race, sibāqun: سِبَاقٌ
+he won, fāza: فَازَ
+she won, fāzat: فَازَتْ
+S: Asking about yesterday. To a boy and to a girl the endings differ.
+Where were you yesterday? (to a boy) أَيْنَ كُنْتَ أَمْسِ؟
+Where were you yesterday? (to a girl) أَيْنَ كُنْتِ أَمْسِ؟
+I was in the playground. كُنْتُ فِي الْمَلْعَبِ.
+Three small signs: kunta for a boy, kunti for a girl, kuntu for me.
+S: Listen to the talk. Idris was ill and asks Ada. Read with two voices and ask, "What event was it? Who won the race? What did the boys play?"
+إِدْرِيسُ: أَيْنَ كُنْتِ أَمْسِ يَا آدَا؟
+آدَا: كُنْتُ فِي الْمَلْعَبِ. كَانَ يَوْمَ الرِّيَاضَةِ.
+إِدْرِيسُ: مَنْ فَازَ فِي السِّبَاقِ؟
+آدَا: فَازَتْ مَرْيَمُ!
+إِدْرِيسُ: وَمَاذَا لَعِبَ الْأَوْلَادُ؟
+آدَا: لَعِبُوا كُرَةَ الْقَدَمِ.
+إِدْرِيسُ: كَانَ يَوْمًا جَمِيلًا!
+laʿibū means "they played"; kuratu l-qadam is football: you know qadam, the foot, from the king's story. kāna yawman jamīlan means "it was a beautiful day".
+S: First, then, at the end. Draw Figure 1 with three pictures of the day. Pupils tell it in English with "first, then, at the end" and say the Arabic word for each picture: sibāq, kurat al-qadam, jāʾiza, a prize.
+جَائِزَةٌ
+To the winner we say mubārak! with a handshake or a smile. To those who did not win we say, "You ran well."
+S: Our event. Pairs choose an event: a wedding, a market day, a visit, a feast. They prepare three sentences: where I was, what happened, how it was.
+كُنْتُ فِي السُّوقِ أَمْسِ. كَانَ يَوْمًا جَمِيلًا.
+Four pairs speak before the class.
+B: yesterday, amsi: أَمْسِ
+a race, sibāqun: سِبَاقٌ
+football, kuratu l-qadami: كُرَةُ الْقَدَمِ
+a prize, jāʾizatun: جَائِزَةٌ
+he won, she won: فَازَ / فَازَتْ
+Where were you yesterday? (to a boy, to a girl)
+أَيْنَ كُنْتَ أَمْسِ؟ / أَيْنَ كُنْتِ أَمْسِ؟
+I was in the playground.
+كُنْتُ فِي الْمَلْعَبِ.
+Maryam won.
+فَازَتْ مَرْيَمُ.
+It was a beautiful day.
+كَانَ يَوْمًا جَمِيلًا.
+Congratulations! مُبَارَكٌ!
+When we tell about an event we say where, who and what, in the right order.
+We also praise those who did not win.
+E: What does amsi mean?|Yesterday
+Ask a boy in Arabic where he was yesterday.|أَيْنَ كُنْتَ أَمْسِ؟
+Who won the race in the talk? Answer in Arabic.|فَازَتْ مَرْيَمُ.
+What does this mean? كَانَ يَوْمًا جَمِيلًا.|It was a beautiful day.
+Say in Arabic: I was in the school.|كُنْتُ فِي الْمَدْرَسَةِ.
+What do we say to a winner?|مُبَارَكٌ!
+C: Hold the ribbon. Every row walks slowly through the finishing line and is cheered with "mubārak!" Nobody is last today. Wish the class a good holiday and say "maʿa s-salāma".
+T: Copy four lines of the talk and read them with somebody.
+Write two sentences about an event: where you were and how it was.|For example: كُنْتُ فِي الْقَرْيَةِ أَمْسِ. كَانَ يَوْمًا جَمِيلًا.
+Ask an adult about a great event in your town. Tell the class who was there and what happened.

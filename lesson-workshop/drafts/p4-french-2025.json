@@ -1,0 +1,823 @@
+{
+ "level": "Primary 4",
+ "subject": "French",
+ "names": [
+  "French",
+  "French Language",
+  "Français"
+ ],
+ "curriculum": "2025",
+ "notes": [
+  {
+   "id": "p4-french-2025-1-01",
+   "term": 1,
+   "week": 1,
+   "topic": "Pourquoi apprendre le français ?",
+   "subtopic": "Why we learn French: our neighbours and words we already know",
+   "minutes": 40,
+   "covers": [
+    "Saluer et se présenter"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say in which four countries next to Nigeria many people speak French\n2. give three reasons for learning French\n3. find French words that look like English words\n4. say \"J'apprends le français\" and \"Je parle ...\" with a language",
+   "materials": "Chalkboard, Figure 1 copied on the board, ten small word cards: taxi, radio, table, orange, photo, animal, train, police, crocodile, football.",
+   "previous_knowledge": "Pupils speak English in school and one or more languages at home. They know the name of their country and of some towns.",
+   "introduction": "Come in and say with a big smile, \"Bonjour, les enfants !\" Wait for the surprised faces. Ask, \"Was that Hausa? Igbo? Yoruba? English?\" Let pupils guess. Then say, \"It was French, le français. A child in Cotonou or Niamey hears it in school every day. From today we learn it too.\"",
+   "presentation": "Step 1: Look at the map. Draw Figure 1 on the board. Put your finger on Nigeria. Go round it and say the names; the class repeats: west, le Bénin (Benin); north, le Niger (Niger); north-east, le Tchad (Chad); east, le Cameroun (Cameroon). Tell the class, \"In all four countries many people speak French, beside their own languages.\" Ask, \"Which one is nearest to our town?\"\n\nStep 2: Reasons. Ask, \"Why should a Nigerian child learn French?\" Collect answers from pupils first. Then add these:\nWe can talk with our neighbours.\nWe can buy and sell across the border.\nWe can travel, for example to Lomé or Dakar, and ask our way.\nWe can read more books and sing more songs.\nLater it can help us to find work, for example as a teacher, a reporter or in a hotel.\nPupils choose the reason they like best and tell a partner, \"I learn French because ...\"\n\nStep 3: You know some French already. Show the ten cards one by one. Ask, \"What is this in English?\" The writing is the same in both languages: taxi, radio, table, orange, photo, animal, train, police, crocodile, football. Now say each word slowly in the French way. Pupils listen for the difference and repeat. In \"table\" the a is open, as in \"father\". In \"train\" and \"orange\" air goes through the nose. The French r is made far back in the mouth.\n\nStep 4: My first sentences. Say, then the class, then the rows, then single pupils:\nJ'apprends le français. (I am learning French.)\nJe parle anglais. (I speak English.)\nJe parle haoussa. Je parle igbo. Je parle yoruba. (I speak Hausa, Igbo, Yoruba.)\nPupils say one true sentence with a language of their home. The names of our languages may stay as they are: Je parle tiv. Je parle efik. Every language is a treasure; French is one more.\n\nStep 5: Three rules for our lesson. We listen first. We speak loudly. We never laugh at a mistake, because everybody who learns makes mistakes.\n\nBoard summary:\nLe français (the French language)\nOur neighbours who speak French:\nle Bénin = Benin\nle Niger = Niger\nle Tchad = Chad\nle Cameroun = Cameroon\nWhy we learn French:\n1. to talk with our neighbours\n2. to buy, sell and travel\n3. to read, sing and find work later\nJ'apprends le français. = I am learning French.\nJe parle anglais. = I speak English.\nJe parle igbo. = I speak Igbo.\nThe same in French and English: taxi, radio, table, orange, photo, train",
+   "evaluation": "1. Name the four neighbours of Nigeria on the map.\n2. Which of them is north of Nigeria?\n3. Give two reasons for learning French.\n4. Write three words that look the same in French and in English.\n5. What does \"J'apprends le français\" mean?\n6. Say in French: I speak English.\nAnswers:\n1. Benin (le Bénin), Niger (le Niger), Chad (le Tchad), Cameroon (le Cameroun)\n2. Niger\n3. Any two, for example: to talk with our neighbours; to travel; to trade; to read books; to find work\n4. Any three, for example taxi, radio, table\n5. I am learning French.\n6. Je parle anglais.",
+   "conclusion": "Hold up the word cards again, quickly, like a game. The class says each word in the French way. End with all pupils standing: \"J'apprends le français !\"",
+   "assignment": "1. Copy the board summary neatly. Look well at the little marks over the letters.\n2. Ask somebody at home, \"Have you ever met a person who speaks French? Where?\" Tell the class next time.\n3. Write in French: (a) I am learning French. (b) I speak Yoruba.\nAnswers:\n3. (a) J'apprends le français. (b) Je parle yoruba.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Le Nigeria et ses voisins (Nigeria and its neighbours)",
+     "alt": "A map. Nigeria is in the middle; round it are le Bénin in the west, le Niger in the north, le Tchad in the north-east and le Cameroun in the east."
+    }
+   ],
+   "same": "p4-french-1-01"
+  },
+  {
+   "id": "p4-french-2025-1-02",
+   "term": 1,
+   "week": 2,
+   "topic": "Bonjour !",
+   "subtopic": "Greeting by day: friends, a man, a woman",
+   "minutes": 40,
+   "covers": [
+    "Saluer et se présenter"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. greet a friend with Salut\n2. greet a man with Bonjour, Monsieur and a woman with Bonjour, Madame\n3. choose the right greeting for a child and for an adult\n4. act a greeting with a partner",
+   "materials": "Figure 1 on the board, a cap and a head tie or scarf for the acting, three cards with the words Salut, Monsieur, Madame.",
+   "previous_knowledge": "Pupils know why we learn French and have heard the word Bonjour. At home they greet older people with respect.",
+   "introduction": "Go out of the room, knock and come in again as a visitor with a cap. Say loudly, \"Bonjour !\" and wave. Ask, \"What did the visitor do first?\" (He greeted.) Ask three pupils to show how they greet an old person at home. Some kneel, some bow, some use both hands. Say, \"In French too, we greet first. Then we talk.\"",
+   "presentation": "Step 1: Say it well. Say Bonjour three times, slowly. It sounds roughly like \"bon-zhoor\". Hold your nose for a moment at \"bon\": the sound comes through the nose, and the n is not spoken with the tongue. The class says it loudly, then softly like a mouse, then high, then deep.\nBonjour ! = Good morning! or Good day! We use it from the morning until late in the afternoon.\n\nStep 2: A man, a woman. Point to Figure 1, picture 1, then picture 2.\nBonjour, Monsieur ! (roughly \"muh-syuh\") = Good morning, sir!\nBonjour, Madame ! = Good morning, madam!\nWhen we speak to many people we say: Bonjour, les enfants ! (children) or Bonjour, la classe ! (class)\nPut on the cap: the class greets \"Bonjour, Monsieur !\" Put on the head tie: \"Bonjour, Madame !\" Change quickly, five times.\n\nStep 3: A friend. Point to picture 3.\nSalut, Ada ! = Hi, Ada! The t at the end is silent.\nSalut is only for friends and children. Ask, \"May I say Salut to the head teacher?\" The class answers, \"Non !\" (No!) Teach at once: Oui = yes, Non = no.\nSay names: your friend Musa; the nurse, Mrs Bassey; your sister; an old man. Pupils hold up the card Salut, Monsieur or Madame and greet.\n\nStep 4: Act it. Read the two short talks. Then pupils act them in pairs and change the names.\nTalk 1. Two children meet.\nAda : Salut, Musa !\nMusa : Salut, Ada !\nTalk 2. A child meets the teacher.\nMusa : Bonjour, Madame !\nLa maîtresse : Bonjour, Musa !\n(la maîtresse = the woman teacher)\nFour pairs act in front. The class says \"Oui !\" when the greeting fits the person and \"Non !\" when it does not.\n\nStep 5: Greeting walk. Pupils walk between the desks for two minutes. When you clap, they stop and greet the nearest pupil: \"Salut, ... !\" Then you walk among them, and they must greet you with Monsieur or Madame.\n\nBoard summary:\nSaluer (to greet)\nBonjour ! = Good morning! Good day!\nBonjour, Monsieur ! = Good morning, sir!\nBonjour, Madame ! = Good morning, madam!\nBonjour, les enfants ! = Good morning, children!\nSalut ! = Hi! (only for friends)\nOui = yes\nNon = no\nWe greet an adult with Bonjour and Monsieur or Madame.\nAda : Salut, Musa !\nMusa : Salut, Ada !",
+   "evaluation": "1. Greet your friend Tunde in French.\n2. Greet a man who comes into the class.\n3. Greet your teacher, Mrs Danladi.\n4. Oui ou non? A child says \"Salut\" to the head teacher.\n5. What does \"Bonjour, les enfants !\" mean?\n6. Which letter is silent in \"Salut\"?\nAnswers:\n1. Salut, Tunde !\n2. Bonjour, Monsieur !\n3. Bonjour, Madame !\n4. Non. The child should say Bonjour, Monsieur or Bonjour, Madame.\n5. Good morning, children!\n6. The t",
+   "conclusion": "Agree on a new class rule: from now on every French lesson begins with \"Bonjour, Madame !\" or \"Bonjour, Monsieur !\" and the teacher answers \"Bonjour, les enfants !\" Try it three times, each time better.",
+   "assignment": "1. Draw two people who greet each other. Write the French greeting in two balloons.\n2. Write in French: (a) Good morning, madam! (b) Hi, Musa! (c) Yes.\n3. Greet two people at home in French and teach them the answer.\nAnswers:\n2. (a) Bonjour, Madame ! (b) Salut, Musa ! (c) Oui.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three greetings",
+     "alt": "Three pictures. 1: a boy greets a man, Bonjour, Monsieur. 2: a girl greets a woman with a head tie, Bonjour, Madame. 3: a boy greets a girl, Salut, Ada."
+    }
+   ],
+   "same": "p4-french-1-02"
+  },
+  {
+   "id": "p4-french-2025-1-03",
+   "term": 1,
+   "week": 3,
+   "topic": "Le matin, le soir, la nuit",
+   "subtopic": "Greetings for the times of the day",
+   "minutes": 40,
+   "covers": [
+    "Saluer et se présenter"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name the four parts of the day in French\n2. choose between Bonjour, Bonsoir and Bonne nuit\n3. say the new words with a sound through the nose\n4. act what people do and say at different times of the day",
+   "materials": "Figure 1 on the board, a yellow paper sun and a white paper moon on sticks.",
+   "previous_knowledge": "Pupils greet with Bonjour, Monsieur, Madame and Salut.",
+   "introduction": "Play a clap game. You say in English what you do, and pupils call \"morning\", \"evening\" or \"night\": \"I open my eyes and wash my face.\" \"The sun goes down and I light the lamp.\" \"I lie on my mat and sleep.\" Then ask, \"Can I say Bonjour when I lie down to sleep?\" Let them guess.",
+   "presentation": "Step 1: The four parts of the day. Draw Figure 1 on the board. Point and say; the class repeats three times.\nle matin = the morning\nl'après-midi = the afternoon\nle soir = the evening\nla nuit = the night\nIn \"matin\" the end goes through the nose, and no n is spoken. In \"nuit\" the t is silent. \"Après-midi\" means \"after midday\".\n\nStep 2: The right greeting. Hold the sun high: the class says \"Bonjour !\" Let the sun sink behind the table: \"Bonsoir !\" (roughly \"bon-swar\") Hold up the moon and lay your head on your hands: \"Bonne nuit !\"\nLe matin : Bonjour !\nL'après-midi : Bonjour !\nLe soir : Bonsoir ! = Good evening!\nLa nuit : Bonne nuit ! = Good night!\nExplain the last one well: we say Bonne nuit only when somebody goes to bed. When we come to a house at eight o'clock in the evening, we say Bonsoir.\n\nStep 3: Sun and moon. One pupil moves the sun and the moon behind your table, which is the edge of the earth. The class greets what it sees. Go slowly, then fast. Then pupils close their eyes. You say \"le soir\" and they answer \"Bonsoir !\"; you say \"le matin\" and they answer \"Bonjour !\"\n\nStep 4: Three small scenes. Give each scene to two pupils. The class says which part of the day it is.\nScene 1. Chidi : Bonjour, Maman ! Maman : Bonjour, Chidi ! (le matin)\nScene 2. Zainab : Bonsoir, Monsieur Bello ! Monsieur Bello : Bonsoir, Zainab ! (le soir)\nScene 3. Papa : Bonne nuit, Efe ! Efe : Bonne nuit, Papa ! (la nuit)\nMaman = mum, Papa = dad. Groups of two now make their own scene without words first, then with words.\n\nStep 5: Own rhyme for this lesson. Read a line, the class repeats and moves its hands.\nLe matin, je dis bonjour. (In the morning I say good day.)\nLe soir, je dis bonsoir. (In the evening I say good evening.)\nLa nuit, je dis bonne nuit. (At night I say good night.)\n\nBoard summary:\nLa journée (the day)\nle matin = the morning : Bonjour !\nl'après-midi = the afternoon : Bonjour !\nle soir = the evening : Bonsoir !\nla nuit = the night : Bonne nuit !\nWe say Bonne nuit only at bedtime.\nMaman = mum\nPapa = dad\nLe matin, je dis bonjour.\nLe soir, je dis bonsoir.\nLa nuit, je dis bonne nuit.\nje dis = I say",
+   "evaluation": "1. What is \"the evening\" in French?\n2. Greet your aunt at 7 o'clock in the evening.\n3. Your little brother goes to bed. What do you say?\n4. It is three o'clock in the afternoon. Which greeting is right: Bonjour or Bonne nuit?\n5. What does \"le matin\" mean?\n6. Complete: Le soir, je dis ...\nAnswers:\n1. le soir\n2. Bonsoir !\n3. Bonne nuit !\n4. Bonjour\n5. the morning\n6. bonsoir",
+   "conclusion": "Pupils put their heads on the desk and \"sleep\". Say, \"Bonne nuit, les enfants !\" They answer softly. Then lift the paper sun: \"Bonjour, les enfants !\" All jump up and answer, \"Bonjour !\"",
+   "assignment": "1. Draw a sun, a half sun behind a hill and a moon. Write the right greeting under each one.\n2. Match: le matin, le soir, la nuit with night, morning, evening.\n3. Tonight, say \"Bonne nuit\" to everybody at home before you sleep.\nAnswers:\n1. sun: Bonjour; half sun behind the hill: Bonsoir (or Bonjour, if it is the rising sun); moon: Bonne nuit\n2. le matin = morning, le soir = evening, la nuit = night",
+   "figures": [
+    {
+     "n": 1,
+     "title": "The four parts of the day",
+     "alt": "Four pictures. 1 le matin: the sun rises behind a hill, Bonjour. 2 l'après-midi: the sun is high over a house and two children, Bonjour. 3 le soir: the sun goes down, Bonsoir. 4 la nuit: moon, stars and a child in bed, Bonne nuit."
+    }
+   ],
+   "same": "p4-french-1-03"
+  },
+  {
+   "id": "p4-french-2025-1-04",
+   "term": 1,
+   "week": 4,
+   "topic": "Ça va ?",
+   "subtopic": "Asking a friend and an adult how they are",
+   "minutes": 40,
+   "covers": [
+    "Saluer et se présenter"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask a friend \"Ça va ?\" and an adult \"Comment allez-vous ?\"\n2. answer in three ways: well, so-so, not well\n3. ask back with Et toi or Et vous\n4. be polite and use merci",
+   "materials": "Figure 1 on the board, three paper faces (happy, so-so, sad), a soft ball or a rolled piece of cloth.",
+   "previous_knowledge": "Pupils can greet friends and adults at the right time of the day.",
+   "introduction": "Draw a happy face, a flat face and a sad face on the board without a word. Make each face yourself. Pupils copy you. Ask in English, \"After the greeting, what do we ask at home?\" (How are you? How is your family?) Say, \"Today we ask it in French. It has only two little words.\"",
+   "presentation": "Step 1: Two little words. Say with a rising voice: Ça va ? (sah-vah) = How are you? It means \"Is it going well?\" The little tail under the Ç makes it sound like s. The voice goes up in the question and down in the answer: Ça va ? Ça va ! Let the class climb and fall with the hand while they speak.\n\nStep 2: Three answers. Draw Figure 1 on the board and point.\nÇa va bien, merci. = I am fine, thank you.\nComme ci, comme ça. = So-so.\nÇa ne va pas. = I am not well.\nShow the paper faces in a mixed order. The class says the sentence and makes the face. Merci = thank you. We say it after a friendly question.\n\nStep 3: Ask back. A friendly person asks back.\nEt toi ? = And you? (to a friend)\nEt vous ? = And you? (to an adult)\nThrow the ball to a pupil: \"Ça va, Bola ?\" \"Ça va bien, merci. Et toi ?\" Bola throws the ball to the next pupil and asks. Go on until ten pupils have spoken.\n\nStep 4: To an adult. We do not say \"toi\" to an adult. We ask with respect:\nComment allez-vous, Madame ? = How are you, madam?\nJe vais bien, merci. Et vous ? = I am fine, thank you. And you?\nIn \"allez-vous\" the z is silent before the v. Play the head teacher. Three pupils come in, greet you and ask. If somebody says \"Et toi ?\" to you, smile and shake your head, and the class calls, \"Et vous ?\"\n\nStep 5: The whole talk. Read it with two voices, then pupils act it in pairs with their own names.\nMusa : Salut, Ngozi ! Ça va ?\nNgozi : Ça va bien, merci. Et toi ?\nMusa : Comme ci, comme ça.\nAsk, \"Is Musa very happy today?\" (No, so-so.) Pairs now change Musa's answer. Say to the class: if a friend answers \"Ça ne va pas\", we do not laugh. We ask what is wrong and tell a teacher when help is needed.\n\nBoard summary:\nÇa va ? = How are you? (friend)\nÇa va bien, merci. = I am fine, thank you.\nComme ci, comme ça. = So-so.\nÇa ne va pas. = I am not well.\nEt toi ? = And you? (friend)\nComment allez-vous ? = How are you? (adult)\nJe vais bien, merci. = I am fine, thank you.\nEt vous ? = And you? (adult)\nmerci = thank you\nÇ sounds like s.",
+   "evaluation": "1. Ask your friend in French how he or she is.\n2. Ask Mrs Okafor, an adult, how she is.\n3. Say that you are fine and thank the person.\n4. What does \"Comme ci, comme ça\" mean?\n5. Which one is for an adult: Et toi ? or Et vous ?\n6. Look at a sad face. Which answer fits?\nAnswers:\n1. Ça va ?\n2. Comment allez-vous, Madame ?\n3. Ça va bien, merci. (or: Je vais bien, merci.)\n4. So-so.\n5. Et vous ?\n6. Ça ne va pas.",
+   "conclusion": "Go along the rows and shake hands or wave: \"Ça va ?\" Every pupil answers in French with one of the three sentences. Remember quietly who said \"Ça ne va pas\" and speak with that child after the lesson.",
+   "assignment": "1. Draw the three faces and write the right sentence under each one.\n2. Put the talk in order: (a) Ça va bien, merci. Et toi ? (b) Salut ! Ça va ? (c) Comme ci, comme ça.\n3. Ask three friends \"Ça va ?\" on the way home.\nAnswers:\n2. b, a, c",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ça va ?",
+     "alt": "Three faces: a smiling face, Ça va bien, merci; a face with a straight mouth, Comme ci, comme ça; a sad face, Ça ne va pas."
+    }
+   ],
+   "same": "p4-french-1-04"
+  },
+  {
+   "id": "p4-french-2025-1-05",
+   "term": 1,
+   "week": 5,
+   "topic": "Au revoir !",
+   "subtopic": "Saying goodbye",
+   "minutes": 40,
+   "covers": [
+    "Saluer et se présenter"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say goodbye to a friend and to an adult\n2. use À demain and À bientôt rightly\n3. wish somebody a good day or a good weekend\n4. act a meeting from the greeting to the goodbye",
+   "materials": "Figure 1 on the board, a small bag or basket, five cards with the goodbyes.",
+   "previous_knowledge": "Pupils can greet and ask \"Ça va ?\"",
+   "introduction": "Pack your things, take your bag and walk out of the room without a word. Look in again after a moment and ask, \"What was wrong?\" (You did not say goodbye.) Ask, \"How do we take leave in your language? Do we also say something nice for the journey?\" Then come in and say, \"Today we learn to leave politely. In French: prendre congé.\"",
+   "presentation": "Step 1: Goodbye. Draw Figure 1 on the board. Say slowly: Au revoir ! (roughly \"oh ruh-vwar\") = Goodbye! We can say it to everybody: Au revoir, Madame ! Au revoir, Ada ! Wave while you say it. The class waves back and repeats. Among friends Salut ! also means \"Bye!\" So Salut can open and close a talk.\n\nStep 2: Until we meet again. Say, and let the class guess the meaning from your hands.\nÀ demain ! = See you tomorrow!\nÀ bientôt ! = See you soon!\nGive small stories; the class chooses:\nSchool is over and there is school tomorrow. (À demain !)\nYour aunt goes back to Jos and will come again one day soon. (À bientôt !)\nYour friend is ill; you hope to see him soon. (À bientôt !)\nIn \"bientôt\" the last t is silent.\n\nStep 3: A good wish. We often add a good wish:\nBonne journée ! = Have a nice day!\nBon week-end ! = Have a nice weekend!\nBonne nuit ! = Good night! (we know it)\nAsk, \"It is Friday afternoon. What do we wish?\" (Bon week-end !) \"It is morning and Papa goes to work?\" (Bonne journée !)\n\nStep 4: From hello to goodbye. Read the talk with two voices.\nAda : Bonjour, Madame !\nLa maîtresse : Bonjour, Ada ! Ça va ?\nAda : Ça va bien, merci.\nLa maîtresse : Au revoir, Ada ! À demain !\nAda : Au revoir, Madame ! Bonne journée !\nAsk, \"Which line opens the talk? Which lines close it?\" Pupils practise in pairs. Then two friends act the same meeting, but with Salut.\n\nStep 5: The bus game. Five pupils stand in a line; they are travellers with the bag. One after the other they \"get into the bus\" at the door. Each says a different goodbye to the class, and the class answers. Nobody may use the goodbye of the person before.\n\nBoard summary:\nPrendre congé (to take leave)\nAu revoir ! = Goodbye!\nAu revoir, Madame ! Au revoir, Monsieur !\nSalut ! = Bye! (to a friend)\nÀ demain ! = See you tomorrow!\nÀ bientôt ! = See you soon!\nBonne journée ! = Have a nice day!\nBon week-end ! = Have a nice weekend!\nBonne nuit ! = Good night! (at bedtime)\nA good talk opens with a greeting and closes with a goodbye.",
+   "evaluation": "1. Say goodbye to your teacher, a man.\n2. School is over today. You will meet your friend tomorrow. What do you say?\n3. What does \"À bientôt !\" mean?\n4. It is Friday afternoon. Give a good wish in French.\n5. Which word can mean \"Hi\" and \"Bye\" among friends?\n6. Put À demain, Bonjour, Ça va ? in the order of a talk.\nAnswers:\n1. Au revoir, Monsieur !\n2. À demain !\n3. See you soon!\n4. Bon week-end !\n5. Salut\n6. Bonjour, Ça va ?, À demain",
+   "conclusion": "Stand at the door. The pupils pass you in a line, and each one says a goodbye in French. You answer each one. From today this is how we end every French lesson.",
+   "assignment": "1. Write a talk of four lines between you and a friend. Begin with a greeting and end with a goodbye.\n2. Write in French: (a) Goodbye, madam! (b) See you tomorrow! (c) Have a nice day!\n3. Say goodbye in French to somebody at home before you go to school.\nAnswers:\n1. Example: Salut, Musa ! / Salut, Ada ! Ça va ? / Ça va bien, merci. / À demain, Ada !\n2. (a) Au revoir, Madame ! (b) À demain ! (c) Bonne journée !",
+   "figures": [
+    {
+     "n": 1,
+     "title": "After school",
+     "alt": "In front of a school a girl and her teacher wave to each other. The girl says: Au revoir, Madame ! The teacher says: Au revoir, Ada ! À demain !"
+    }
+   ],
+   "same": "p4-french-1-05"
+  },
+  {
+   "id": "p4-french-2025-1-06",
+   "term": 1,
+   "week": 6,
+   "topic": "Je m'appelle Ada",
+   "subtopic": "Saying one's name and asking for a name",
+   "minutes": 40,
+   "covers": [
+    "Saluer et se présenter"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say their name with Je m'appelle\n2. ask a child \"Comment tu t'appelles ?\"\n3. write a name card in French\n4. act a first meeting of two children",
+   "materials": "Slips of paper or old carton for name cards, pencils, Figure 1 on the board, a ball of paper.",
+   "previous_knowledge": "Pupils can greet, ask how somebody is and say goodbye.",
+   "introduction": "Hide your face behind a book and speak in a strange voice: \"Bonjour ! Je m'appelle Papillon.\" (papillon = butterfly) Show your face and laugh. \"Is my name Butterfly? No! Je m'appelle Madame Bassey.\" (Use your own name.) Ask, \"Which words came before the name each time?\"",
+   "presentation": "Step 1: My name. Write on the board: Je m'appelle Ada. = My name is Ada.\nSay it in three beats and clap: Je / m'a / ppelle. The e at the end is silent. Word for word it means \"I call myself Ada\". The class says it with your name in the place of Ada, then every pupil says it with his or her own name to the neighbour.\n\nStep 2: The name card. Each pupil folds a slip of paper so that it stands on the desk. They write: Je m'appelle ... and the name with a capital letter. Look at the little mark in m'. It is called an apostrophe and stands high, like a comma that flies. Go round and check it.\n\nStep 3: Ask for a name. Draw Figure 1 on the board. Ask the class: Comment tu t'appelles ? = What is your name? Many books also write: Comment t'appelles-tu ? Both are right.\nPractise the question in parts from the back: \"t'appelles\", \"tu t'appelles\", \"comment tu t'appelles ?\"\nThrow the paper ball and ask; the pupil who catches it answers and throws it on with the question.\n\nStep 4: The first meeting. Figure 1 shows the first two lines. Read the whole talk, then act it.\nMusa : Bonjour ! Comment tu t'appelles ?\nAda : Je m'appelle Ada. Et toi ?\nMusa : Je m'appelle Musa.\nAda : Bienvenue, Musa ! (Welcome, Musa!)\nPupils act in pairs. Now they take new names, for example Titi, Emeka, Hassan, Blessing, and act again with three different partners.\n\nStep 5: Find the owner. Collect ten name cards and mix them. Hold one up so that only you see it and ask, \"Comment tu t'appelles ?\" while you look round. The owner stands up and answers in a full sentence. Then the owner takes the card back. Tell pupils: to an adult we ask politely, \"Comment vous appelez-vous ?\" They only need to understand this question now.\n\nBoard summary:\nSe présenter (to introduce oneself)\nComment tu t'appelles ? = What is your name? (to a child)\nJe m'appelle Ada. = My name is Ada.\nEt toi ? = And you?\nBienvenue ! = Welcome!\nA first meeting:\nMusa : Bonjour ! Comment tu t'appelles ?\nAda : Je m'appelle Ada. Et toi ?\nMusa : Je m'appelle Musa.\nAda : Bienvenue, Musa !\nWe write m' and t' with an apostrophe.",
+   "evaluation": "1. Say your name in a full French sentence.\n2. Ask a new child for his or her name.\n3. Put the words in order: Musa / m'appelle / Je\n4. What does \"Bienvenue !\" mean?\n5. What is the little mark in m' called?\n6. Complete: Comment tu ... ?\nAnswers:\n1. Je m'appelle ... (own name)\n2. Comment tu t'appelles ? (or: Comment t'appelles-tu ?)\n3. Je m'appelle Musa.\n4. Welcome!\n5. An apostrophe\n6. t'appelles",
+   "conclusion": "Name train: the first pupil says \"Je m'appelle Chidi\", touches the desk of the next pupil, and this pupil goes on. The class counts how many names the train has in one minute.",
+   "assignment": "1. Write your own name card in French with a nice border.\n2. Complete the talk: Titi : Bonjour ! Comment tu ... ? Hassan : Je ... Hassan. Et ... ?\n3. Write in French: My name is Emeka.\nAnswers:\n2. t'appelles; m'appelle; toi\n3. Je m'appelle Emeka.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "A first meeting",
+     "alt": "A boy, Musa, asks: Bonjour ! Comment tu t'appelles ? A girl, Ada, answers: Je m'appelle Ada. Et toi ?"
+    }
+   ],
+   "same": "p4-french-1-06"
+  },
+  {
+   "id": "p4-french-2025-1-07",
+   "term": 1,
+   "week": 7,
+   "topic": "Les nombres de 0 à 10",
+   "subtopic": "Counting from zero to ten",
+   "minutes": 40,
+   "covers": [
+    "Les numéros de 0 à 20"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. count aloud from 0 to 10 in French, forwards and backwards\n2. match a French number word with its figure\n3. count objects up to 10\n4. write at least six number words rightly",
+   "materials": "Ten bottle tops or stones for each pair, a cup, number cards 0 to 10, Figure 1 on the board.",
+   "previous_knowledge": "Pupils count and add in English. They know how to greet and give their name in French.",
+   "introduction": "Let bottle tops fall into the cup, one by one. Pupils keep their eyes closed and count in their heads. Ask, \"How many?\" (five) Say, \"Cinq !\" Do it again with three: \"Trois !\" Ask who can guess what you will learn today.",
+   "presentation": "Step 1: One hand. Show your fingers and say; the class repeats.\n0 zéro, 1 un, 2 deux, 3 trois, 4 quatre, 5 cinq\nHelp with sounds: \"un\" goes through the nose. The x in deux and the s in trois are silent. In quatre the qu sounds like k. Say the row four times: loudly, softly, quickly, slowly.\n\nStep 2: The other hand.\n6 six, 7 sept, 8 huit, 9 neuf, 10 dix\nSix and dix are not said as in English: they sound like \"seess\" and \"deess\". In sept the p is silent. In huit the h is silent.\nNow draw Figure 1 on the board. Point to a box; pupils say the word. Cover a word with your hand; pupils spell it in the air with a finger.\n\nStep 3: Count things. Each pair puts bottle tops on the desk. You call \"Sept !\" and the pairs lay out seven. They count aloud: un, deux, trois ... Then one pupil calls, the partner lays. Go round and listen. Do six numbers.\n\nStep 4: Rocket. All stand up. Count backwards: dix, neuf, huit, sept, six, cinq, quatre, trois, deux, un, zéro ! At zéro all jump. Then play \"Which number is missing?\" Hold the cards in a row and turn one round. The class calls the missing number in French.\n\nStep 5: Own rhyme for this lesson. Say it with fingers. The last words rhyme.\nUn, deux, trois, je compte avec toi. (I count with you.)\nQuatre, cinq, six, bonjour, Alice ! (Good day, Alice!)\nSept, huit, neuf, voici un œuf ! (here is an egg!)\nDix, dix, dix, bravo, Brice ! (well done, Brice!)\nOne side of the class says the numbers, the other side says the second part. Then change.\n\nBoard summary:\nLes nombres (the numbers)\n0 zéro\n1 un\n2 deux\n3 trois\n4 quatre\n5 cinq\n6 six\n7 sept\n8 huit\n9 neuf\n10 dix\nJe compte. = I count.\nUn, deux, trois, je compte avec toi.\nQuatre, cinq, six, bonjour, Alice !\nSept, huit, neuf, voici un œuf !\nDix, dix, dix, bravo, Brice !",
+   "evaluation": "1. Count aloud from 0 to 10.\n2. Write in figures: quatre, neuf, sept.\n3. Write in words: 2, 5, 10.\n4. Which number comes after six?\n5. Which number comes before \"un\"?\n6. Hold up eight fingers. Say the number in French.\nAnswers:\n1. zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix\n2. 4, 9, 7\n3. deux, cinq, dix\n4. sept\n5. zéro\n6. huit",
+   "conclusion": "Give out the cards 0 to 10. Without a word the eleven pupils must stand in the right order. The class checks by counting aloud. Then the row turns round and counts backwards.",
+   "assignment": "1. Write the numbers from 0 to 10 in figures and in French words.\n2. Count at home in French: the spoons, the chairs, the doors. Write the three numbers in words.\n3. Complete: un, deux, ..., quatre, ..., six, ..., huit\nAnswers:\n3. trois, cinq, sept",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Les nombres de 0 à 10",
+     "alt": "Eleven boxes. Each has a figure, as many dots and the word: 0 zéro, 1 un, 2 deux, 3 trois, 4 quatre, 5 cinq, 6 six, 7 sept, 8 huit, 9 neuf, 10 dix."
+    }
+   ],
+   "same": "p4-french-1-07"
+  },
+  {
+   "id": "p4-french-2025-1-08",
+   "term": 1,
+   "week": 8,
+   "topic": "J'ai neuf ans",
+   "subtopic": "Asking for and telling one's age",
+   "minutes": 40,
+   "covers": [
+    "Saluer et se présenter",
+    "Les numéros de 0 à 20"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask \"Quel âge as-tu ?\"\n2. tell their age with J'ai ... ans\n3. read the age from a birthday cake\n4. present themselves with name and age",
+   "materials": "Number cards 5 to 12 (11 onze and 12 douze written on the back for older pupils), Figure 1 on the board, strips of paper as candles.",
+   "previous_knowledge": "Pupils count from 0 to 10 and say their name.",
+   "introduction": "Draw a round cake on the board and put paper candles on it, one by one. The class counts in French: un, deux, trois ... up to neuf. Sing \"Happy birthday\" without words, only with la, la, la. Ask, \"How old is the child?\" (nine) \"And you? Today you will tell me in French.\"",
+   "presentation": "Step 1: French children \"have\" years. Write: J'ai neuf ans. = I am nine years old. Word for word it means \"I have nine years\". In English we say \"I am nine\". In French we never say \"Je suis neuf\". The s in \"ans\" is silent. The sound of \"an\" goes through the nose.\nPoint to Figure 1. Read the three cakes with the class:\nJ'ai huit ans. (eight candles)\nJ'ai neuf ans. (nine candles)\nJ'ai dix ans. (ten candles)\nHelp: when we speak, the number joins \"ans\". \"Neuf ans\" sounds like \"nuh-vahn\", \"dix ans\" like \"dee-zahn\".\n\nStep 2: Older or younger. Pupils who are eleven or twelve need: J'ai onze ans. J'ai douze ans. Seven is: J'ai sept ans. Write only the lines which your class needs. All pupils of the same age stand up together and say their sentence as a choir. Nobody is too old or too young to learn.\n\nStep 3: The question. Quel âge as-tu ? (roughly \"kel ahzh ah-tew\") = How old are you? The little roof on the â is called a circumflex; it sits on the a like a hat.\nAsk ten pupils quickly. Then they ask each other over the desk. A pupil who does not know the exact age may use a card with a number.\n\nStep 4: Put it together. Read, then act in pairs.\nBola : Salut ! Comment tu t'appelles ?\nSani : Je m'appelle Sani.\nBola : Quel âge as-tu ?\nSani : J'ai dix ans. Et toi ?\nBola : J'ai neuf ans.\nPairs act it with their own names and ages. Six pairs act in front. The class listens and shows the two ages with their fingers.\n\nStep 5: A birthday wish. Bon anniversaire ! = Happy birthday! Ask whose birthday is near. The class says together: Bon anniversaire, ... ! If nobody has a birthday, wish it to the child on the cake. A small wish costs nothing and makes people glad.\n\nBoard summary:\nQuel âge as-tu ? = How old are you?\nJ'ai neuf ans. = I am nine years old.\nJ'ai dix ans. = I am ten years old.\nFrench says \"I have nine years\": J'ai ... ans.\nBon anniversaire ! = Happy birthday!\nJe me présente (I introduce myself):\nBonjour !\nJe m'appelle Sani.\nJ'ai dix ans.\nAu revoir !\nFor older pupils: onze ans = 11 years; douze ans = 12 years",
+   "evaluation": "1. Ask a child in French how old he or she is.\n2. Say your age in French.\n3. Correct the mistake: Je suis neuf ans.\n4. Write in French: I am ten years old.\n5. What do we say to somebody on the birthday?\n6. Which French word means \"years\"?\nAnswers:\n1. Quel âge as-tu ?\n2. J'ai ... ans. (own age)\n3. J'ai neuf ans.\n4. J'ai dix ans.\n5. Bon anniversaire !\n6. ans",
+   "conclusion": "Number line: call \"J'ai huit ans !\" and all eight-year-olds hop; call the other ages in turn. At the end each row says together, \"Merci, au revoir !\"",
+   "assignment": "1. Draw a cake with your age in candles. Write under it: J'ai ... ans.\n2. Write a talk between Zainab (8) and Emeka (10). They ask for name and age.\n3. Translate: J'ai sept ans. Quel âge as-tu ?\nAnswers:\n2. Example: Comment tu t'appelles ? / Je m'appelle Emeka. Et toi ? / Je m'appelle Zainab. Quel âge as-tu ? / J'ai dix ans. Et toi ? / J'ai huit ans.\n3. I am seven years old. How old are you?",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Three birthday cakes",
+     "alt": "Three cakes with candles: eight candles, J'ai huit ans; nine candles, J'ai neuf ans; ten candles, J'ai dix ans."
+    }
+   ],
+   "same": "p4-french-1-08"
+  },
+  {
+   "id": "p4-french-2025-1-09",
+   "term": 1,
+   "week": 9,
+   "topic": "J'habite à Kano",
+   "subtopic": "Saying where we live and that we are Nigerian",
+   "minutes": 40,
+   "covers": [
+    "Saluer et se présenter"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask \"Où habites-tu ?\"\n2. say in which town or village they live with J'habite à\n3. say that they are Nigerian, as a boy or as a girl\n4. present themselves in four sentences",
+   "materials": "Figure 1 on the board or a wall map of Nigeria, town cards (Lagos, Kano, Enugu, Jos, Calabar, Maiduguri), a stick to point with.",
+   "previous_knowledge": "Pupils can give their name and age in French.",
+   "introduction": "Give a riddle: \"I am a big town in the north. I have an old city wall, a famous market and pits where cloth is dyed blue. Who am I?\" (Kano) Let one or two pupils make a riddle about their own town. Then say, \"Moi, j'habite à ...\" and name the town of your school. Point to it on the map.",
+   "presentation": "Step 1: Where I live. Draw Figure 1 on the board. Point to a town and speak for the child who lives there:\nJ'habite à Kano. = I live in Kano.\nJ'habite à Enugu. = I live in Enugu.\nThe h is silent: \"J'habite\" sounds like \"zha-beet\". The little word à means \"in\" here. It has a mark that falls from left to right.\nGive out the town cards. Each pupil with a card goes to the map, shows the town and says the sentence.\n\nStep 2: Our own place. Ask in English, \"What is the name of our town or village?\" Everybody says the true sentence: J'habite à ... Village names stay as they are: J'habite à Oke-Ola.\n\nStep 3: The question. Où habites-tu ? (roughly \"oo ah-beet-tew\") = Where do you live? Où means where. It has the same falling mark, on the u.\nTwo circles: pupils stand in an inner and an outer circle. The inner pupil asks, the outer pupil answers with a town from the map. Clap: the outer circle moves one place on. Do it five times, then change.\n\nStep 4: Nigerian. Write two columns.\nA boy says: Je suis nigérian. (I am Nigerian.)\nA girl says: Je suis nigériane. (I am Nigerian.)\nLet the class hear the difference: at the end of \"nigérian\" the sound stays in the nose; in \"nigériane\" we hear a clear n. In French many words change a little for a girl. All boys say their line, then all girls. A pupil from another country may name that country instead: Je viens du Ghana. (I come from Ghana.)\n\nStep 5: Four sentences about me. Read the model. Then pupils prepare for two minutes and speak to a partner; six speak in front.\nBonjour ! Je m'appelle Halima. J'ai neuf ans. J'habite à Kano. Je suis nigériane.\nThe class listens and answers in English: What is her name? How old is she? Where does she live? For safety, tell pupils that we give our town, but we never give our street and house number to a stranger.\n\nBoard summary:\nOù habites-tu ? = Where do you live?\nJ'habite à Kano. = I live in Kano.\nJ'habite à Enugu. = I live in Enugu.\nJe suis nigérian. = I am Nigerian. (boy)\nJe suis nigériane. = I am Nigerian. (girl)\nBonjour ! Je m'appelle Halima.\nJ'ai neuf ans.\nJ'habite à Kano.\nJe suis nigériane.\noù = where; à = in, at",
+   "evaluation": "1. Ask a child in French where he or she lives.\n2. Say in French where you live.\n3. Write in French: I live in Jos.\n4. What does a girl write: nigérian or nigériane?\n5. Which letter is silent in \"J'habite\"? Name one.\n6. How old is Halima in the model?\nAnswers:\n1. Où habites-tu ?\n2. J'habite à ... (own town or village)\n3. J'habite à Jos.\n4. nigériane\n5. The h (or the last e)\n6. She is nine years old.",
+   "conclusion": "\"Guess who\": one pupil stands with closed eyes. A classmate says in a changed voice, \"J'habite à Lagos. J'ai dix ans.\" The pupil guesses who is speaking. Play four times.",
+   "assignment": "1. Write four sentences about yourself like Halima.\n2. Complete: J'... à Calabar. Je ... nigérian. J'... dix ans.\n3. Draw the map of your state or your village in a simple way and write under it: J'habite à ...\nAnswers:\n2. habite; suis; ai",
+   "figures": [
+    {
+     "n": 1,
+     "title": "J'habite à ...",
+     "alt": "A map of Nigeria with six towns: Kano and Maiduguri in the north, Jos in the middle, Lagos in the south-west, Enugu and Calabar in the south-east."
+    }
+   ],
+   "same": "p4-french-1-09"
+  },
+  {
+   "id": "p4-french-2025-1-10",
+   "term": 1,
+   "week": 10,
+   "topic": "Bonjour, c'est moi !",
+   "subtopic": "Reading and making a card about oneself; a first talk from beginning to end",
+   "minutes": 40,
+   "covers": [
+    "Saluer et se présenter",
+    "Lecture simple"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a small card with name, age, town and country\n2. fill in a card about themselves\n3. act a complete talk from greeting to goodbye\n4. remember at least ten words or sentences of the term",
+   "materials": "One card of paper or carton for each pupil, pencils, crayons if there are some, Figure 1 on the board.",
+   "previous_knowledge": "Pupils can greet, ask \"Ça va ?\", give name, age and town, count to 10 and say goodbye.",
+   "introduction": "Quick quiz with thumbs. Read a sentence; pupils show thumbs up if it is right and thumbs down if it is wrong. \"Bonsoir means good evening.\" (up) \"Dix is six.\" (down, it is ten) \"We say Salut to the head teacher.\" (down) \"J'habite à Jos means I live in Jos.\" (up)",
+   "presentation": "Step 1: Read a card. Copy Figure 1 on the board. Tell the class, \"This is the card of a girl in Ibadan.\" Read it aloud and let pupils find the meaning.\nNom : Bello (family name)\nPrénom : Halima (first name)\nÂge : 9 ans (age)\nVille : Kano (town)\nPays : le Nigeria (country)\nNow ask, \"Did I say Ibadan? Look again!\" Pupils must correct you: Kano. A reader looks with his or her own eyes.\n\nStep 2: Ask the card. Ask in French; pupils answer in full sentences as if they were Halima.\nComment tu t'appelles ? Je m'appelle Halima Bello.\nQuel âge as-tu ? J'ai neuf ans.\nOù habites-tu ? J'habite à Kano.\nNote: on the card we write 9 ans; when we speak we say J'ai neuf ans.\n\nStep 3: Make a card. Each pupil writes a card with the five lines and draws a small picture of his or her face. Help with the accents: Prénom, Âge. Pupils who finish early help a neighbour or write Je suis nigérian or Je suis nigériane on the back.\n\nStep 4: Find a new friend. Pupils walk about with their cards and talk to three classmates. Each talk has five parts: greeting, how are you, name, age and town, goodbye. Put a model on the board:\nSalut ! Ça va ?\nÇa va bien, merci. Et toi ?\nÇa va ! Comment tu t'appelles ?\nJe m'appelle Tunde. J'ai dix ans. J'habite à Ilorin.\nBienvenue, Tunde ! Au revoir !\nÀ bientôt !\n\nStep 5: Show time. Three pairs act their talk without looking at the board. The class claps and says \"Bravo !\" Say one thing that was good in every talk. Hang the cards on a string or on the wall if the pupils agree. A card in school has no telephone number and no address.\n\nBoard summary:\nMa carte (my card)\nNom = family name\nPrénom = first name\nÂge = age\nVille = town\nPays = country\nFive parts of a first talk:\n1. Bonjour ! / Salut !\n2. Ça va ?\n3. Comment tu t'appelles ? Je m'appelle ...\n4. Quel âge as-tu ? J'ai ... ans. Où habites-tu ? J'habite à ...\n5. Au revoir ! / À bientôt !\nBravo ! = Well done!",
+   "evaluation": "1. What does \"Prénom\" mean?\n2. Look at the card of Halima. Where does she live?\n3. The card says \"Âge : 9 ans\". Say the full sentence for Halima.\n4. Which question fits the answer \"J'habite à Kano\"?\n5. Put in order: Au revoir ! / Ça va ? / Bonjour ! / Je m'appelle Tunde.\n6. What does \"Bravo !\" mean?\nAnswers:\n1. First name\n2. In Kano\n3. J'ai neuf ans.\n4. Où habites-tu ?\n5. Bonjour ! / Ça va ? / Je m'appelle Tunde. / Au revoir !\n6. Well done!",
+   "conclusion": "Sit in a circle. The first pupil says one French word or sentence of this term, the next pupil another one. How many can the class collect before somebody repeats? Write the number on the board and try to beat it next term.",
+   "assignment": "1. Make a card for a person of your family or for an invented child. Fill in all five lines.\n2. Write the five questions or greetings of a first talk from memory.\n3. Practise your talk at home before a mirror or with a friend.\nAnswers:\n1. Example: Nom : Okon. Prénom : Efiong. Âge : 11 ans. Ville : Calabar. Pays : le Nigeria.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ma carte (my card)",
+     "alt": "A card with the drawing of a girl and five lines: Nom : Bello; Prénom : Halima; Âge : 9 ans; Ville : Kano; Pays : le Nigeria."
+    }
+   ],
+   "same": "p4-french-1-10"
+  },
+  {
+   "id": "p4-french-2025-2-01",
+   "term": 2,
+   "week": 1,
+   "topic": "Les nombres de 11 à 20",
+   "subtopic": "Counting from eleven to twenty",
+   "minutes": 40,
+   "covers": [
+    "Les numéros de 0 à 20"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. count aloud from 0 to 20\n2. explain how 17, 18 and 19 are built\n3. match figures and number words from 11 to 20\n4. write at least five of the new number words rightly",
+   "materials": "Number cards 0 to 20, twenty sticks or bottle tops for each group, Figure 1 on the board.",
+   "previous_knowledge": "Pupils count from 0 to 10 in French and know the rhyme \"Un, deux, trois, je compte avec toi\".",
+   "introduction": "Say \"Bonjour, les enfants ! Bienvenue !\" for the new term. Start the old rhyme and stop before the last word of each line; pupils complete it: toi, Alice, œuf, Brice. Then lay twelve sticks on the table, count ten in French and stop at the eleventh with a puzzled face: \"Dix ... and now?\"",
+   "presentation": "Step 1: Eleven to sixteen. Say each word three times; the class repeats.\n11 onze, 12 douze, 13 treize, 14 quatorze, 15 quinze, 16 seize\nAsk, \"What do you hear at the end of all six words?\" They end with the sound of z: -ze. Write the words in a column and draw a line under -ze each time. In \"quatorze\" and \"quinze\" the qu sounds like k.\n\nStep 2: Seventeen to nineteen. Here French is easy, because we only add.\n17 dix-sept (ten-seven)\n18 dix-huit (ten-eight)\n19 dix-neuf (ten-nine)\nDraw Figure 1 on the board. Every row has a full strip of ten and some more boxes. Read it with the class: \"Dix et sept : dix-sept.\" The words are joined by a small line, the hyphen. In dix-huit and dix-neuf the x sounds like z.\n\nStep 3: Twenty. 20 vingt. The g and the t are silent when the word stands alone. It sounds nearly like \"van\", with the air through the nose. Now count together from 0 to 20. At 5, 10, 15 and 20 everybody claps.\n\nStep 4: Bundles. Each group ties or lays ten sticks as one bundle, \"dix\". You call \"Quatorze !\" The groups lay the bundle and four sticks and answer, \"Quatorze !\" Call douze, seize, dix-neuf, onze, vingt. For vingt they need two bundles. Look at every table before you go on.\n\nStep 5: Neighbours of a number. Show a card, for example 15. Ask, \"Avant ?\" (before) and \"Après ?\" (after). The class answers: Avant : quatorze. Après : seize. Do it with 12, 17, 19 and 11. Then pairs play with their own cards or figures on paper.\n\nBoard summary:\nLes nombres de 11 à 20\n11 onze\n12 douze\n13 treize\n14 quatorze\n15 quinze\n16 seize\n17 dix-sept (10 + 7)\n18 dix-huit (10 + 8)\n19 dix-neuf (10 + 9)\n20 vingt\nFrom 11 to 16 the words end with -ze.\n17, 18 and 19 have a small line between the two words.\navant = before\naprès = after\nAvant quinze : quatorze. Après quinze : seize.",
+   "evaluation": "1. Count aloud from 10 to 20.\n2. Write in figures: douze, seize, dix-huit.\n3. Write in words: 11, 15, 20.\n4. What is the French number for 10 + 9?\n5. Which number comes after \"treize\"?\n6. Which number comes before \"douze\"?\nAnswers:\n1. dix, onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt\n2. 12, 16, 18\n3. onze, quinze, vingt\n4. dix-neuf\n5. quatorze\n6. onze",
+   "conclusion": "Clap numbers: clap thirteen times. Pupils count silently and write the French word on the desk with a finger. One pupil says it aloud. Let two pupils clap other numbers from 11 to 20.",
+   "assignment": "1. Write the numbers from 11 to 20 in words, two times.\n2. Write the number between: (a) treize, ..., quinze (b) dix-sept, ..., dix-neuf (c) quinze, ..., dix-sept\n3. Count twenty steps on your way home in French.\nAnswers:\n2. (a) quatorze (b) dix-huit (c) seize",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ten and some more",
+     "alt": "Ten rows for 11 to 20. Each row has a dark strip of ten boxes, then white boxes for the rest and the word, from 11 onze to 20 vingt."
+    }
+   ],
+   "same": "p4-french-2-01"
+  },
+  {
+   "id": "p4-french-2025-2-02",
+   "term": 2,
+   "week": 2,
+   "topic": "Combien ?",
+   "subtopic": "Counting things and asking how many",
+   "minutes": 40,
+   "covers": [
+    "Les numéros de 0 à 20"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask \"Combien de ... ?\"\n2. answer with Il y a and a number up to 20\n3. use the small word de before the thing that is counted\n4. play a number game in French",
+   "materials": "Bottle tops, stones, leaves, pencils; paper for a number game; Figure 1 on the board.",
+   "previous_knowledge": "Pupils count from 0 to 20 in French.",
+   "introduction": "Put a handful of stones under a cloth. Lift the cloth for three seconds and cover them again. Ask, \"How many did you see?\" Take several guesses in French only: \"Neuf !\" \"Douze !\" Then lift the cloth and count aloud with the class. Who was nearest?",
+   "presentation": "Step 1: There is, there are. Put three stones on the table and say: Il y a trois pierres. = There are three stones. \"Il y a\" (roughly \"eel-ya\") means \"there is\" and \"there are\". It never changes. Put more things on the table:\nIl y a quatre crayons. (four pencils)\nIl y a dix feuilles. (ten leaves)\nThe class repeats and points. At the end of the word we write s for more than one, but we do not hear it.\n\nStep 2: The question. Combien ? (roughly \"com-byan\", through the nose) = How many?\nCombien de pierres ? = How many stones?\nCombien de crayons ? = How many pencils?\nThe word de always stands between Combien and the thing. Say: \"First comes Combien, then de, then the thing.\" Ask with things in the room; pupils answer: Il y a ...\n\nStep 3: Count the picture. Draw Figure 1 on the board. Four boxes show stars, balls, leaves and bananas. Ask for each box; pupils count and answer in a full sentence.\nCombien d'étoiles ? Il y a onze étoiles. (stars)\nCombien de ballons ? Il y a sept ballons. (balls)\nCombien de feuilles ? Il y a quatorze feuilles.\nCombien de bananes ? Il y a cinq bananes.\nShow the first question again: before a vowel, de becomes d'. We write d'étoiles, not de étoiles.\n\nStep 4: Work in pairs. One pupil lays bottle tops, up to 20, and asks, \"Combien de bouchons ?\" (bouchon = bottle top) The partner counts in French and answers, \"Il y a treize bouchons.\" After three rounds they change. Listen for the numbers 13 to 16, because pupils mix them up easily.\n\nStep 5: Number game. Every pupil draws six boxes and writes six different numbers from 0 to 20 in them. You call French numbers in any order and write each number down for yourself. A pupil who has the number crosses it out. The first one with six crosses calls \"Fini !\" (Finished!) and reads the six numbers aloud in French. Check them on your list.\n\nBoard summary:\nCombien de ... ? = How many ... ?\nIl y a ... = There is, there are ...\nCombien de pierres ? Il y a trois pierres.\nCombien de crayons ? Il y a quatre crayons.\nCombien d'étoiles ? Il y a onze étoiles.\nBefore a vowel, de becomes d'.\nune pierre = a stone\nun crayon = a pencil\nune feuille = a leaf\nune étoile = a star\nun ballon = a ball\nune banane = a banana\nFini ! = Finished!",
+   "evaluation": "1. Ask in French: How many pencils?\n2. Say in French: There are twelve stones.\n3. Look at Figure 1. Combien de bananes ?\n4. Choose: Combien de étoiles ? or Combien d'étoiles ?\n5. What does \"Il y a dix feuilles\" mean?\n6. Count the windows of the classroom and answer in French with Il y a.\nAnswers:\n1. Combien de crayons ?\n2. Il y a douze pierres.\n3. Il y a cinq bananes.\n4. Combien d'étoiles ?\n5. There are ten leaves.\n6. Il y a ... with the right number (a pupil may say the word window in English)",
+   "conclusion": "Hold up some fingers, up to ten, or open and close both hands for twenty. Ask, \"Combien de doigts ?\" (doigts = fingers) The class answers in French. Then a pupil takes your place.",
+   "assignment": "1. Draw a box with 15 stars and a box with 8 balls. Write under each: Il y a ...\n2. Complete with de or d': (a) Combien ... bananes ? (b) Combien ... étoiles ? (c) Combien ... ballons ?\n3. Write in French: There are twenty stones.\nAnswers:\n1. Il y a quinze étoiles. Il y a huit ballons.\n2. (a) de (b) d' (c) de\n3. Il y a vingt pierres.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Compte ! (Count!)",
+     "alt": "Four boxes with things to count: eleven stars, seven balls, fourteen leaves and five bananas."
+    }
+   ],
+   "same": "p4-french-2-02"
+  },
+  {
+   "id": "p4-french-2025-2-03",
+   "term": 2,
+   "week": 3,
+   "topic": "L'alphabet français",
+   "subtopic": "The names of the letters and spelling one's name",
+   "minutes": 40,
+   "covers": [
+    "L'alphabet"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say the names of the 26 letters with help of the chart\n2. tell which letter names belong to one sound family\n3. spell their first name in French\n4. recognise the letters é, è, ê and ç",
+   "materials": "Figure 1 on the board, letter cards or bottle tops with letters, a small box.",
+   "previous_knowledge": "Pupils know the English alphabet and can read many French words, for example zéro, après and feuille.",
+   "introduction": "Write on the board: A B C D. Let pupils read the letters in English. Then say with a wink, \"In Cotonou the children look at the same letters and say: a, bé, cé, dé.\" Ask, \"Which of the four names is nearly the same as in English? Which one is quite different?\" The class becomes curious about the others.",
+   "presentation": "Step 1: Families of letters. Draw Figure 1 on the board. The letters stand in families, because letters with the same sound are easy to keep in mind.\nFamily é: B bé, C cé, D dé, G gé, P pé, T té, V vé, W double vé\nFamily è: F effe, L elle, M emme, N enne, R erre, S esse, Z zède\nFamily a: A a, H ache, K ka\nFamily i: I i, J ji, X ixe, Y i grec\nFamily u: Q ku, U u\nAlone: E e, O o\nSay one family, the class repeats, then a row, then single pupils.\n\nStep 2: Two traps. In French G is \"gé\" and J is \"ji\". English does it almost the other way round. And E is not \"ee\": it sounds like the vowel in \"the\". The French \"i\" is what English calls \"ee\". Write G, J, E, I in a mixed order, point quickly and let pupils answer.\n\nStep 3: Letters with marks. Some letters wear a mark.\né in zéro: the mark goes up; the sound is closed.\nè in après: the mark goes down; the sound is open.\nê in fenêtre (window): a little roof.\nç in Ça va: a little tail; the sound is s.\nPupils look for é, è and ç in their notes of the first term. If we forget a mark, the word is not written rightly.\n\nStep 4: Spell your name. Ask: Ça s'écrit comment ? = How is it written?\nAda : A, D, A. In French: a, dé, a.\nMusa : emme, u, esse, a.\nBola : bé, o, elle, a.\nPupils write their first name and the French letter names under it. They practise with a partner, who writes what he or she hears. Is the name right? Partners check.\n\nStep 5: Letter box. Pupils draw a letter from the box, name it in French and say a French word that begins with it, for example B, bé, \"bonjour\"; M, emme, \"merci\"; T, té, \"table\"; F, effe, \"feuille\". The class helps when somebody is stuck.\n\nBoard summary:\nL'alphabet français (26 letters)\nB bé, C cé, D dé, G gé, P pé, T té, V vé, W double vé\nF effe, L elle, M emme, N enne, R erre, S esse, Z zède\nA a, H ache, K ka\nI i, J ji, X ixe, Y i grec\nQ ku, U u\nE e, O o\nMarks: é (zéro), è (après), ê (fenêtre = window), ç (ça va)\nÇa s'écrit comment ? = How is it written?\nBola : bé, o, elle, a",
+   "evaluation": "1. Say the French names of B, M and A.\n2. Which letter is called \"ache\"?\n3. Which letter is \"ji\", and which is \"gé\"?\n4. Spell the name Ada in French.\n5. Write the word for \"zero\" with the right mark.\n6. Name two letters of the family u.\nAnswers:\n1. bé, emme, a\n2. H\n3. J is ji, G is gé\n4. a, dé, a\n5. zéro\n6. Q and U",
+   "conclusion": "Spell the name of a pupil in French, slowly. The class writes the letters in the air and shouts the name as soon as they know it. Spell three names. The last one is \"Au revoir\" as two words.",
+   "assignment": "1. Write your first name and the French name of every letter.\n2. Which word is it? (a) o, u, i (b) dé, i, ixe\n3. Learn the family é and the family è by heart.\nAnswers:\n2. (a) oui (b) dix",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Letter families",
+     "alt": "The 26 letters in families: é with B C D G P T V W; è with F L M N R S Z; a with A H K; i with I J X Y; u with Q U; alone, seul, E and O. The French name stands beside each letter."
+    }
+   ],
+   "from": "p4-french-2-10"
+  },
+  {
+   "id": "p4-french-2025-2-04",
+   "term": 2,
+   "week": 4,
+   "topic": "Dans mon sac",
+   "subtopic": "Things in the school bag; un and une",
+   "minutes": 40,
+   "covers": [
+    "Masculin et féminin",
+    "Exprimer le besoin"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name eight things of a school bag in French\n2. put un or une before the name of a thing\n3. say what they have with J'ai\n4. ask for a thing politely",
+   "materials": "A school bag with a book, an exercise book, a pen, a pencil, a ruler, an eraser and a bottle of water; Figure 1 on the board.",
+   "previous_knowledge": "Pupils know J'ai from telling their age, the numbers to 20 and the word un crayon.",
+   "introduction": "Bring a full bag. Put your hand in without looking, feel a thing and make a funny face: \"Is it a fish? Is it a shoe? No!\" Pull it out: \"Un livre !\" Pupils guess the next thing from the way you move your fingers in the bag.",
+   "presentation": "Step 1: Eight things. Take the things out one by one, or draw Figure 1 on the board. Say each word three times; the class repeats.\nun sac = a bag\nun livre = a book\nun cahier = an exercise book\nun stylo = a pen\nun crayon = a pencil\nune règle = a ruler\nune gomme = an eraser\nune bouteille = a bottle\nIn cahier the h is silent: \"ka-yay\". In bouteille the end sounds like \"ay\".\n\nStep 2: Un and une. \"A\" has two forms. Hear the difference: un goes through the nose; une ends with a clear n. Make two heaps on the table, the UN heap and the UNE heap. Pupils say the name and put each thing on its heap. Ask, \"How many are in the UNE heap?\" (trois : la règle, la gomme, la bouteille) A thing is not a boy or a girl. French simply has two groups of words, and we learn each word with its small word.\n\nStep 3: I have. J'ai un stylo. = I have a pen. J'ai une règle. = I have a ruler.\nEach pupil holds up one thing and says the sentence. Then a chain: the first pupil says, \"J'ai un livre.\" The second says, \"J'ai un livre et une gomme.\" The third adds another thing. How long can the chain grow? A pupil who does not have a thing with him or her may point to the drawing. Do not ask why something is missing.\n\nStep 4: Please. Un crayon, s'il te plaît ! = A pencil, please! (to a friend) Voici ! = Here you are! Merci ! = Thank you!\nPairs play it with real things:\nAda : Une gomme, s'il te plaît !\nMusa : Voici !\nAda : Merci !\nTo an adult we say s'il vous plaît. The final t is silent.\n\nStep 5: The missing thing. Put six things on the table. Pupils look for ten seconds and close their eyes. Take one away. The class calls the missing thing with un or une. The pupil who was first takes the next thing away.\n\nBoard summary:\nDans mon sac (in my bag)\nun sac = a bag\nun livre = a book\nun cahier = an exercise book\nun stylo = a pen\nun crayon = a pencil\nune règle = a ruler\nune gomme = an eraser\nune bouteille = a bottle\nJ'ai un livre et une règle. = I have a book and a ruler.\nUn crayon, s'il te plaît ! = A pencil, please! (friend)\ns'il vous plaît = please (adult)\nVoici ! = Here you are!\nMerci ! = Thank you!",
+   "evaluation": "1. What is \"a pen\" in French?\n2. Put in un or une: ... règle, ... cahier, ... gomme.\n3. Say in French: I have a book and a pencil.\n4. Ask your friend politely for a ruler.\n5. What does \"une bouteille\" mean?\n6. What do you say when somebody gives you the thing?\nAnswers:\n1. un stylo\n2. une règle, un cahier, une gomme\n3. J'ai un livre et un crayon.\n4. Une règle, s'il te plaît !\n5. a bottle\n6. Merci !",
+   "conclusion": "Order race: call \"Montrez une gomme !\" (Show an eraser!) The rows hold up the thing or point to it in the drawing. Do it with six things. End by packing the bag again; the class names each thing as it goes in.",
+   "assignment": "1. Draw your school bag with five things in it. Write the French names with un or une.\n2. Write in French: (a) a ruler, please (to a friend) (b) I have a pen.\n3. Which word does not fit, and why? un livre, un cahier, un bébé, un stylo\nAnswers:\n2. (a) une règle, s'il te plaît (b) J'ai un stylo.\n3. un bébé, because it is not a thing for the school bag",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Dans mon sac",
+     "alt": "Eight things with their names: un sac, un livre, un cahier, un stylo, un crayon, une règle, une gomme, une bouteille."
+    }
+   ],
+   "from": "p4-french-2-07"
+  },
+  {
+   "id": "p4-french-2025-2-05",
+   "term": 2,
+   "week": 5,
+   "topic": "Qu'est-ce que c'est ?",
+   "subtopic": "Asking for the name of things in the classroom",
+   "minutes": 40,
+   "covers": [
+    "Masculin et féminin"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. ask \"Qu'est-ce que c'est ?\"\n2. answer with C'est un or C'est une\n3. name six things of the classroom\n4. say no with Non, c'est",
+   "materials": "The real classroom, Figure 1 on the board, seven paper labels, some glue or tape.",
+   "previous_knowledge": "Pupils know un and une and the things of the school bag.",
+   "introduction": "Draw a small part of a thing on the board, for example only a corner with a handle. Ask in English, \"What is it?\" Add a line at a time until pupils see a door. Say, \"In French we also ask, What is it? The question looks long, but it is quick to say.\"",
+   "presentation": "Step 1: The question. Write: Qu'est-ce que c'est ? = What is it?\nIt sounds roughly like \"kess kuh say\". Tap three times with your finger while you say it. The class taps on the desk and repeats: loudly, softly, like a surprised person, like a robot.\n\nStep 2: Things around us. Walk about, or draw Figure 1 on the board. Touch and say:\nun tableau = a board\nune table = a table\nune chaise = a chair\nune porte = a door\nune fenêtre = a window\nun mur = a wall\nun banc = a bench\nIn \"banc\" the c is silent. In \"tableau\" the end sounds like o. After each word ask, \"Qu'est-ce que c'est ?\" and the class answers: C'est un tableau. C'est une porte.\n\nStep 3: Oui and non. Touch the chair and ask, \"C'est une table ?\" The class calls: Non ! C'est une chaise. Touch the window: \"C'est une fenêtre ?\" Oui, c'est une fenêtre. Use wrong questions often; pupils love to correct the teacher. The voice goes up in the question.\n\nStep 4: Label the room. Give out the paper labels. Each group writes one word with its small word, for example \"une porte\", copies every accent and reads it to you. Then they stick the label to the thing. Leave the labels there for some weeks, so that pupils read them every day.\n\nStep 5: Feel and tell. One pupil closes his or her eyes. A partner leads the pupil slowly by the hand to a thing and asks, \"Qu'est-ce que c'est ?\" The pupil feels it with the hands and answers, \"C'est un banc.\" Move the bags out of the way first and walk, do not run. Four pairs play; then all pairs ask each other about things on the desk: un livre, une gomme, un stylo.\n\nBoard summary:\nQu'est-ce que c'est ? = What is it?\nC'est un tableau. = It is a board.\nC'est une porte. = It is a door.\nDans la classe (in the classroom):\nun tableau = a board\nun mur = a wall\nun banc = a bench\nune table = a table\nune chaise = a chair\nune porte = a door\nune fenêtre = a window\nC'est une table ? Non, c'est une chaise.\nIs it a table? No, it is a chair.\noui = yes\nnon = no",
+   "evaluation": "1. Ask in French: What is it?\n2. The teacher touches the door. Answer in French.\n3. Put in un or une: ... fenêtre, ... banc, ... table.\n4. Touch the board: C'est une fenêtre ?\n5. What does \"C'est un mur\" mean?\n6. Name two things in the classroom that go with \"une\".\nAnswers:\n1. Qu'est-ce que c'est ?\n2. C'est une porte.\n3. une fenêtre, un banc, une table\n4. Non, c'est un tableau.\n5. It is a wall.\n6. Any two: une table, une chaise, une porte, une fenêtre (also une règle, une gomme)",
+   "conclusion": "Drawing quiz: a pupil draws a thing on the board, very slowly. The class calls, \"Qu'est-ce que c'est ?\" Whoever answers rightly with \"C'est un ...\" or \"C'est une ...\" draws the next thing.",
+   "assignment": "1. Draw four things of the classroom and write: C'est un ... or C'est une ...\n2. Translate: (a) It is a chair. (b) What is it? (c) It is a bench.\n3. Ask somebody at home \"Qu'est-ce que c'est ?\" about a door, a table and a chair. Teach the person the answers.\nAnswers:\n2. (a) C'est une chaise. (b) Qu'est-ce que c'est ? (c) C'est un banc.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Dans la classe",
+     "alt": "A classroom: un mur, the wall, with un tableau and une fenêtre; une porte on the left; on the floor une table, une chaise and un banc."
+    }
+   ],
+   "same": "p4-french-2-08"
+  },
+  {
+   "id": "p4-french-2025-2-06",
+   "term": 2,
+   "week": 6,
+   "topic": "Écoutez ! Lisez !",
+   "subtopic": "Classroom orders and polite words in class",
+   "minutes": 40,
+   "covers": [
+    "Exprimer le besoin"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. follow nine French orders in the classroom\n2. match an order with an action\n3. give an order politely with s'il vous plaît\n4. say \"I do not understand\" and \"Pardon\" in French",
+   "materials": "Figure 1 on the board, nine order cards, books and pens of the pupils.",
+   "previous_knowledge": "Pupils name things in the classroom and the bag and use s'il te plaît.",
+   "introduction": "Without a word, show with your hands: stand up, sit down, open the book, close it, be quiet. Pupils follow. Ask, \"How did you know?\" Then say the same things in French with the same hands. \"Now your ears learn what your eyes know.\"",
+   "presentation": "Step 1: Look and do. Say the order and do it yourself. The class only acts and does not speak yet.\nLevez-vous ! = Stand up!\nAsseyez-vous ! = Sit down!\nÉcoutez ! = Listen! (hand behind the ear)\nRegardez ! = Look! (finger under the eye)\nRepeat them in another order until everybody follows without looking at you.\n\nStep 2: Five more. Draw Figure 1 on the board.\nRépétez ! = Repeat!\nLisez ! = Read!\nÉcrivez ! = Write!\nOuvrez le livre ! = Open the book! Fermez le livre ! = Close the book!\nAll these words end in -ez. It sounds like é; the z is silent. Now the class repeats each word and acts it.\n\nStep 3: Only with the magic word. Say an order with or without \"s'il vous plaît\". Pupils obey only when they hear the magic word. \"Levez-vous, s'il vous plaît !\" (they stand up) \"Asseyez-vous !\" (nobody moves) A pupil who moves wrongly does one hop and goes on playing. Then a pupil becomes the leader.\n\nStep 4: When I need help. Pupils must also be able to speak to the teacher.\nPardon, Madame. = Excuse me, madam. / Sorry, madam.\nJe ne comprends pas. = I do not understand.\nRépétez, s'il vous plaît. = Please repeat.\nJe peux sortir, s'il vous plaît ? = May I go out, please?\nSay something very fast and unclear. A pupil raises a hand: \"Pardon, Monsieur. Répétez, s'il vous plaît.\" Say the sentence again slowly and praise the pupil: it is good to ask.\n\nStep 5: One day in class. Tell the small story. At every order all pupils act it.\n\"Madame Eze comes in. Levez-vous ! Bonjour, les enfants ! Asseyez-vous, s'il vous plaît. Regardez le tableau. Écoutez. Répétez : dix-sept ! Ouvrez le cahier. Écrivez. Fermez le cahier. Merci ! Au revoir !\"\nIn the second round a pupil reads the part of Madame Eze.\n\nBoard summary:\nLes ordres de la classe (classroom orders)\nLevez-vous ! = Stand up!\nAsseyez-vous ! = Sit down!\nÉcoutez ! = Listen!\nRegardez ! = Look!\nRépétez ! = Repeat!\nLisez ! = Read!\nÉcrivez ! = Write!\nOuvrez le livre ! = Open the book!\nFermez le livre ! = Close the book!\nPardon, Madame. = Excuse me, madam.\nJe ne comprends pas. = I do not understand.\nJe peux sortir, s'il vous plaît ? = May I go out, please?",
+   "evaluation": "1. Do what you hear: Levez-vous ! Regardez le tableau ! Asseyez-vous !\n2. What does \"Écrivez !\" mean?\n3. Which order do we use when pupils should listen?\n4. Say in French: Close the book!\n5. You did not understand. What do you say?\n6. How do you ask to go out?\nAnswers:\n1. Pupils stand up, look at the board and sit down.\n2. Write!\n3. Écoutez !\n4. Fermez le livre !\n5. Je ne comprends pas. (or: Répétez, s'il vous plaît.)\n6. Je peux sortir, s'il vous plaît ?",
+   "conclusion": "Whisper chain in each row: you whisper an order to the first pupil, who passes it on in a whisper. The last pupil acts it. The row that acts the right order gets a clap. Use the French orders in every lesson from now on, also in other subjects.",
+   "assignment": "1. Draw three of the actions and write the French order under each one.\n2. Match: Lisez ! Ouvrez ! Écoutez ! Répétez ! with Open! Read! Repeat! Listen!\n3. Play teacher at home: give five French orders to a brother, sister or friend. Say s'il vous plaît.\nAnswers:\n2. Lisez = Read, Ouvrez = Open, Écoutez = Listen, Répétez = Repeat",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Six classroom orders",
+     "alt": "Six pictures with orders: 1 Levez-vous, a boy stands up from his chair; 2 Asseyez-vous, he sits down; 3 Écoutez, a girl holds a hand behind her ear; 4 Regardez, a boy points and an eye looks; 5 Lisez, a girl reads a book; 6 Écrivez, a pencil writes on a page with lines."
+    }
+   ],
+   "same": "p4-french-2-09"
+  },
+  {
+   "id": "p4-french-2025-2-07",
+   "term": 2,
+   "week": 7,
+   "topic": "Les couleurs",
+   "subtopic": "Colours of fruits and of things around us",
+   "minutes": 40,
+   "covers": [
+    "La taille, les couleurs et les formes"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name seven colours in French\n2. ask \"C'est de quelle couleur ?\"\n3. say the colour of a thing with C'est\n4. find things of a colour in the classroom",
+   "materials": "Crayons, coloured cloth, paper or bottle tops; leaves, a tomato or other real things; Figure 1 on the board.",
+   "previous_knowledge": "Pupils name the things of the school bag and of the classroom with un and une and know une banane and une feuille.",
+   "introduction": "Take the pupils to the window. Ask, \"What green things can you see? What is red? What is blue?\" Give half a minute. Then say, \"The world is full of colours. En français : les couleurs.\"",
+   "presentation": "Step 1: Seven colours. Show a piece of cloth or a crayon and say the word; the class repeats and points to something of the same colour.\nrouge = red\njaune = yellow\nvert = green (the t is silent)\nbleu = blue\nblanc = white (the c is silent)\nnoir = black\norange = orange\nDraw Figure 1 on the board. If there is no coloured chalk, write the French colour word into each thing. A pupil who mixes up colours because the eyes see them differently may read the word.\n\nStep 2: Ask for the colour. C'est de quelle couleur ? = What colour is it? Ask about Figure 1.\nLa tomate : c'est rouge. (the tomato)\nLa banane : c'est jaune.\nLa feuille : c'est vert.\nLe lait : c'est blanc. (the milk)\nLe tableau : c'est noir. (or vert, if your board is green)\nThe words la and le mean \"the\"; more about them next term.\nWith C'est the colour word does not change, and that is enough for Primary 4.\n\nStep 3: Our flag. Draw three upright stripes. Le drapeau du Nigeria : vert, blanc, vert. (the flag of Nigeria) The class reads the flag from left to right. Ask what the colours stand for: green for the rich land, white for peace.\n\nStep 4: Touch red. Call \"Touchez le rouge !\" (Touch red!) Pupils touch something red on the desk or on their own clothes, or point to it. They touch no other person. Go on with le bleu, le blanc, le vert. Then a pupil calls. Pupils who find nothing point to the drawing.\n\nStep 5: Colour riddles. Read, pupils guess the thing. (un fruit = a fruit)\nC'est un fruit. C'est jaune. (la banane, or a ripe mango)\nC'est dans la classe. C'est noir. (le tableau)\nC'est dans le sac. C'est bleu. (le stylo)\nC'est un fruit. C'est orange. (une orange)\nThen pairs invent one riddle with two short sentences and ask another pair.\n\nBoard summary:\nLes couleurs (the colours)\nrouge = red\njaune = yellow\nvert = green\nbleu = blue\nblanc = white\nnoir = black\norange = orange\nC'est de quelle couleur ? = What colour is it?\nLa tomate : c'est rouge. = The tomato is red.\nLa banane : c'est jaune.\nLa feuille : c'est vert. = The leaf is green.\nLe lait : c'est blanc. = The milk is white.\nLe drapeau du Nigeria : vert, blanc, vert.",
+   "evaluation": "1. What is \"blue\" in French?\n2. C'est de quelle couleur ? La tomate.\n3. Name the colours of our flag in French.\n4. What does \"C'est noir\" mean?\n5. Name one yellow fruit in French.\n6. Which letter is silent in \"vert\"?\nAnswers:\n1. bleu\n2. C'est rouge.\n3. vert, blanc, vert\n4. It is black.\n5. la banane\n6. The t",
+   "conclusion": "Colour rain: hold up a coloured thing or a word card for one second. The class calls the French colour. Then say a colour, and pupils name a fruit or a thing that has it.",
+   "assignment": "1. Draw and colour five things. Write under each one: C'est ... with the colour.\n2. Write in French: (a) It is green. (b) It is white.\n3. Find something red, something blue and something black at home. Write the colours in French.\nAnswers:\n2. (a) C'est vert. (b) C'est blanc.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Sept couleurs",
+     "alt": "Seven things with colour words: a tomato, rouge; a banana, jaune; a leaf, vert; milk, blanc; a board, noir; an orange, orange; a pen, bleu."
+    }
+   ],
+   "from": "p4-french-3-09"
+  },
+  {
+   "topic": "Grand ou petit ? La taille",
+   "subtopic": "Saying that a thing is big or small",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say that a thing is big or small in French\n2. put grand or petit before the name of the thing\n3. use grande and petite with the une-words\n4. compare two things with C'est",
+   "materials": "Pairs of things, one big and one small: two bags, two books, two stones, two bottle tops; Figure 1 on the board.",
+   "previous_knowledge": "Pupils know the things of the school bag with un and une, and the colours with C'est.",
+   "introduction": "Bring two bags, one very big and one very small. Put on the small one and try to push a big book into it. Look surprised. Ask in English, \"What is wrong?\" (The bag is too small.) Say, \"Oh ! C'est un petit sac !\" Then take the big one: \"Ah ! C'est un grand sac !\" Ask who can guess the two new words.",
+   "presentation": "Step 1: Two new words. Hold up the things, one in each hand.\nun grand sac = a big bag\nun petit sac = a small bag\nSay it three times with your body: stand on your toes and spread your arms for \"grand\"; go down and bring your hands together for \"petit\". The class does the same. In \"grand\" the d is silent and the \"an\" goes through the nose. In \"petit\" the last t is silent.\nShow that grand and petit stand before the name of the thing, as in English: un grand livre, un petit livre.\n\nStep 2: With une. Draw Figure 1 on the board. Put your finger on the two rulers.\nune grande règle = a big ruler\nune petite règle = a small ruler\nAsk, \"What is new at the end of grande and petite?\" (an e) \"What do your ears hear?\" In grande we hear the d, in petite we hear the last t. Tell the class, \"With un the last letter sleeps. With une the letter e wakes it up.\" Practise: you say \"un grand\", pupils lay their heads on their hands; you say \"une grande\", they sit up.\n\nStep 3: Read the figure. Point and ask, \"Qu'est-ce que c'est ?\" Pupils answer in full sentences.\nC'est un grand livre. C'est un petit livre.\nC'est une grande table. C'est une petite table.\nC'est une grande bouteille. C'est une petite bouteille.\nThen ask wrong questions: you point to the small table and say, \"C'est une grande table ?\" The class calls: Non ! C'est une petite table.\n\nStep 4: Find it. Hide nothing; only look round. Call \"un petit crayon !\" Pupils hold up a short pencil or point to one. Go on with une grande porte, un grand tableau, une petite gomme, un petit cahier. Then a pupil calls. For a thing we also say simply: C'est grand. C'est petit. Here the word does not change.\nKeep the words for things today. We do not laugh at the size of a classmate.\n\nStep 5: Draw and tell. Each pupil draws one thing two times, big and small, and writes under it with un or une. The partner reads it aloud. Go round and look at the last letter: grand or grande, petit or petite?\n\nBoard summary:\nLa taille (size)\ngrand, grande = big\npetit, petite = small\nun grand sac = a big bag\nun petit sac = a small bag\nune grande règle = a big ruler\nune petite règle = a small ruler\nWith un: grand, petit (the last letter is silent)\nWith une: grande, petite (we hear d and t)\nC'est grand. = It is big.\nC'est petit. = It is small.",
+   "evaluation": "1. Say in French: a big book.\n2. Put in petit or petite: un ... crayon, une ... gomme.\n3. What does \"une grande porte\" mean?\n4. Correct the mistake: une grand table.\n5. In which word do you hear the last t: petit or petite?\n6. Look at Figure 1 and point to the small bottle. Qu'est-ce que c'est ?\nAnswers:\n1. un grand livre\n2. un petit crayon, une petite gomme\n3. a big door\n4. une grande table\n5. petite\n6. C'est une petite bouteille.",
+   "conclusion": "Big voice, small voice: when you say a phrase with grand or grande, the class repeats it with a loud voice; with petit or petite they whisper it. Finish with \"un grand bravo !\" in the loudest voice.",
+   "assignment": "1. Draw a big thing and a small thing from your home. Write under them with un or une.\n2. Write in French: (a) a small bag (b) a big window (c) a small table\n3. Complete with grand or grande: un ... mur, une ... chaise, un ... banc\nAnswers:\n2. (a) un petit sac (b) une grande fenêtre (c) une petite table\n3. un grand mur, une grande chaise, un grand banc",
+   "id": "p4-french-2025-2-08",
+   "term": 2,
+   "week": 8,
+   "covers": [
+    "La taille, les couleurs et les formes",
+    "Masculin et féminin"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Grand ou petit ?",
+     "alt": "Three pairs, big on the left and small on the right: un grand livre, un petit livre; une grande table, une petite table; une grande bouteille, une petite bouteille."
+    }
+   ]
+  },
+  {
+   "topic": "Les formes",
+   "subtopic": "Circle, square, triangle and rectangle with size and colour",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name four shapes in French\n2. count the shapes in a drawing\n3. describe a shape with its size and its colour\n4. draw a picture from a French description",
+   "materials": "Shapes cut from old carton (a circle, a square, a triangle, a rectangle, each big and small), string, crayons if there are some, Figure 1 on the board.",
+   "previous_knowledge": "Pupils know grand and petit, seven colours, Il y a and the numbers to 20.",
+   "introduction": "Shape hunt without words: draw a circle in the air with your finger and look at the class. Pupils point to something round in the room. Do the same with a square. Ask in English, \"What shape is the door? What shape is a bottle top?\" Then say, \"The same shapes have French names, and three of them you can almost read already.\"",
+   "presentation": "Step 1: Four names. Hold up the carton shapes one by one. The class repeats and draws the shape in the air.\nun cercle = a circle\nun carré = a square\nun triangle = a triangle\nun rectangle = a rectangle\nAll four go with un. In \"cercle\" both c-sounds are different: the first is like s, the second like k. In \"triangle\" and \"rectangle\" the English g of \"angle\" stays, but \"an\" in triangle goes through the nose.\n\nStep 2: How many sides? Draw the four shapes on the board. Count the sides with the class in French and write the number inside: triangle, trois; carré, quatre; rectangle, quatre. The circle has none: zéro. Ask in English what the difference between un carré and un rectangle is. (In a square all four sides are equal. A rectangle such as the door has two long and two short sides.)\n\nStep 3: Size before, colour behind. Write in big letters:\nun petit cercle = a small circle\nun cercle rouge = a red circle\nun petit cercle rouge = a small red circle\nAsk, \"Where does the size stand?\" (before the shape) \"Where does the colour stand?\" (after it) In English the colour comes before the name, in French after it. Pupils build more with the cards: un grand carré bleu, un petit triangle vert, un grand rectangle jaune.\n\nStep 4: The robot. Draw Figure 1 on the board. It is a robot made of shapes. Ask and count:\nCombien de carrés ? Il y a deux carrés. (the big body and the small head)\nCombien de cercles ? Il y a quatre cercles. (two eyes, two wheels)\nCombien de triangles ? Il y a un triangle. (the hat)\nCombien de rectangles ? Il y a deux rectangles. (the arms)\nCheck the counting by touching each shape. For more than one we write s, but we do not hear it.\n\nStep 5: Draw what you hear. Pupils take paper or write in the sand. Say slowly, two times each:\nUn grand rectangle. Un triangle sur le rectangle. Un petit carré dans le rectangle.\n(sur = on, dans = in) \"What is it?\" (a house with a window) Show your own drawing so that pupils can compare. Then each pair makes a picture from shapes, and one pupil tells the class: \"Il y a trois cercles et un carré.\"\n\nBoard summary:\nLes formes (shapes)\nun cercle = a circle\nun carré = a square\nun triangle = a triangle\nun rectangle = a rectangle\nun grand carré = a big square\nun cercle rouge = a red circle\nun petit cercle rouge = a small red circle\nSize before the shape, colour behind it.\nIl y a deux carrés. = There are two squares.\nsur = on, dans = in",
+   "evaluation": "1. What is \"a square\" in French?\n2. Which shape has three sides? Give the French name.\n3. Look at Figure 1. Combien de cercles ?\n4. Put the words in order: bleu / un / carré / petit\n5. What does \"un grand triangle vert\" mean?\n6. Draw: un petit cercle dans un grand carré.\nAnswers:\n1. un carré\n2. un triangle\n3. Il y a quatre cercles.\n4. un petit carré bleu\n5. a big green triangle\n6. A small circle inside a big square",
+   "conclusion": "String shapes: groups of four hold a loop of string. Call \"Un triangle !\" Three pupils pull the string into corners. Call carré, rectangle, cercle. The class says whether it is right: \"Oui, c'est un carré !\"",
+   "assignment": "1. Draw the four shapes and write the French names.\n2. Draw a robot or a house from at least six shapes. Write under it: Il y a ... cercles, ... carrés ...\n3. Write in French: (a) a red triangle (b) a big circle (c) a small black rectangle\nAnswers:\n3. (a) un triangle rouge (b) un grand cercle (c) un petit rectangle noir",
+   "id": "p4-french-2025-2-09",
+   "term": 2,
+   "week": 9,
+   "covers": [
+    "La taille, les couleurs et les formes"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Le robot",
+     "alt": "A robot made of shapes: a triangle as hat, a square head and a big square body, two small circles as eyes, two rectangles as arms, two circles as wheels."
+    }
+   ]
+  },
+  {
+   "topic": "Je lis : le sac de Titi",
+   "subtopic": "Reading a short text with school things, sizes and colours",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. read a text of six short sentences aloud\n2. answer questions on the text with a word or a sentence\n3. say whether a sentence about the text is vrai or faux\n4. write three sentences about their own bag from a model",
+   "materials": "The text and Figure 1 on the board before the lesson, paper strips with the six sentences, a stick to point with.",
+   "previous_knowledge": "Pupils know things of the school, numbers, colours, sizes, shapes, C'est, J'ai and Il y a.",
+   "introduction": "Detective game: put five things into a bag in secret. Give clues in French: \"C'est petit. C'est bleu. C'est un ...\" (stylo) The pupil who guesses takes the thing out. Tell the class, \"Today the clues stand in a text. Good readers are detectives: they look at the picture and the words.\"",
+   "presentation": "Step 1: Look before you read. Cover the text. Draw Figure 1 on the board. Ask, \"Who is the girl? What is in the bag?\" Pupils name in French what they see: un sac, un livre, une règle, une bouteille. Tell them, \"You know nearly every word of the text already. That is why you can read it.\"\n\nStep 2: Listen and follow. Uncover the text. Read it slowly while the stick goes under the words. The class listens the first time and repeats line by line the second time.\nBonjour ! Je m'appelle Titi.\nJ'ai un grand sac rouge.\nDans mon sac, il y a deux livres et un cahier.\nIl y a une règle et trois crayons.\nIl y a une petite bouteille.\nC'est mon sac. Au revoir !\nLet pupils find the silent letters with their fingers: the d in grand, the s in livres, the s in crayons.\n\nStep 3: Read in parts. Each row reads one line; then the rows change lines. Then pupils read to a partner, one line each. Help with \"il y a\", which is read in one breath, and with \"petite\", where the t is heard. Nobody has to read alone in front; whoever wants to may.\n\nStep 4: Questions. Ask in French. Pupils put a finger on the line with the answer before they speak.\nComment s'appelle la fille ? Elle s'appelle Titi. (la fille = the girl)\nLe sac est petit ? Non. C'est un grand sac.\nLe sac est bleu ? Non. Il est rouge.\nCombien de livres ? Deux livres.\nCombien de crayons ? Trois crayons.\nTeach vrai = true and faux = false. Read and let the class answer with thumbs:\nIl y a deux cahiers. (faux, there is one)\nIl y a une règle. (vrai)\nLa bouteille est grande. (faux, it is small)\n\nStep 5: Mend the text. Give the six strips to six pupils in a mixed order. They stand in front and the class puts them in the order of the text by reading aloud. Ask how we know the first and the last strip. (Bonjour, Au revoir)\n\nStep 6: My own bag. Pupils copy three lines and change them so that they are true or invented:\nJ'ai un ... sac ... Il y a ... Il y a ...\nThey read them to the partner.\n\nBoard summary:\nJe lis (I read)\nBonjour ! Je m'appelle Titi.\nJ'ai un grand sac rouge.\nDans mon sac, il y a deux livres et un cahier.\nIl y a une règle et trois crayons.\nIl y a une petite bouteille.\nC'est mon sac. Au revoir !\nvrai = true\nfaux = false\nla fille = the girl\nmon sac = my bag",
+   "evaluation": "1. Read the second sentence of the text aloud.\n2. What colour is the bag? Answer in French.\n3. Combien de crayons ?\n4. Vrai ou faux ? Il y a deux livres.\n5. What does \"une petite bouteille\" mean?\n6. Complete: Dans ... sac, il ... a une gomme.\nAnswers:\n1. J'ai un grand sac rouge. (Listen for the silent d in grand.)\n2. rouge (Il est rouge.)\n3. Trois crayons.\n4. vrai\n5. a small bottle\n6. mon, y",
+   "conclusion": "Missing word: pupils close their eyes, you wipe out one word of the text, they open their eyes and read the whole line with the missing word. Wipe out more and more words until the class can say the text almost by heart.",
+   "assignment": "1. Copy the text and draw the bag with all the things in it. Count them well.\n2. Vrai ou faux ? (a) Titi a un petit sac. (b) Il y a trois crayons. (c) Il y a un ballon.\n3. Write three sentences about a bag: size and colour, and two things in it.\nAnswers:\n1. two books, one exercise book, one ruler, three pencils, one small bottle\n2. (a) faux (b) vrai (c) faux\n3. Example: J'ai un petit sac noir. Il y a un livre. Il y a deux stylos.",
+   "id": "p4-french-2025-2-10",
+   "term": 2,
+   "week": 10,
+   "covers": [
+    "Lecture simple"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Le sac de Titi",
+     "alt": "Titi stands beside her big open bag. In it: two books, one exercise book, one ruler, three pencils and a small bottle."
+    }
+   ]
+  },
+  {
+   "topic": "Les jours de la semaine",
+   "subtopic": "The seven days and the question Quel jour sommes-nous ?",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say the seven days of the week in order\n2. say what day it is today\n3. tell the day before and the day after\n4. write at least four days with the right letters",
+   "materials": "Figure 1 on the board, seven sheets with the names of the days, a stick.",
+   "previous_knowledge": "Pupils count to 20 in French and know avant and après from the numbers.",
+   "introduction": "Say \"Bonjour, les enfants ! Bienvenue !\" for the new term. Then stand like a train driver, pull an invisible cord and call \"Tuut !\" Ask, \"My train has seven wagons and comes back every week. What is its name?\" If nobody knows, say one English day after the other until the class joins in: the week, la semaine.",
+   "presentation": "Step 1: Get into the train. Draw Figure 1 on the board, the train of the week. Point to a wagon and say the day three times; the class repeats.\nlundi = Monday\nmardi = Tuesday\nmercredi = Wednesday\njeudi = Thursday\nvendredi = Friday\nsamedi = Saturday\ndimanche = Sunday\nHelp with sounds: in \"lundi\" the un goes through the nose; \"jeudi\" begins like the s in \"pleasure\"; in \"dimanche\" the i is like ee and the an goes through the nose.\nAsk, \"Which two letters come back in every name?\" (d and i) Six days end with di, and dimanche begins with it.\n\nStep 2: Small letters. Write the English \"Monday\" and the French \"lundi\" under each other. Ask what is different at the beginning. English days have a capital letter; French days have a small one inside a sentence.\n\nStep 3: What day is it? Quel jour sommes-nous ? = What day is it?\nC'est jeudi. = It is Thursday. (Say the real day of your lesson.)\nSay the question in two parts, \"Quel jour\" and \"sommes-nous ?\", and then as a whole. Ask five pupils. Then the class asks you, and you give a wrong answer on purpose: \"C'est dimanche !\" They call, \"Non ! C'est ...\"\n\nStep 4: Forwards and backwards. Write:\nAprès mardi : mercredi. = After Tuesday: Wednesday.\nAvant samedi : vendredi. = Before Saturday: Friday.\nPut the stick on a wagon and ask \"Après ?\" or \"Avant ?\" Use every wagon once. After dimanche the train starts again with lundi.\n\nStep 5: Living train. Seven pupils get the sheets and stand in a wrong order. The class calls the days in the right order, and each pupil walks to the place. Then the train moves round the room. At each step the wagons call their names, one after the other. Change the seven pupils two times so that everybody reads a day.\n\nStep 6: The day on the board. From today one pupil writes the day in French at the top of the board in every French lesson. Let the first pupil do it now.\n\nBoard summary:\nLes jours de la semaine (the days of the week)\nlundi = Monday\nmardi = Tuesday\nmercredi = Wednesday\njeudi = Thursday\nvendredi = Friday\nsamedi = Saturday\ndimanche = Sunday\nla semaine = the week\nQuel jour sommes-nous ? = What day is it?\nC'est jeudi. = It is Thursday.\nAprès mardi : mercredi. Avant samedi : vendredi.\nWe write the days with a small letter.",
+   "evaluation": "1. Say the days from Monday to Sunday in French.\n2. What is \"Wednesday\" in French?\n3. Which day comes after \"vendredi\"?\n4. Which day comes before \"mardi\"?\n5. What does \"Quel jour sommes-nous ?\" mean?\n6. What is wrong here? C'est Lundi.\nAnswers:\n1. lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche\n2. mercredi\n3. samedi\n4. lundi\n5. What day is it?\n6. The capital letter. We write: C'est lundi.",
+   "conclusion": "Clap train: say \"lundi\" and clap once, the class says \"mardi\" and claps twice, and so on up to seven claps for dimanche. Do it once slowly and once as an express train.",
+   "assignment": "1. Draw a train with seven wagons and write the days into them.\n2. Fill in the missing days: lundi, ..., mercredi, ..., vendredi, ..., dimanche\n3. Answer in French: (a) Après dimanche ? (b) Avant jeudi ? (c) Après lundi ?\nAnswers:\n2. mardi, jeudi, samedi\n3. (a) lundi (b) mercredi (c) mardi",
+   "id": "p4-french-2025-3-01",
+   "term": 3,
+   "week": 1,
+   "covers": [
+    "Les jours de la semaine"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Le train de la semaine",
+     "alt": "A train in two rows. Seven wagons with numbers and names: 1 lundi, 2 mardi, 3 mercredi, 4 jeudi, 5 vendredi, 6 samedi, 7 dimanche. The last two, the weekend, have another colour."
+    }
+   ]
+  },
+  {
+   "topic": "Ma semaine et le week-end",
+   "subtopic": "What we do on school days and at the weekend",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say four things they do with je\n2. join a day and an activity: Le samedi, je joue\n3. tell school days from the weekend\n4. read a small plan of the week",
+   "materials": "Figure 1 on the board, the seven sheets with the days, a ball of paper.",
+   "previous_knowledge": "Pupils know the seven days and can say what day it is.",
+   "introduction": "Act three things without a word: read a book, kick a ball, sweep the floor. Pupils say in English what you do. Ask, \"Which of these do you do on a Saturday? Which on a Monday?\" Two or three pupils answer. Say, \"Today we fill the wagons of our train with things to do.\"",
+   "presentation": "Step 1: Things I do. Say the sentence and act it. First the class only acts, then it speaks and acts.\nJe vais à l'école. = I go to school. (walk on the spot)\nJe lis. = I read. (hold a book; the s is silent)\nJe joue. = I play. (kick a ball)\nJ'aide Maman. = I help Mum. (sweep; you may also say J'aide Papa)\nJe danse. = I dance.\nJe dors. = I sleep. (head on the hands; the s is silent)\nJe = I. Before a vowel it becomes j': j'aide.\n\nStep 2: Day and activity. Write:\nLe lundi, je vais à l'école. = On Mondays I go to school.\nLe samedi, je joue. = On Saturdays I play.\nThe little word le before a day means \"every\": le samedi = every Saturday, on Saturdays. Throw the paper ball and call a day: \"Le mardi !\" The catcher finishes the sentence: \"je vais à l'école\" or \"je lis\".\n\nStep 3: The weekend. Ask, \"On which days is there no school?\" le week-end = the weekend: samedi et dimanche. The French say the English word with a French mouth. Other days are les jours d'école, the school days: lundi, mardi, mercredi, jeudi, vendredi. Hold up a sheet with a day. Pupils call \"école !\" or \"week-end !\" Say also Bon week-end ! which they know from saying goodbye. On Friday or on Sunday many families go to pray: je prie = I pray. Pupils who like to use this sentence may do so; all are respected.\n\nStep 4: Read Musa's plan. Draw Figure 1 on the board. Read it with the class, line by line, and put a finger on the picture.\nLe lundi, je vais à l'école.\nLe mercredi, je lis.\nLe vendredi, je danse.\nLe samedi, j'aide Papa.\nLe dimanche, je joue.\nAsk with a finger on the plan: \"Je danse. Quel jour ?\" (Le vendredi.) \"Je joue. Quel jour ?\" (Le dimanche.) Do all five.\n\nStep 5: My week. Pupils write three sentences with a day and an activity and draw a small picture beside each. In pairs they read them aloud. The partner says \"Moi aussi !\" (Me too!) when it is the same. Close with the question who helps at home: everybody in a home can help, boys and girls.\n\nBoard summary:\nMa semaine (my week)\nJe vais à l'école. = I go to school.\nJe lis. = I read.\nJe joue. = I play.\nJ'aide Maman. = I help Mum.\nJe danse. = I dance.\nJe dors. = I sleep.\nle samedi = on Saturdays\nle week-end : samedi et dimanche\nLe lundi, je vais à l'école. = On Mondays I go to school.\nLe samedi, je joue. = On Saturdays I play.\nMoi aussi ! = Me too!",
+   "evaluation": "1. What does \"Je lis\" mean?\n2. Say in French: I play.\n3. Which two days are the weekend? Say them in French.\n4. Look at Figure 1. Musa danse. Quel jour ?\n5. Complete: Le lundi, je ... à l'école.\n6. Say one true sentence about your Saturday.\nAnswers:\n1. I read.\n2. Je joue.\n3. samedi et dimanche\n4. Le vendredi.\n5. vais\n6. Example: Le samedi, j'aide Maman.",
+   "conclusion": "Freeze game: walk on the spot. Call \"Le samedi, je danse !\" and all dance until you clap. Call five sentences. The last one is \"Je dors\", and everybody is quiet.",
+   "assignment": "1. Make a plan of your week: write the seven days and draw one activity for each day.\n2. Match: je lis, je dors, je joue, j'aide with I help, I read, I play, I sleep.\n3. Write in French: (a) On Sundays I read. (b) On Fridays I go to school.\nAnswers:\n2. je lis = I read, je dors = I sleep, je joue = I play, j'aide = I help\n3. (a) Le dimanche, je lis. (b) Le vendredi, je vais à l'école.",
+   "id": "p4-french-2025-3-02",
+   "term": 3,
+   "week": 2,
+   "covers": [
+    "Les jours de la semaine",
+    "Lecture simple"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "La semaine de Musa",
+     "alt": "A plan of the week with pictures. Le lundi: Je vais à l'école. Le mercredi: Je lis. Le vendredi: Je danse. Le samedi: J'aide Papa. Le dimanche: Je joue."
+    }
+   ]
+  },
+  {
+   "id": "p4-french-2025-3-03",
+   "term": 3,
+   "week": 3,
+   "topic": "Ma famille",
+   "subtopic": "The members of the close family",
+   "minutes": 40,
+   "covers": [
+    "Masculin et féminin"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name six members of the close family in French\n2. say who somebody is with C'est\n3. point out who is meant in a picture\n4. speak about families with respect",
+   "materials": "Figure 1 on the board, six cards with the words le père, la mère, le frère, la sœur, le bébé, la famille.",
+   "previous_knowledge": "Pupils know the words Maman and Papa and can give names and ages.",
+   "introduction": "Hum a lullaby and rock your arms as if you hold a baby. Ask, \"Who sings to a baby in your home?\" Listen to a few answers: mother, grandmother, big sister, father. Say, \"All these people are a family, une famille. Today you meet a family from Benin City, the Osagie family.\"",
+   "presentation": "Step 1: Meet the family. Draw Figure 1 on the board. Point and say; the class repeats.\nle père = the father (papa = dad)\nla mère = the mother (maman = mum)\nle frère = the brother\nla sœur = the sister\nle bébé = the baby\nla famille = the family\nTwo sounds need care. In père, mère and frère the è is open, like the e in \"bed\". In sœur the letters œu make one sound; round your lips and say the vowel of \"bird\".\n\nStep 2: Ask who it is. Qui est-ce ? (roughly \"kee ess\") = Who is it? C'est ... = It is ... Point to the picture and ask.\nQui est-ce ? C'est le père.\nQui est-ce ? C'est la mère.\nQui est-ce ? C'est le bébé.\nLet a pupil take the stick and ask the class. Each person in the picture gets three turns.\n\nStep 3: Le or la. Put two heads on the board, LE and LA. \"Le\" is for a man or a boy, \"la\" is for a woman or a girl. Pupils bring the word cards and put them under the right head: le père, le frère; la mère, la sœur. \"Bébé\" is always le bébé, and \"famille\" is la famille, although boys are in it too. We learn the small word together with the name.\n\nStep 4: The family speaks. Read slowly and point.\nC'est la famille Osagie. (This is the Osagie family.)\nC'est le père. Il s'appelle Osaze. (He is called Osaze.)\nC'est la mère. Elle s'appelle Isoken. (She is called Isoken.)\nC'est la sœur. Elle s'appelle Itohan.\nC'est le frère. Il s'appelle Efosa.\nEt voici le bébé ! (And here is the baby!)\nIl = he, elle = she. Ask, \"What is the name of the mother?\" Pupils answer in French: Elle s'appelle Isoken.\n\nStep 5: Living picture. Groups of five make a family picture. They stand still like in a photograph. One pupil is the guide and presents: \"C'est la mère. Elle s'appelle ...\" The names are invented. Say to the class, \"Families are different. Some children live with one parent, with grandparents or with other people who care for them. Each of these homes is a family.\"\n\nBoard summary:\nLa famille (the family)\nle père, papa = the father, dad\nla mère, maman = the mother, mum\nle frère = the brother\nla sœur = the sister\nle bébé = the baby\nQui est-ce ? = Who is it?\nC'est le père. = It is the father.\nIl s'appelle Osaze. = His name is Osaze.\nElle s'appelle Isoken. = Her name is Isoken.\nil = he\nelle = she\nle = the, for a man or boy\nla = the, for a woman or girl",
+   "evaluation": "1. What is \"the sister\" in French?\n2. Point to the father in Figure 1. Qui est-ce ?\n3. Put in le or la: ... mère, ... frère, ... bébé.\n4. What does \"Elle s'appelle Isoken\" mean?\n5. Which word means \"he\": il or elle?\n6. Look at Figure 1 and read. Comment s'appelle le père ? (What is the father's name?)\nAnswers:\n1. la sœur\n2. C'est le père.\n3. la mère, le frère, le bébé\n4. Her name is Isoken.\n5. il\n6. Il s'appelle Osaze.",
+   "conclusion": "Silent lips: say a family word without voice. Pupils read your lips and call the word: père, sœur, bébé, maman. Then a pupil does it. End with, \"Au revoir, la famille P4 !\"",
+   "assignment": "1. Draw a family, real or invented, with four people. Write the French word under each person.\n2. Match: le frère, la mère, le bébé, la sœur with sister, brother, mother, baby.\n3. Write in French: It is the mother. Her name is Rose.\nAnswers:\n2. le frère = brother, la mère = mother, le bébé = baby, la sœur = sister\n3. C'est la mère. Elle s'appelle Rose.",
+   "figures": [
+    {
+     "n": 1,
+     "title": "La famille Osagie",
+     "alt": "A family of five: le père, Osaze; la mère, Isoken, with le bébé in her arms; la sœur, Itohan; le frère, Efosa."
+    }
+   ],
+   "same": "p4-french-2-03"
+  },
+  {
+   "topic": "Je suis, tu es, il est, elle est",
+   "subtopic": "The verb être for one person",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say who and where they are with je suis\n2. use tu es, il est and elle est\n3. choose the right form for a person\n4. read four speech balloons aloud",
+   "materials": "Figure 1 on the board, cards with je, tu, il, elle and cards with suis, es, est, est.",
+   "previous_knowledge": "Pupils say Je suis nigérian or Je suis nigériane and know il, elle and the family.",
+   "introduction": "Stand like a statue of a lion, roar softly and say, \"Je suis un lion !\" Lay a book on your head like a crown: \"Je suis le roi !\" (the king; a woman says \"la reine\", the queen) Then stand normally: \"Je suis le maître\" or \"Je suis la maîtresse\". Ask, \"Which two words did I say every time?\" (Je suis) \"You know them from the first term.\"",
+   "presentation": "Step 1: I am. Je suis = I am. The last s is silent. Each pupil says one true sentence:\nJe suis Ada. Je suis une fille. (a girl)\nJe suis Musa. Je suis un garçon. (a boy; the ç sounds like s)\nJe suis un élève (boy) or Je suis une élève (girl) = I am a pupil.\n\nStep 2: You are. Tu es = you are, to one friend. The s is silent; it sounds like \"ay\". Pupils point politely with an open hand:\nTu es Bola. Tu es une fille.\nTu es Sani. Tu es un garçon.\n\nStep 3: He is, she is. Il est = he is. Elle est = she is. The s and the t are silent, so es and est sound the same. Only before à do we hear the t of est: \"ee-lay-ta-lay-kol\". Draw Figure 1 on the board. Four children speak. Read the balloons with four voices:\nJe suis Emeka.\nTu es Zainab.\nIl est à l'école.\nElle est à la maison. (at home)\nAsk, \"Who speaks about himself? Who speaks to a friend? Who speaks about a boy, and who about a girl?\"\n\nStep 4: Where are you? With à we can say where somebody is:\nJe suis à l'école. = I am at school.\nPapa est au marché. = Dad is at the market.\nMaman est au bureau. = Mum is at the office.\nLe bébé est à la maison. = The baby is at home.\nWrite Où es-tu ? = Where are you? and Où est Papa ? = Where is Dad? Pairs ask and answer. Learn au marché, au bureau, à la maison, à l'école as whole blocks; the rule comes in a later class.\n\nStep 5: Pairs of cards. Give out the eight cards. Who has \"je\" looks for \"suis\"; \"tu\" looks for \"es\"; \"il\" and \"elle\" each take one \"est\". The four pairs stand in front and make a sentence each. Do it again with other pupils. Warn: for the age we do not use this verb. We say J'ai neuf ans, not Je suis neuf ans.\n\nBoard summary:\nLe verbe être (to be)\nje suis = I am\ntu es = you are\nil est = he is\nelle est = she is\nJe suis un garçon. = I am a boy.\nJe suis une fille. = I am a girl.\nTu es Bola. = You are Bola.\nOù es-tu ? = Where are you?\nJe suis à l'école. = I am at school.\nPapa est au marché. = Dad is at the market.\nMaman est à la maison. = Mum is at home.\nAge: J'ai neuf ans.",
+   "evaluation": "1. Put in suis, es or est: Je ... à l'école. Tu ... Musa. Elle ... à la maison.\n2. Say in French: I am a girl.\n3. What does \"Il est au marché\" mean?\n4. Ask in French: Where is Dad?\n5. Which word do we use for a girl: il or elle?\n6. Correct the mistake: Je suis dix ans.\nAnswers:\n1. suis, es, est\n2. Je suis une fille.\n3. He is at the market.\n4. Où est Papa ?\n5. elle\n6. J'ai dix ans.",
+   "conclusion": "Who am I? A pupil stands with the back to the class. Another says with a changed voice, \"Je suis ...\" and a wrong name. The pupil turns round and answers, \"Non ! Tu es ...\" with the right name. Play five times.",
+   "assignment": "1. Write two sentences about yourself with Je suis.\n2. Complete: (a) Maman ... au bureau. (b) Tu ... un garçon. (c) Je ... Halima.\n3. Draw two people of a family and write where they are: Il est ... Elle est ...\nAnswers:\n1. Example: Je suis Tunde. Je suis un garçon.\n2. (a) est (b) es (c) suis\n3. Example: Il est à l'école. Elle est au marché.",
+   "id": "p4-french-2025-3-04",
+   "term": 3,
+   "week": 4,
+   "covers": [
+    "Le verbe être"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Je suis, tu es, il est, elle est",
+     "alt": "Four pictures with balloons. A boy points to himself: Je suis Emeka. A boy shows a girl: Tu es Zainab. A girl shows a boy at a school: Il est à l'école. A boy shows a girl at a house: Elle est à la maison."
+    }
+   ]
+  },
+  {
+   "topic": "Nous sommes, vous êtes, ils sont",
+   "subtopic": "The verb être for more than one person",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say we are, you are and they are in French\n2. choose between ils and elles\n3. say all forms of être in order\n4. use the forms in short sentences about places",
+   "materials": "Figure 1 on the board, strips with the forms of être, chalk.",
+   "previous_knowledge": "Pupils know je suis, tu es, il est and elle est with à l'école, à la maison, au marché.",
+   "introduction": "Draw one stick child on the board. \"Il est à l'école.\" Draw a second one beside it. \"Now there are two. Is it still il est?\" Let pupils guess. Say, \"One person sings alone. Today the whole choir sings the verb.\"",
+   "presentation": "Step 1: We are. Put your arm round the air as if round friends: Nous sommes = we are. The s of nous and the last s of sommes are silent.\nNous sommes à l'école. = We are at school.\nNous sommes amis. = We are friends.\nRows say it to each other, loudly and then softly.\n\nStep 2: You are. Vous êtes = you are, to many people or to one adult. Here the s of vous wakes up and sounds like z: \"voo-zet\". Look at the little roof on ê; pupils know it from fenêtre.\nLes enfants, vous êtes à l'école.\nMadame, vous êtes au bureau ?\nRemind them: tu es for a friend, vous êtes for an adult or for a group.\n\nStep 3: They are. Draw Figure 1 on the board. Three groups of children:\nIls sont au marché. (two boys) = They are at the market.\nElles sont à l'école. (two girls) = They are at school.\nIls sont à la maison. (a boy and two girls) = They are at home.\nIls for boys, and also for boys and girls together. Elles only when all are girls or women. We write s at the end of ils and elles, but we do not hear it. Listen for sont instead: it goes through the nose, and the t is silent.\n\nStep 4: The whole verb. Write it in two columns and say it like a march:\nje suis - nous sommes\ntu es - vous êtes\nil est - ils sont\nelle est - elles sont\nThe left side of the class says the forms for one person, the right side answers with the forms for many. Then change sides. Then wipe out a form and let the class say all eight.\n\nStep 5: Living sentences. Two boys stand up: the class says, \"Ils sont en classe.\" Two girls stand up: \"Elles sont en classe.\" A boy and a girl: \"Ils sont en classe.\" All stand up: \"Nous sommes en classe !\" You say to all, \"Vous êtes en classe !\" (en classe = in class)\nThen pairs write three sentences with nous, ils and elles and a place.\n\nBoard summary:\nLe verbe être (to be)\nje suis = I am, nous sommes = we are\ntu es = you are (one friend)\nvous êtes = you are (an adult, or many)\nil est = he is, ils sont = they are\nelle est = she is, elles sont = they are (only girls)\nNous sommes à l'école. = We are at school.\nIls sont au marché. = They are at the market.\nElles sont à la maison. = They are at home.\nBoys and girls together: ils\nNous sommes amis. = We are friends.",
+   "evaluation": "1. Put in sommes, êtes or sont: Nous ... à l'école. Ils ... au marché. Vous ... en classe.\n2. Two girls are at home. Say it in French.\n3. A boy and a girl are at school: ils or elles?\n4. What does \"Nous sommes amis\" mean?\n5. Which form fits an adult: tu es or vous êtes?\n6. Say all the forms of être in order.\nAnswers:\n1. sommes, sont, êtes\n2. Elles sont à la maison.\n3. ils (Ils sont à l'école.)\n4. We are friends.\n5. vous êtes\n6. je suis, tu es, il est, elle est, nous sommes, vous êtes, ils sont, elles sont",
+   "conclusion": "Echo: you say a small word, \"nous\", the class answers with the form, \"nous sommes !\" Go faster: tu, ils, je, vous, elle, elles, il. End with all together, hand in hand: \"Nous sommes amis !\"",
+   "assignment": "1. Write the verb être with all eight forms from memory. Check it with your notes.\n2. Complete with ils or elles: (a) Ada et Rose : ... sont à l'école. (b) Musa et Ada : ... sont au marché.\n3. Write in French: (a) We are at home. (b) They (boys) are at school.\nAnswers:\n2. (a) elles (b) ils\n3. (a) Nous sommes à la maison. (b) Ils sont à l'école.",
+   "id": "p4-french-2025-3-05",
+   "term": 3,
+   "week": 5,
+   "covers": [
+    "Le verbe être"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Ils sont, elles sont",
+     "alt": "Three groups. Two boys at a market: Ils sont au marché. Two girls at a school: Elles sont à l'école. A boy and two girls at a house: Ils sont à la maison."
+    }
+   ]
+  },
+  {
+   "topic": "Il est grand, elle est grande",
+   "subtopic": "Masculine and feminine words for people",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say which word is masculine and which is feminine\n2. add e to the word for a girl or a woman\n3. hear the difference between grand and grande, content and contente\n4. describe a boy and a girl of a story",
+   "materials": "Figure 1 on the board, two paper dolls or drawings, a big sheet divided into two columns.",
+   "previous_knowledge": "Pupils know un and une, le and la, grand and petit with things, and the verb être.",
+   "introduction": "Write two names on the board, Bayo and Bisi, twins of an invented story. Say, \"Bayo est grand. Bisi est grande.\" Say it again, slowly. Ask, \"I said the same thing about both. Did you hear a small difference?\" Pupils who hear it raise a hand.",
+   "presentation": "Step 1: Two families of words. Tell the class, \"In French every naming word belongs to one of two families.\" Write:\nmasculin (m) : un, le, il - un garçon, le père, un livre\nféminin (f) : une, la, elle - une fille, la mère, une table\nPeople are easy: a man or boy is masculine, a woman or girl is feminine. Things are in a family too, and we learn them with their small word. Call ten words, for example porte, sac, sœur, frère, chaise, stylo. Pupils raise the left hand for masculin and the right hand for féminin and say the word with un or une.\n\nStep 2: The word for a girl takes e. Draw Figure 1 on the board and read:\nBayo est grand. Bisi est grande. (tall)\nAli est petit. Rose est petite. (small)\nIl est content. Elle est contente. (happy)\nMusa est nigérian. Halima est nigériane. (Nigerian)\nAsk, \"What do we write for the girl?\" (one more e) \"What do we hear?\" The last consonant wakes up: d in grande, t in petite and contente, n in nigériane.\n\nStep 3: Ears open. Say only the describing word; pupils call \"garçon !\" or \"fille !\": grande, petit, contente, nigérian, petite, grand, nigériane, content. Then a pupil says the words.\n\nStep 4: Some do not change. A word which already ends in e stays as it is:\nIl est calme. Elle est calme. (quiet)\nIl est malade. Elle est malade. (ill)\nWrite two columns on the big sheet, il est and elle est. Pupils fill in the partners: petit, petite; calme, calme; content, contente; malade, malade; grand, grande.\n\nStep 5: Tell about the twins. Read the model. Pupils change the names and two words.\nVoici Bayo. C'est un garçon. Il est grand. Il est calme.\nVoici Bisi. C'est une fille. Elle est grande. Elle est contente.\nPupils describe invented or drawn children, not each other. We speak kindly about how people look.\n\nBoard summary:\nMasculin et féminin\nmasculin : un, le, il : un garçon, le père\nféminin : une, la, elle : une fille, la mère\nFor a girl we add e:\nIl est grand. Elle est grande. = tall\nIl est petit. Elle est petite. = small\nIl est content. Elle est contente. = happy\nIl est nigérian. Elle est nigériane. = Nigerian\nNo change after e:\nIl est calme. Elle est calme. = quiet\nIl est malade. Elle est malade. = ill",
+   "evaluation": "1. Masculin ou féminin ? la mère, un sac, une chaise, le frère\n2. Complete for a girl: Il est petit. Elle est ...\n3. Which word do you hear for a boy: content or contente?\n4. Write in French: She is ill.\n5. Correct the mistake: Ma sœur est grand.\n6. Name two describing words that do not change.\nAnswers:\n1. féminin, masculin, féminin, masculin\n2. petite\n3. content\n4. Elle est malade.\n5. Ma sœur est grande.\n6. calme, malade",
+   "conclusion": "Change places: say a sentence about a boy, \"Il est content !\" All girls turn it round: \"Elle est contente !\" Then say one about a girl, and the boys answer. Do six sentences.",
+   "assignment": "1. Draw a boy and a girl. Write two sentences under each.\n2. Write for a girl: (a) Il est nigérian. (b) Il est calme. (c) Il est grand.\n3. Put the words in two columns, masculin and féminin: un stylo, la sœur, une porte, le bébé, la famille, un cahier\nAnswers:\n1. Example: Il est petit. Il est content. Elle est grande. Elle est calme.\n2. (a) Elle est nigériane. (b) Elle est calme. (c) Elle est grande.\n3. masculin: un stylo, le bébé, un cahier; féminin: la sœur, une porte, la famille",
+   "id": "p4-french-2025-3-06",
+   "term": 3,
+   "week": 6,
+   "covers": [
+    "Masculin et féminin",
+    "Le verbe être"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "Il est, elle est",
+     "alt": "Four pairs, a boy and a girl. Bayo est grand, Bisi est grande. Ali est petit, Rose est petite. Il est content, elle est contente. Musa est nigérian, Halima est nigériane, with the flag of Nigeria."
+    }
+   ]
+  },
+  {
+   "id": "p4-french-2025-3-07",
+   "term": 3,
+   "week": 7,
+   "topic": "Les aliments",
+   "subtopic": "Names of common foods and drinks",
+   "minutes": 40,
+   "covers": [
+    "Exprimer le besoin",
+    "Masculin et féminin"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. name eight foods and drinks in French\n2. ask and answer \"Qu'est-ce que c'est ?\" about food\n3. sort foods into things to eat and things to drink\n4. match the French names with pictures",
+   "materials": "Figure 1 on the board, clean empty packets or real foods such as a little rice, beans, an egg, a cup of water; word cards.",
+   "previous_knowledge": "Pupils know le and la with the family and the question \"Qu'est-ce que c'est ?\" They can say J'ai.",
+   "introduction": "Cover a pupil's eyes with a clean cloth if the pupil agrees. Let the pupil smell or feel one thing, for example an egg or a yam. \"What is it?\" Do it with three things; nobody tastes anything. Say, \"Our noses are clever. Now our tongues learn the French names.\"",
+   "presentation": "Step 1: Nine names. Draw Figure 1 on the board or show the things. Say each word; the class repeats.\nle riz = the rice (the z is silent: \"ree\")\nle pain = the bread (through the nose)\nle poisson = the fish\nla viande = the meat\nl'œuf = the egg (like \"uhf\")\nl'igname = the yam (gn sounds like ny: \"ee-nyam\")\nles haricots = the beans (the h and the t are silent)\nDrinks: l'eau = the water (\"oh\"), le lait = the milk (\"lay\")\nBefore a vowel, le and la become l': l'œuf, l'eau. For many things we say les: les haricots. Nobody has to know all nine at once.\n\nStep 2: Question and answer. Point and ask.\nQu'est-ce que c'est ? C'est le riz. C'est la viande. C'est l'eau.\nFor beans we need: Ce sont les haricots. (These are the beans.) Give this one yourself.\nAsk wrong things too: \"C'est le pain ?\" while you point to the fish. \"Non, c'est le poisson !\"\n\nStep 3: Eat and drink. Je mange = I eat. Je bois = I drink. Move your hand to the mouth, or lift a cup. Call a food; the class makes the right move: le pain (eat), l'eau (drink), le lait (drink), l'igname (eat). Then a pupil calls. Write two columns on the board: \"Je mange\" and \"Je bois\". Pupils put the word cards under them.\n\nStep 4: Good for the body. Tell the class in English that the body needs different foods: rice, bread and yam give energy; fish, meat, eggs and beans help us to grow; water is the best drink. Point to the drawings while you speak and let pupils say the French names. Water must be clean: boiled or treated.\n\nStep 5: Memory pairs. Groups of four write the nine words on slips and draw nine pictures on other slips. They lay all slips face down. A pupil turns two over and says the French word. If word and picture fit, the pupil keeps them. If not, they are turned back. Who has the most pairs?\n\nBoard summary:\nLes aliments (foods)\nle riz = the rice\nle pain = the bread\nle poisson = the fish\nla viande = the meat\nl'œuf = the egg\nl'igname = the yam\nles haricots = the beans\nl'eau = the water\nle lait = the milk\nJe mange. = I eat.\nJe bois. = I drink.\nQu'est-ce que c'est ? C'est le poisson.\nWhat is it? It is the fish.\nWe drink clean water.",
+   "evaluation": "1. What is \"the bread\" in French?\n2. Point to the fish in Figure 1. Qu'est-ce que c'est ?\n3. Name two drinks in French.\n4. Put in le, la or l': ... viande, ... riz, ... œuf.\n5. What does \"les haricots\" mean?\n6. Eat or drink? Choose je mange or je bois for \"l'eau\".\nAnswers:\n1. le pain\n2. C'est le poisson.\n3. l'eau, le lait\n4. la viande, le riz, l'œuf\n5. the beans\n6. je bois",
+   "conclusion": "Kitchen echo: whisper a food word into the ear of the first pupil in each row. The last pupil of the row runs to the board and points to the picture. The row that points rightly says the word aloud together.",
+   "assignment": "1. Draw four foods and one drink. Write the French names with le, la, l' or les.\n2. Write the missing letters: le p_in, le poi__on, la via_de, l'e_u.\n3. Look at the kitchen or the market. Which of the nine foods do you see? Write their French names.\nAnswers:\n2. le pain, le poisson, la viande, l'eau",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Les aliments",
+     "alt": "Nine foods and drinks with names: le riz, le pain, le poisson, la viande, l'œuf, l'igname, les haricots, l'eau, le lait."
+    }
+   ],
+   "from": "p4-french-3-04"
+  },
+  {
+   "id": "p4-french-2025-3-08",
+   "term": 3,
+   "week": 8,
+   "topic": "À table !",
+   "subtopic": "Hungry, thirsty and polite at the table",
+   "minutes": 40,
+   "covers": [
+    "Exprimer le besoin"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say that they are hungry or thirsty\n2. name five things on the table\n3. ask politely for food or water\n4. act a meal with good manners",
+   "materials": "A plate, a glass or cup, a spoon, a fork, a bowl, a bottle of water; Figure 1 on the board.",
+   "previous_knowledge": "Pupils know foods and drinks, s'il te plaît, s'il vous plaît and merci.",
+   "introduction": "Walk slowly through the room with one hand on your stomach and look at an imaginary plate. Then fan yourself and look at the bottle. Ask, \"What do I need?\" (food, water) \"French says: J'ai faim. J'ai soif.\" Pupils copy the two actions.",
+   "presentation": "Step 1: Hungry and thirsty.\nJ'ai faim. = I am hungry. (The end goes through the nose; the m is silent.)\nJ'ai soif. = I am thirsty. (roughly \"swaf\")\nAgain French says \"I have\", as in J'ai neuf ans. Give small stories: \"It is very hot and I have run a long way.\" (J'ai soif !) \"I have not eaten since morning.\" (J'ai faim !)\n\nStep 2: On the table. Draw Figure 1 on the board or lay a real table.\nune assiette = a plate\nun verre = a glass\nune cuillère = a spoon (roughly \"kwee-yair\")\nune fourchette = a fork\nun bol = a bowl\nPoint and ask, \"Qu'est-ce que c'est ?\" Many of us eat with clean hands: that is also good manners. Je mange avec la main. = I eat with my hand. The hand is washed first.\n\nStep 3: Ask politely. Learn it as a pattern.\nDe l'eau, s'il vous plaît ! = Some water, please!\nDu riz, s'il vous plaît ! = Some rice, please!\nUne cuillère, s'il te plaît ! = A spoon, please! (to a friend)\nThe answer: Voici ! Or: Voilà ! (Here you are!) Then: Merci !\nCall \"without the magic word\" when somebody forgets s'il vous plaît, and let the pupil say it again.\n\nStep 4: A small play. It is called \"À table !\" Read it with three voices, then groups of three act it.\nMaman : À table ! (Come to the table!)\nTiti : J'ai faim, Maman !\nEmeka : J'ai soif ! De l'eau, s'il te plaît !\nMaman : Voici, Emeka. Bon appétit !\nTiti et Emeka : Merci, Maman !\nEmeka : Mmm ! C'est bon ! (It is good!)\nPapa can also be the cook; change the name and the word. Children may say s'il te plaît to their parents in French. In our homes we use the most respectful form of our own language.\n\nStep 5: Manners. Ask what is good at the table. Pupils show thumbs up or down: wash hands (up), speak with a full mouth (down), wait for the others (up), say thank you to the cook (up), waste food (down). Share a sentence for the cook: C'est bon, merci !\n\nBoard summary:\nJ'ai faim. = I am hungry.\nJ'ai soif. = I am thirsty.\nune assiette = a plate\nun verre = a glass\nune cuillère = a spoon\nune fourchette = a fork\nun bol = a bowl\nDe l'eau, s'il vous plaît ! = Some water, please!\nDu riz, s'il vous plaît ! = Some rice, please!\nÀ table ! = Come to the table!\nBon appétit ! = Enjoy your meal!\nC'est bon ! = It is good!",
+   "evaluation": "1. Say in French: I am hungry.\n2. What does \"J'ai soif\" mean?\n3. Name three things on the table in French.\n4. Ask an adult politely for water.\n5. Which words do we say before we start to eat?\n6. How do you praise the food in French?\nAnswers:\n1. J'ai faim.\n2. I am thirsty.\n3. Any three: une assiette, un verre, une cuillère, une fourchette, un bol\n4. De l'eau, s'il vous plaît !\n5. Bon appétit !\n6. C'est bon !",
+   "conclusion": "Lay the table with words: you say the things one after the other, \"une assiette, un verre, une cuillère\", and pupils draw them in the right place on paper. Then they hold up the drawing and call, \"À table !\"",
+   "assignment": "1. Draw a laid table and label four things in French.\n2. Complete: Emeka : J'ai ... ! De ... , s'il te plaît ! Maman : ... , Emeka.\n3. At home, say \"Merci, c'est bon !\" to the person who cooks. Explain what it means.\nAnswers:\n2. soif; l'eau; Voici (or Voilà)",
+   "figures": [
+    {
+     "n": 1,
+     "title": "La table",
+     "alt": "A laid table from above: une assiette in the middle, une fourchette on the left, une cuillère on the right, un verre with water and un bol."
+    }
+   ],
+   "from": "p4-french-3-08"
+  },
+  {
+   "topic": "J'ai besoin d'un crayon",
+   "subtopic": "Saying what we need and asking for help",
+   "minutes": 40,
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. say what they need with J'ai besoin de\n2. ask for a thing with Je voudrais ... s'il vous plaît\n3. say that they are hot, cold or ill\n4. help a classmate who needs something",
+   "materials": "Figure 1 on the board, school things in a box, a cup of water, a wrapper or jumper.",
+   "previous_knowledge": "Pupils can say J'ai faim, J'ai soif and use s'il te plaît, s'il vous plaît and merci.",
+   "introduction": "Try to write on the board with your finger. Nothing happens. Look at your finger, look into your pockets, look at the class with big eyes. Ask, \"What do I need?\" (chalk) Say, \"Oui ! J'ai besoin d'une craie !\" Repeat the scene with a glass and no water.",
+   "presentation": "Step 1: I need. Write: J'ai besoin d'un crayon. = I need a pencil. It sounds roughly like \"zhay buh-zwan\". The French say \"I have need of a pencil\". Before un and une the little word de becomes d'. Pupils repeat and change the thing:\nJ'ai besoin d'un stylo. J'ai besoin d'une règle. J'ai besoin d'une gomme.\nFor water and for help we learn two blocks:\nJ'ai besoin d'eau. = I need water.\nJ'ai besoin d'aide. = I need help.\n\nStep 2: How do I feel? Draw Figure 1 on the board and read the four pictures.\nJ'ai chaud. = I am hot. (the girl fans herself)\nJ'ai froid. = I am cold. (the boy shivers)\nJe suis malade. = I am ill. (the girl lies in bed)\nJ'ai besoin d'aide. = I need help. (the boy carries too many books)\nLook well: J'ai chaud and J'ai froid go like J'ai faim and J'ai soif, with \"I have\". Malade goes with je suis. Act a picture; the class says the sentence.\n\nStep 3: Ask politely. Je voudrais ... = I would like ... It is the polite way of asking.\nJe voudrais un crayon, s'il te plaît. (to a friend)\nJe voudrais sortir, s'il vous plaît. = I would like to go out, please. (to the teacher)\nCompare with an impolite \"Crayon !\" Ask which sentence opens the hand of a friend.\n\nStep 4: The helping table. Put the box of school things on a table. One pupil is the helper. Read the model, then six pairs play it.\nBola : Bonjour ! J'ai besoin d'une règle.\nLe maître : Voici une règle !\nBola : Merci, Monsieur !\nThen pupils ask each other at their seats: \"Tu as besoin d'un stylo ?\" = Do you need a pen? \"Oui, s'il te plaît.\" or \"Non, merci.\"\n\nStep 5: What fits? Say a short scene in English; pupils answer in French.\nIt is noon and the sun burns. (J'ai chaud. J'ai besoin d'eau.)\nMy pencil is broken. (J'ai besoin d'un crayon.)\nMy head hurts and I feel weak. (Je suis malade. J'ai besoin d'aide.)\nI have not eaten since morning. (J'ai faim.)\nTell the class seriously: a child who is ill, afraid or hurt tells an adult at once, in any language. Nobody is laughed at for needing help, and nobody has to say aloud what is missing at home.\n\nBoard summary:\nJ'ai besoin de ... = I need ...\nJ'ai besoin d'un crayon. = I need a pencil.\nJ'ai besoin d'eau. = I need water.\nJ'ai besoin d'aide. = I need help.\nJ'ai chaud. = I am hot.\nJ'ai froid. = I am cold.\nJe suis malade. = I am ill.\nJe voudrais un stylo, s'il te plaît. = I would like a pen, please.\nJe voudrais sortir, s'il vous plaît. = I would like to go out, please.\nTu as besoin d'un stylo ? = Do you need a pen?",
+   "evaluation": "1. Say in French: I need a ruler.\n2. What does \"J'ai froid\" mean?\n3. Ask your teacher politely to go out.\n4. You carry a heavy table alone. What do you say?\n5. Put in ai or suis: J'... chaud. Je ... malade.\n6. Ask a friend whether he or she needs a book.\nAnswers:\n1. J'ai besoin d'une règle.\n2. I am cold.\n3. Je voudrais sortir, s'il vous plaît.\n4. J'ai besoin d'aide !\n5. ai, suis\n6. Tu as besoin d'un livre ?",
+   "conclusion": "Silent needs: a pupil acts a need without a word (writes with no pen, shivers, drinks from an empty cup). The class says what he or she needs or feels. The pupil who was right brings the thing, and the first one says \"Merci !\"",
+   "assignment": "1. Draw three people who need something. Write a sentence with J'ai besoin under each.\n2. Write in French: (a) I am hot. (b) I need a pen. (c) I need help.\n3. Ask for something politely at home with Je voudrais. Explain what it means.\nAnswers:\n2. (a) J'ai chaud. (b) J'ai besoin d'un stylo. (c) J'ai besoin d'aide.",
+   "id": "p4-french-2025-3-09",
+   "term": 3,
+   "week": 9,
+   "covers": [
+    "Exprimer le besoin"
+   ],
+   "figures": [
+    {
+     "n": 1,
+     "title": "J'ai besoin d'aide",
+     "alt": "Four pictures. A girl fans herself in the sun: J'ai chaud. A boy holds his arms and shivers: J'ai froid. A child lies in bed with a thermometer: Je suis malade. A boy carries a high pile of books: J'ai besoin d'aide."
+    }
+   ]
+  },
+  {
+   "id": "p4-french-2025-3-10",
+   "term": 3,
+   "week": 10,
+   "topic": "Le jeu du français",
+   "subtopic": "A board game, a short play and a look back at the year",
+   "minutes": 40,
+   "covers": [
+    "Saluer et se présenter",
+    "Les numéros de 0 à 20",
+    "Les jours de la semaine",
+    "Le verbe être"
+   ],
+   "objectives": "By the end of the lesson, pupils should be able to:\n1. answer questions on all topics of the year in a game\n2. act a short play with greetings, family and food\n3. say with Je sais what they can do in French\n4. name two things they can do well in French and one that they will practise",
+   "materials": "Figure 1 drawn on paper or on the ground for each group, a bottle top for each player, a die or six slips with the numbers 1 to 6 in a cup.",
+   "previous_knowledge": "Pupils have learnt greetings, name and age, numbers to 20, the alphabet, school things, colours, shapes, days, family, the verb être and foods.",
+   "introduction": "Write a big \"12\" on the board. Say, \"In twelve steps we walk through the whole year!\" Ask in French, \"Ça va ?\" and let the class answer. Ask who still remembers the very first lesson: which four countries are our neighbours?",
+   "presentation": "Step 1: Learn the game. Draw Figure 1 on the board. A path of twelve fields leads from Départ (start) to Arrivée (finish). In every field there is a task. Read the tasks aloud with the class and make sure everybody understands them.\n\nStep 2: Play. Groups of four. Each player puts a bottle top on Départ. The player throws the die or draws a slip, counts the steps aloud in French and does the task of the field. If the answer is right, the bottle top stays. If not, it goes back one field, and the group helps with the right answer. Each group has a pupil who watches that all speak French. The first player on Arrivée calls \"Fini !\" The others play on to the end.\n\nStep 3: Compare answers. Go through the twelve fields quickly. Example answers:\n1 Bonjour ! / Salut ! 2 zéro, un, deux ... dix\n3 Ça va bien, merci. 4 Je m'appelle Ada.\n5 J'ai neuf ans. 6 C'est mardi. (the real day)\n7 J'habite à Jos. 8 le riz\n9 C'est un livre. 10 C'est rouge.\n11 onze, douze ... vingt 12 Au revoir ! À bientôt !\n\nStep 4: The play \"La visite\". (The visit) Read it once. Groups of three practise and two groups act.\nHassan : Bonjour, Madame ! Comment allez-vous ?\nMaman : Je vais bien, merci. Bienvenue, Hassan ! Quel âge as-tu ?\nHassan : J'ai dix ans.\nBola : Maman, nous sommes à la maison ! J'ai faim !\nMaman : À table ! Voici le riz et le poisson.\nHassan : Merci, Madame ! J'ai soif aussi.\nMaman : Voici de l'eau.\nBola et Hassan : C'est bon !\n\nStep 5: Look back. Each pupil writes with a smile sign or a small cloud: I can greet; I can say my name and age; I can count to 20; I can say the days; I can name foods. They tell a partner, \"I am good at ... I will practise ...\" Nobody gets a mark for it.\n\nBoard summary:\nMon année de français (my year of French)\nJe sais ... = I can, I know how to ...\nJe sais saluer. = I can greet.\nJe sais compter de 0 à 20. = I can count from 0 to 20.\nJe sais dire les jours. = I can say the days.\nLa visite (a short talk):\nBonjour, Madame ! Comment allez-vous ?\nJe vais bien, merci. Bienvenue !\nQuel âge as-tu ? J'ai dix ans.\nJ'ai faim ! À table !\nMerci, Madame. C'est bon !\nBravo ! À bientôt !\nBonnes vacances ! = Have a good holiday!",
+   "evaluation": "1. Greet an adult and ask how he or she is, in French.\n2. Say your name, your age and your town in French.\n3. Count from 11 to 20.\n4. Say in French: She is at home.\n5. Name two members of the family, two school things and two foods in French.\n6. What does \"Je sais compter\" mean?\nAnswers:\n1. Bonjour, Madame (Monsieur) ! Comment allez-vous ?\n2. Je m'appelle ... J'ai ... ans. J'habite à ...\n3. onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt\n4. Elle est à la maison.\n5. For example: le père, la sœur; un livre, une règle; le pain, l'œuf\n6. I can count.",
+   "conclusion": "The class stands in a circle and gives the best clap of the year to everybody. Say, \"Bravo, les enfants ! Bonnes vacances !\" Pupils answer, \"Merci, Madame ! Au revoir !\" (or Monsieur)",
+   "assignment": "1. Teach the game to somebody at home. Draw the path in the sand.\n2. Write a letter to yourself with five French sentences that you know now.\n3. Complete: Je m'... Titi. J'... neuf ans. J'... à Jos. Je ... un garçon.\nAnswers:\n3. appelle, ai, habite, suis",
+   "figures": [
+    {
+     "n": 1,
+     "title": "Le jeu du français",
+     "alt": "A path of twelve numbered fields from Départ to Arrivée. 1 Bonjour. 2 Compte de 0 à 10. 3 Ça va ? 4 Dis ton nom. 5 Quel âge as-tu ? 6 Quel jour sommes-nous ? 7 Où habites-tu ? 8 Un aliment ? 9 Qu'est-ce que c'est ? with a book. 10 C'est de quelle couleur ? with a tomato. 11 Compte de 11 à 20. 12 Dis au revoir."
+    }
+   ],
+   "from": "p4-french-3-10"
+  }
+ ]
+}

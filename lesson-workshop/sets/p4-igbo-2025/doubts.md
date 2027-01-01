@@ -1,0 +1,11 @@
+For an Igbo teacher:
+- 1-03: alaka, ogwe osisi, ịmị mkpụrụ, "ịta ọka na ube", ịghọrọ
+- 1-05: agba = colour (also jaw)
+- 2-02: description of how the two vowel groups sound
+- 2-04: iwepụta ego, itinye ego, "Site n'ilo banye n'ime"
+- 2-07: nna ochie as the mother's father; nwanne nne m
+- 2-10, 3-03: Machị, Mee, Juun; ụlọ ozi (post office)
+- 3-01, 3-02: njem nlegharị anya, ogige anụmanụ, "Enyela anụmanụ nri", "N'uche m", "Echere m na"
+- 3-05, 3-07: gbara goolu, ọka ikpe, fụrụ opi, adaghị mba
+- 3-06: the wishes with Ka; Gọzie
+- 3-09: ụgbọ elu, and nkuzi, odide, ọgụgụ as names made from verbs

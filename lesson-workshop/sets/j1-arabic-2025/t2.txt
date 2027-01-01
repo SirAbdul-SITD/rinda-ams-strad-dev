@@ -1,0 +1,419 @@
+=== A j1-arabic-3-07 2 1 | 8
+W previous_knowledge
+Students know six pronouns, the words "we live, we work, we love" from the text about Nigeria, and the difference between noun and verb.
+=== A j1-arabic-3-05 2 2 | 3
+W previous_knowledge
+Students know the verbs "I eat" and "I drink" with their caps and can say hādhā and hādhihi.
+R introduction
+(They know bread, oil, dates, fish and milk from the first term.)
+=>
+(Some may know bread, milk, fish or bananas from Primary Arabic.)
+=== N 2 3 | 3 | نَصٌّ: آدَابُ الْمَائِدَةِ | Reading a text: good manners at table | 40
+O: read a text of eight sentences about table manners
+name a table, a plate, a spoon and a cup in Arabic
+put the sentences in the order before, during and after the meal
+compare table customs of different homes with respect
+M: Chalkboard, Figure 1, a plate, a spoon, a cup, a cloth.
+P: Students know words for food and the verbs ākulu and ashrabu.
+I: Mime a person who eats very badly: no washing, both elbows out, talking with a full mouth, wiping the hands on the shirt. Ask, "What would your grandmother say?" Collect her sentences. "Some of them stand in our text, in Arabic."
+S: On the table. Read and show.
+a table with food: مَائِدَةٌ
+a plate: طَبَقٌ
+a spoon: مِلْعَقَةٌ
+a cup, a glass: كُوبٌ
+manners: آدَابٌ
+I wash: أَغْسِلُ
+my two hands: يَدَيَّ
+I thank: أَشْكُرُ
+before, after: قَبْلَ / بَعْدَ
+S: Read silently, then listen. Then the class reads line by line.
+هٰذِهِ آدَابُ الْمَائِدَةِ:
+أَغْسِلُ يَدَيَّ قَبْلَ الْأَكْلِ.
+أَجْلِسُ مَعَ أُسْرَتِي.
+نَشْكُرُ اللهَ عَلَى الطَّعَامِ.
+آكُلُ مِنْ طَبَقِي.
+لَا أَتَكَلَّمُ وَالطَّعَامُ فِي فَمِي.
+أَشْرَبُ الْمَاءَ بِهُدُوءٍ.
+أَشْكُرُ أُمِّي بَعْدَ الْأَكْلِ.
+أَغْسِلُ طَبَقِي.
+S: Meaning. These are the table manners: I wash my hands before eating. I sit with my family. We thank God for the food. I eat from my own plate. I do not talk while the food is in my mouth. I drink the water quietly. I thank my mother after eating. I wash my plate. Ask, "Whom else can we thank?" Put in "my father" or "my grandmother": abī, jaddatī.
+S: Before, during, after. Draw Figure 1 with its three columns. Students tell where each sentence belongs. Then they look at the two words qabla and baʿda. The noun after them ends in kasra: qabla l-akli, baʿda l-akli.
+قَبْلَ الْأَكْلِ
+بَعْدَ الْأَكْلِ
+S: Customs at home. Tell and listen: in some homes all eat from one large plate, each from the side in front of him or her; in others each has a plate. Many eat with the right hand, others with a spoon. Muslims say "bismi llāh" before they begin; many Christians say grace. Whoever is left-handed is not laughed at. Ask, "Which rules are the same everywhere?" (clean hands, sharing, thanks)
+B: آدَابُ الْمَائِدَةِ
+أَغْسِلُ يَدَيَّ قَبْلَ الْأَكْلِ.
+أَجْلِسُ مَعَ أُسْرَتِي.
+نَشْكُرُ اللهَ عَلَى الطَّعَامِ.
+آكُلُ مِنْ طَبَقِي.
+لَا أَتَكَلَّمُ وَالطَّعَامُ فِي فَمِي.
+أَشْرَبُ الْمَاءَ بِهُدُوءٍ.
+أَشْكُرُ أُمِّي بَعْدَ الْأَكْلِ.
+أَغْسِلُ طَبَقِي.
+I wash my hands before eating. I eat from my own plate. I do not talk with food in my mouth. I drink quietly. I give thanks after eating and wash my plate.
+a plate: طَبَقٌ
+a spoon: مِلْعَقَةٌ
+a cup: كُوبٌ
+before eating: قَبْلَ الْأَكْلِ
+after eating: بَعْدَ الْأَكْلِ
+E: What does the title mean? آدَابُ الْمَائِدَةِ|Table manners
+What do we do before eating? Answer in Arabic.|أَغْسِلُ يَدَيَّ.
+What does this word mean? مِلْعَقَةٌ|A spoon
+Before, during or after the meal? أَشْكُرُ أُمِّي.|After the meal
+What does this sentence mean? آكُلُ مِنْ طَبَقِي.|I eat from my own plate.
+Which sign has the noun after qabla and baʿda?|Kasra
+C: Play the silent meal: four students sit at an invisible table and show the sentences without words, in the right order. The class says each sentence in Arabic.
+T: Copy the text and learn four sentences by heart.
+Write two lists: three sentences for "before eating" or "during", two for "after".|For example: before and during: أَغْسِلُ يَدَيَّ. أَجْلِسُ مَعَ أُسْرَتِي. آكُلُ مِنْ طَبَقِي. // after: أَشْكُرُ أُمِّي. أَغْسِلُ طَبَقِي.
+Ask an older person for one table rule of your people. Explain it in English.
+=== N 2 4 | 3 | كُلْ! لَا تَأْكُلْ بِسُرْعَةٍ! | Do and do not: a talk at table | 40
+O: give five commands for table manners in Arabic
+form "do not" with lā for a boy and for a girl
+read and play a talk at table
+make a poster with three rules
+M: Chalkboard, Figure 1, paper for posters, a plate and a cup.
+P: Students have read the text on table manners and know the present verb with its caps.
+I: Say very fast, "ThefoodistoohotbutIameatingit ... ow!" and hold your mouth. Ask, "What should somebody have called to me?" (Slowly! Wait!) "For this we need commands, polite ones."
+S: Do! Read the commands for a boy and a girl.
+eat: كُلْ! / كُلِي!
+drink: اِشْرَبْ! / اِشْرَبِي!
+sit down: اِجْلِسْ! / اِجْلِسِي!
+wash your hands: اِغْسِلْ يَدَيْكَ! / اِغْسِلِي يَدَيْكِ!
+For a boy the last letter is at rest, for a girl we add a long ī.
+S: Do not! Take lā and the present form for "you". For a boy the last letter rests: sukūn in place of ḍamma. For a girl the -na falls away.
+you eat: تَأْكُلُ
+do not eat: لَا تَأْكُلْ! / لَا تَأْكُلِي!
+do not talk: لَا تَتَكَلَّمْ! / لَا تَتَكَلَّمِي!
+do not laugh: لَا تَضْحَكْ! / لَا تَضْحَكِي!
+Show it on Figure 1. Let students form "do not drink" alone.
+لَا تَشْرَبْ! / لَا تَشْرَبِي!
+S: The talk at table. Mother, Idris and Salma. Read with three voices.
+الْأُمُّ: اِغْسِلْ يَدَيْكَ يَا إِدْرِيسُ!
+إِدْرِيسُ: نَعَمْ يَا أُمِّي.
+الْأُمُّ: تَفَضَّلِي يَا سَلْمَى، كُلِي!
+سَلْمَى: شُكْرًا! الْأَرُزُّ لَذِيذٌ.
+الْأُمُّ: لَا تَأْكُلْ بِسُرْعَةٍ يَا إِدْرِيسُ!
+إِدْرِيسُ: آسِفٌ يَا أُمِّي. هَلْ تُرِيدِينَ مَاءً يَا سَلْمَى؟
+سَلْمَى: نَعَمْ، مِنْ فَضْلِكَ.
+bi-surʿa means "fast", ladhīdh "delicious", āsif "sorry".
+S: Act and change. Groups of three play the scene. Then the children change roles: now Salma eats too fast, so the mother's sentence needs the ending for a girl. Add one more polite sentence with min faḍlika or shukran.
+S: Poster. Each group writes three rules, two with "do" and one with "do not", in large letters with all signs. Under each stands a small drawing. Check in pairs: is the last sign right? Hang the posters where the class eats.
+B: eat: كُلْ! / كُلِي!
+drink: اِشْرَبْ! / اِشْرَبِي!
+sit down: اِجْلِسْ! / اِجْلِسِي!
+Wash your hands!
+اِغْسِلْ يَدَيْكَ! / اِغْسِلِي يَدَيْكِ!
+Do not eat fast!
+لَا تَأْكُلْ بِسُرْعَةٍ! / لَا تَأْكُلِي بِسُرْعَةٍ!
+Do not talk!
+لَا تَتَكَلَّمْ! / لَا تَتَكَلَّمِي!
+delicious: لَذِيذٌ
+sorry (a boy, a girl): آسِفٌ / آسِفَةٌ
+"Do not" is lā with the "you" form of the present. To a boy: sukūn at the end. To a girl: long ī at the end, without -na.
+A command is friendly when "please" stands beside it: min faḍlika, min faḍliki.
+E: What does this mean? لَا تَتَكَلَّمْ!|Do not talk! (to a boy)
+Say "Eat!" to a girl in Arabic.|كُلِي!
+Change for a girl: لَا تَأْكُلْ بِسُرْعَةٍ!|لَا تَأْكُلِي بِسُرْعَةٍ!
+What should Idris do first?|Wash his hands
+What sign stands at the end of the verb after lā when we speak to a boy?|Sukūn
+What does this word mean? لَذِيذٌ|Delicious
+C: Play "only with please". Give commands in Arabic. Students obey only when min faḍlikum, "please" to many, stands with them. Whoever sits down without a please stands up again.
+T: Write five table rules: three with "do", two with "do not".|For example: اِجْلِسْ! كُلْ! اِغْسِلْ يَدَيْكَ! لَا تَضْحَكْ! لَا تَأْكُلْ بِسُرْعَةٍ!
+Change all your rules for a girl.|For example: اِجْلِسِي! كُلِي! اِغْسِلِي يَدَيْكِ! لَا تَضْحَكِي! لَا تَأْكُلِي بِسُرْعَةٍ!
+Use one Arabic table sentence at home and explain it.
+=== A j1-arabic-3-06 2 5 | 4
+W previous_knowledge
+Students have met the numbers from one to ten in Primary Arabic and use yes, no and question words.
+=== N 2 6 | 4 | الرِّسَالَةُ الشَّخْصِيَّةُ (١) | The personal letter: its parts and a model | 40
+O: name six parts of a personal letter in Arabic
+read a short letter and answer questions on it
+tell the beginning and the end of a letter for a boy and for a girl
+put the cut parts of a letter in order
+M: Chalkboard, Figure 1, the model letter cut into six strips for each group.
+P: Students can name the days, say how they are and write simple sentences about themselves.
+I: Show a closed envelope with the word ṣadīqī on it, "my friend". Shake it and listen to it. "What may be in it? A message on a telephone comes in a second. Why did people love to wait for a letter?" Let a student open it: it holds the strips for today's work.
+S: Six parts. Draw Figure 1 and name the parts from top to bottom.
+1 place and day: الْمَكَانُ وَالْيَوْمُ
+2 my dear (to a boy, to a girl): عَزِيزِي / عَزِيزَتِي
+3 the greeting: التَّحِيَّةُ
+4 the message: الْمَوْضُوعُ
+5 the end: الْخَاتِمَةُ
+6 the name: الِاسْمُ
+Instead of the day one can also write the full date.
+S: The model. Read it aloud, then the class reads with you.
+أَبُوجَا، يَوْمُ الْخَمِيسِ
+عَزِيزِي عُمَرُ،
+تَحِيَّةً طَيِّبَةً.
+كَيْفَ حَالُكَ؟ أَنَا بِخَيْرٍ.
+أَنَا الْآنَ فِي مَدْرَسَةٍ جَدِيدَةٍ. الْمَدْرَسَةُ كَبِيرَةٌ وَجَمِيلَةٌ.
+عِنْدِي صَدِيقٌ جَدِيدٌ. اِسْمُهُ تُونْدِي.
+أَلْعَبُ كُرَةَ الْقَدَمِ يَوْمَ السَّبْتِ. وَأَنْتَ؟
+اُكْتُبْ لِي!
+صَدِيقُكَ يُوسُفُ
+S: What does Yusuf write? Abuja, Thursday. My dear Umar, a good greeting. How are you? I am well. I am now in a new school. The school is big and beautiful. I have a new friend. His name is Tunde. I play football on Saturday. And you? Write to me! Your friend Yusuf. Ask in Arabic; students answer.
+مَنْ كَتَبَ الرِّسَالَةَ؟
+مَا اسْمُ الصَّدِيقِ الْجَدِيدِ؟
+مَتَى يَلْعَبُ يُوسُفُ؟
+S: To a girl. What changes if Yusuf writes to Amina? Students find the places and change them.
+عَزِيزَتِي أَمِينَةُ،
+كَيْفَ حَالُكِ؟
+وَأَنْتِ؟
+اُكْتُبِي لِي!
+If a girl writes, the end is ṣadīqatuka to a boy and ṣadīqatuki to a girl.
+S: Puzzle. Groups lay the six strips in order, first with the board covered, then with a look at Figure 1. They read the whole letter, each member one part. Which part could not be left out? Students give reasons.
+B: The parts of a personal letter:
+1 place and day: الْمَكَانُ وَالْيَوْمُ
+2 my dear: عَزِيزِي / عَزِيزَتِي
+3 the greeting: تَحِيَّةً طَيِّبَةً
+4 the message: الْمَوْضُوعُ
+5 the end: الْخَاتِمَةُ
+6 the name: الِاسْمُ
+a letter: رِسَالَةٌ
+How are you? I am well.
+كَيْفَ حَالُكَ؟ أَنَا بِخَيْرٍ.
+I have a new friend.
+عِنْدِي صَدِيقٌ جَدِيدٌ.
+Write to me! (to a boy, to a girl)
+اُكْتُبْ لِي! / اُكْتُبِي لِي!
+your friend (a boy writes to a boy, a girl to a girl)
+صَدِيقُكَ / صَدِيقَتُكِ
+A personal letter speaks as we speak to a friend. All endings must fit the person who reads it.
+E: What stands at the top of the letter?|The place and the day or date
+How do you begin a letter to a girl named Amina?|عَزِيزَتِي أَمِينَةُ،
+What is the name of Yusuf's new friend?|Tunde: تُونْدِي
+What does this mean? اُكْتُبْ لِي!|Write to me!
+When does Yusuf play football? Answer in Arabic.|يَوْمَ السَّبْتِ
+Put in order: the name, the greeting, the message|The greeting, the message, the name
+C: Put the strips back into the envelope. Each student says for whom he or she would like to write a letter. Keep this name for the next Arabic lesson: then we write.
+T: Copy the model letter with all its parts.
+Change the letter: it goes from Maryam to Salma.|The changes: عَزِيزَتِي سَلْمَى، كَيْفَ حَالُكِ؟ وَأَنْتِ؟ اُكْتُبِي لِي! صَدِيقَتُكِ مَرْيَمُ
+Note three things that you want to tell a friend.
+=== N 2 7 | 4 | الرِّسَالَةُ الشَّخْصِيَّةُ (٢) | The personal letter: we write to a friend | 40
+O: plan a letter with three points
+write a personal letter of six to eight Arabic sentences
+correct a letter with a list of five questions
+answer a letter with two or three sentences
+M: Chalkboard, Figure 1, paper, envelopes folded from paper.
+P: Students know the six parts of a personal letter and have noted three points.
+I: Read aloud a letter that has gone wrong: no name at the end, "my dear" to a boy though it goes to Zaynab, and the greeting in the middle. Students knock on the table at every mistake. "You have been good doctors for this letter. Now write a healthy one."
+S: Plan. Draw Figure 1, a plan with boxes. In the middle stands "the message" with three small boxes. Students fill them with key words, in English or Arabic: about me, my news, my question.
+S: Helpful sentences. Read them with the class. Everyone marks three that fit the letter.
+شُكْرًا عَلَى رِسَالَتِكَ.
+أَنَا سَعِيدٌ الْيَوْمَ.
+عِنْدِي كِتَابٌ جَدِيدٌ.
+مَدْرَسَتِي قَرِيبَةٌ مِنَ الْبَيْتِ.
+أُحِبُّ الْقِرَاءَةَ وَالرِّيَاضَةَ.
+مَاذَا تَفْعَلُ يَوْمَ الْجُمُعَةِ؟
+Thank you for your letter. I am happy today. I have a new book. My school is near the house. I like reading and sport. What do you do on Friday? To a girl: risālatiki, mādhā tafʿalīna. A girl says saʿīda of herself.
+S: Write. Ten quiet minutes. Students write six to eight sentences with beginning and end. Go round, answer whispers and help with single words. Quick writers add a question; those who need help begin with the model of the last lesson and change four words.
+S: The list. Partners exchange letters and check five questions. 1 Are place and day there? 2 Do the endings fit a boy or a girl? 3 Does the describing word fit its noun? 4 Are all dots there? 5 Is the name at the end? They mark softly with a pencil; the writer decides.
+S: Post and answer. Letters are folded and put into envelopes. The "postman" gives each to another student, if the writer agrees. The reader answers below with two or three sentences, for example:
+شُكْرًا عَلَى رِسَالَتِكِ.
+أَنَا أَيْضًا أُحِبُّ الرِّيَاضَةَ.
+In a real letter we write our address only for people whom we know.
+B: The plan of my letter:
+place and day, my dear, greeting
+the message: about me, my news, my question
+the end, my name
+Thank you for your letter. (to a boy, to a girl)
+شُكْرًا عَلَى رِسَالَتِكَ. / شُكْرًا عَلَى رِسَالَتِكِ.
+My school is near the house.
+مَدْرَسَتِي قَرِيبَةٌ مِنَ الْبَيْتِ.
+I like reading and sport.
+أُحِبُّ الْقِرَاءَةَ وَالرِّيَاضَةَ.
+What do you do on Friday? (to a boy, to a girl)
+مَاذَا تَفْعَلُ يَوْمَ الْجُمُعَةِ؟
+مَاذَا تَفْعَلِينَ يَوْمَ الْجُمُعَةِ؟
+The list: 1 place and day, 2 endings for boy or girl, 3 noun and describing word, 4 dots, 5 name.
+A good letter tells something and asks something.
+E: Name three parts of a personal letter.|For example: my dear, the greeting, the name.
+Write in Arabic to a boy: Thank you for your letter.|شُكْرًا عَلَى رِسَالَتِكَ.
+What does this sentence mean? أُحِبُّ الْقِرَاءَةَ.|I like reading.
+Ask a girl in Arabic what she does on Friday.|مَاذَا تَفْعَلِينَ يَوْمَ الْجُمُعَةِ؟
+Repair: مَدْرَسَتِي قَرِيبٌ مِنَ الْبَيْتِ.|مَدْرَسَتِي قَرِيبَةٌ مِنَ الْبَيْتِ.
+To whom do we give our full address?|Only to people whom we know
+C: Three students read an answer they have received and say "shukran" to the writer. Ask, "What was nicer: to write or to find a letter for you?"
+T: Write a clean copy of your letter in your best handwriting.
+Write an answer of four sentences to the letter you received.
+Learn the beginning and the end of a letter by heart.
+=== N 2 8 | 6 | نَصٌّ: النَّظَافَةُ | Reading a text: cleanliness | 40
+O: read a text of eight sentences on cleanliness
+name what we clean every day in Arabic
+explain why cleanliness protects our health
+plan one deed for a clean classroom
+M: Chalkboard, Figure 1, soap, water, a broom, a toothbrush or a chewing stick.
+P: Students know the verb aghsilu from the table manners, the word naẓīf and the present for "we".
+I: Rub chalk dust on your palm, shake hands with one student, who shakes hands with the next. After six hands look: where is the dust now? "Germs travel in the same way, only nobody sees them." Wash or wipe the hands at once.
+S: New words. Read and act.
+cleanliness: النَّظَافَةُ
+I clean: أُنَظِّفُ
+my teeth: أَسْنَانِي
+I wear: أَلْبَسُ
+my clothes: ثِيَابِي
+every day: كُلَّ يَوْمٍ
+the rubbish: الْقُمَامَةُ
+the basket, the bin: السَّلَّةُ
+illness: الْمَرَضُ
+S: Listen, then read. Each pair reads one sentence in the chain.
+النَّظَافَةُ مُهِمَّةٌ.
+أَغْسِلُ وَجْهِي وَيَدَيَّ كُلَّ يَوْمٍ.
+أُنَظِّفُ أَسْنَانِي فِي الصَّبَاحِ وَفِي الْمَسَاءِ.
+أَلْبَسُ ثِيَابًا نَظِيفَةً.
+نُنَظِّفُ الْفَصْلَ مَعًا.
+نَضَعُ الْقُمَامَةَ فِي السَّلَّةِ.
+الْمَاءُ الْقَذِرُ يَجْلِبُ الْمَرَضَ.
+النَّظَافَةُ تَحْفَظُ الْجِسْمَ.
+S: Meaning. Cleanliness is important. I wash my face and my hands every day. I clean my teeth in the morning and in the evening. I wear clean clothes. We clean the classroom together. We put the rubbish into the bin. Dirty water brings illness. Cleanliness protects the body. Draw Figure 1 and let students find the sentence for each picture.
+S: Why? Talk about it. When must hands be washed? (after the toilet, before eating and cooking, after work with animals or rubbish) Why with soap? (it loosens fat and the germs in it) Why do faiths speak of washing? Muslims wash before prayer; for Christians too a clean body and a clean heart belong together. Nobody is mocked because there is no tap at home: clean water from a bucket and a cup does the same work.
+S: Our deed. Groups plan one deed for this week: a rubbish basket, a tippy tap from a can, a cleaning list. They write its title in Arabic.
+فَصْلُنَا نَظِيفٌ.
+Boys and girls share every task, also sweeping.
+B: النَّظَافَةُ مُهِمَّةٌ.
+أَغْسِلُ وَجْهِي وَيَدَيَّ كُلَّ يَوْمٍ.
+أُنَظِّفُ أَسْنَانِي فِي الصَّبَاحِ وَفِي الْمَسَاءِ.
+أَلْبَسُ ثِيَابًا نَظِيفَةً.
+نُنَظِّفُ الْفَصْلَ مَعًا.
+نَضَعُ الْقُمَامَةَ فِي السَّلَّةِ.
+الْمَاءُ الْقَذِرُ يَجْلِبُ الْمَرَضَ.
+النَّظَافَةُ تَحْفَظُ الْجِسْمَ.
+Cleanliness is important. I wash my face and my hands every day. I clean my teeth in the morning and in the evening. Dirty water brings illness. Cleanliness protects the body.
+every day: كُلَّ يَوْمٍ
+the rubbish: الْقُمَامَةُ
+the bin: السَّلَّةُ
+We wash our hands with soap after the toilet and before we eat.
+E: What does this word mean? النَّظَافَةُ|Cleanliness
+What do I wash every day? Answer in Arabic.|أَغْسِلُ وَجْهِي وَيَدَيَّ.
+Where do we put the rubbish?|Into the bin: فِي السَّلَّةِ
+What does dirty water bring?|Illness: الْمَرَضَ
+Write in Arabic: We clean the classroom together.|نُنَظِّفُ الْفَصْلَ مَعًا.
+Name two times when we must wash our hands.|After the toilet and before eating
+C: Everybody picks up what lies around the desk. On the sign "al-qumāma!" the basket travels through the rows. Read the last sentence of the text together in a clean classroom.
+T: Copy the text and underline the verbs.|The verbs are: أَغْسِلُ ، أُنَظِّفُ ، أَلْبَسُ ، نُنَظِّفُ ، نَضَعُ ، يَجْلِبُ ، تَحْفَظُ
+Write four sentences on what you clean at home.|For example: أَغْسِلُ طَبَقِي. أُنَظِّفُ الْبَيْتَ. أَغْسِلُ ثِيَابِي. نُنَظِّفُ الْمَطْبَخَ مَعًا.
+Do one cleaning task at home that you do not usually do.
+=== N 2 9 | 9 | كَانَ (١) | Kāna: the sentence moves into the past | 40
+O: explain what kāna does in a nominal sentence
+put five nominal sentences into the past
+use kāna with a masculine and kānat with a feminine noun
+write the right ending of the khabar
+M: Chalkboard, Figure 1, slips with nominal sentences, two pictures: an empty and a full cup.
+P: Students know mubtadaʾ and khabar: the first part ends in ḍamma, the second in two ḍammas.
+I: Fill a cup and drink it empty before the class. "The cup is empty. And before?" (it was full) "In English one small word has changed. In a nominal sentence Arabic has no word for 'is'. So what shall we change?" Let students guess, then open the lesson.
+S: The new verb. Read both sentences; look at the signs.
+The classroom is clean: الْفَصْلُ نَظِيفٌ.
+The classroom was clean: كَانَ الْفَصْلُ نَظِيفًا.
+kāna stands at the head and means "was". Two things are to be seen: the first noun keeps its ḍamma, the khabar takes two fatḥas and an alif.
+S: The engine. Draw Figure 1. It shows the sentence before and after as a train: kāna is the engine in front. Students tell in their own words what the engine does to the last coach. The first noun is now called ism kāna, the second khabar kāna.
+S: Feminine nouns. With a feminine noun we say kānat. When al- follows, the t gets a small i: kānati l-. After tā marbūṭa the two fatḥas need no alif.
+السَّيَّارَةُ جَدِيدَةٌ.
+كَانَتِ السَّيَّارَةُ جَدِيدَةً.
+الْمَدْرَسَةُ صَغِيرَةٌ.
+كَانَتِ الْمَدْرَسَةُ صَغِيرَةً.
+S: Where was it? If the khabar is a group such as "in the house", we see no change.
+مُوسَى فِي الْبَيْتِ.
+كَانَ مُوسَى فِي الْبَيْتِ.
+كَانَتْ أُمِّي فِي السُّوقِ.
+Musa was in the house. My mother was at the market. The engine is there, but the last coach keeps its dress.
+S: At work. Each row draws four slips, puts the sentences into the past, writes them on the board and explains the last sign. The class controls with three questions: kāna or kānat? First noun with ḍamma? Khabar with fatḥa?
+الْبَابُ مَفْتُوحٌ.
+الْمَاءُ بَارِدٌ.
+الْقَرْيَةُ جَمِيلَةٌ.
+Solutions:
+كَانَ الْبَابُ مَفْتُوحًا.
+كَانَ الْمَاءُ بَارِدًا.
+كَانَتِ الْقَرْيَةُ جَمِيلَةً.
+The door was open. The water was cold. The village was beautiful.
+B: kāna means "was". It stands before a nominal sentence.
+الْفَصْلُ نَظِيفٌ.
+كَانَ الْفَصْلُ نَظِيفًا.
+The first noun (ism kāna) keeps ḍamma. The second part (khabar kāna) takes fatḥa.
+Feminine: kānat
+السَّيَّارَةُ جَدِيدَةٌ.
+كَانَتِ السَّيَّارَةُ جَدِيدَةً.
+A group such as "in the house" does not change:
+كَانَ مُوسَى فِي الْبَيْتِ.
+The door was open.
+كَانَ الْبَابُ مَفْتُوحًا.
+The water was cold.
+كَانَ الْمَاءُ بَارِدًا.
+Two fatḥas are written with an alif, but not after tā marbūṭa. kāna is like an engine in front of the sentence.
+E: What does kāna mean?|Was
+Put into the past: الْبَيْتُ كَبِيرٌ.|كَانَ الْبَيْتُ كَبِيرًا.
+Put into the past: الْغُرْفَةُ نَظِيفَةٌ.|كَانَتِ الْغُرْفَةُ نَظِيفَةً.
+What does this sentence mean? كَانَ الْمَاءُ بَارِدًا.|The water was cold.
+Which part changes its ending after kāna?|The khabar, the second part
+Repair: كَانَ الْبَابُ مَفْتُوحٌ.|كَانَ الْبَابُ مَفْتُوحًا.
+C: Five students are a train: the engine "kāna" joins a sentence of two students, and the last coach must change its card from -un to -an. Play it with two sentences; then the whole train leaves the room with a whistle and comes back.
+T: Put into the past: الْكِتَابُ قَدِيمٌ. النَّافِذَةُ مَفْتُوحَةٌ. أَحْمَدُ فِي الْمَدْرَسَةِ.|كَانَ الْكِتَابُ قَدِيمًا. كَانَتِ النَّافِذَةُ مَفْتُوحَةً. كَانَ أَحْمَدُ فِي الْمَدْرَسَةِ.
+Write four sentences about how your street or village was in former times. Ask an older person.
+Explain in English to somebody what kāna does.
+=== N 2 10 | 9 | كَانَ (٢) | Kāna with persons: I was, you were, we were | 40
+O: use kāna with seven persons
+ask and answer where somebody was yesterday
+compare "once" and "now" in three pairs of sentences
+find and repair mistakes with kāna
+M: Chalkboard, Figure 1, a ball of paper.
+P: Students can put a nominal sentence into the past with kāna and kānat.
+I: Tell a short crime: "Yesterday at four o'clock somebody ate my mango. It lay here, on this desk. Where were you?" Point to three students; they answer in English. "A detective who speaks Arabic needs kāna for everybody in the room."
+S: All persons. Draw Figure 1 and read.
+I was: كُنْتُ
+you were (a boy): كُنْتَ
+you were (a girl): كُنْتِ
+he was: كَانَ
+she was: كَانَتْ
+we were: كُنَّا
+they were: كَانُوا
+Before an ending that begins with a consonant the long ā becomes a short u: kun-tu, kun-nā. Say it in rhythm and point to the person.
+S: With a describing word. It takes fatḥa and fits the person.
+كُنْتُ مَرِيضًا. (a boy speaks)
+كُنْتُ مَرِيضَةً. (a girl speaks)
+كُنْتَ صَغِيرًا.
+كُنَّا فِي الْفَصْلِ.
+كَانُوا فِي الْمَلْعَبِ.
+I was ill. You were small. We were in the classroom. They were on the playground.
+S: The detective. One half of the class asks, the other answers. To a boy and to a girl the question differs.
+أَيْنَ كُنْتَ أَمْسِ يَا بِلَالُ؟
+كُنْتُ فِي الْمَكْتَبَةِ.
+أَيْنَ كُنْتِ أَمْسِ يَا آدَا؟
+كُنْتُ فِي السُّوقِ.
+Throw the ball. Whoever catches it is asked and answers with another place: fi l-bayt, fi l-madrasa, fi l-malʿab. Who ate the mango is never found out.
+S: Once and now. Build pairs with al-āna, "now". Read the examples, then write about yourself.
+كُنْتُ حَزِينًا. الْآنَ أَنَا سَعِيدٌ.
+كَانَ الْبَابُ قَدِيمًا. الْآنَ هُوَ جَدِيدٌ.
+كَانَتِ الْمَدِينَةُ صَغِيرَةً. الْآنَ هِيَ كَبِيرَةٌ.
+I was sad. Now I am happy. The door was old. Now it is new. The town was small. Now it is big. Look at the last signs in each pair: after kāna fatḥa, without it ḍamma.
+S: Repair shop. Three sentences are broken. Groups find the fault and name the rule.
+كَانَ فَاطِمَةُ مَرِيضَةً.
+كُنْتُ سَعِيدٌ.
+نَحْنُ كَانُوا فِي الْبَيْتِ.
+Repaired:
+كَانَتْ فَاطِمَةُ مَرِيضَةً.
+كُنْتُ سَعِيدًا.
+نَحْنُ كُنَّا فِي الْبَيْتِ.
+B: I was: كُنْتُ
+you were (boy, girl): كُنْتَ / كُنْتِ
+he was, she was: كَانَ / كَانَتْ
+we were: كُنَّا
+they were: كَانُوا
+I was ill. (a boy, a girl)
+كُنْتُ مَرِيضًا. / كُنْتُ مَرِيضَةً.
+Where were you yesterday? (to a boy, to a girl)
+أَيْنَ كُنْتَ أَمْسِ؟ / أَيْنَ كُنْتِ أَمْسِ؟
+I was in the library.
+كُنْتُ فِي الْمَكْتَبَةِ.
+Once and now:
+كَانَ الْبَابُ قَدِيمًا. الْآنَ هُوَ جَدِيدٌ.
+After every form of kāna the khabar takes fatḥa. Without kāna it has ḍamma.
+yesterday: أَمْسِ
+now: الْآنَ
+E: Write in Arabic: we were.|كُنَّا
+Ask a girl in Arabic where she was yesterday.|أَيْنَ كُنْتِ أَمْسِ؟
+What does this sentence mean? كَانُوا فِي الْمَلْعَبِ.|They were on the playground.
+Write in Arabic: I was in the library.|كُنْتُ فِي الْمَكْتَبَةِ.
+Repair: كُنْتُ سَعِيدٌ.|كُنْتُ سَعِيدًا.
+A girl speaks about herself. Choose: كُنْتُ (صَغِيرًا / صَغِيرَةً)|كُنْتُ صَغِيرَةً
+C: Stand in a circle. Each says one place: "kuntu fi ..." and nobody may have been where the neighbour was. At the end all say together where they were today: kunnā fi l-faṣl.
+كُنَّا فِي الْفَصْلِ.
+T: Write all seven forms of kāna with their meanings.|كُنْتُ I was, كُنْتَ you were (a boy), كُنْتِ you were (a girl), كَانَ he was, كَانَتْ she was, كُنَّا we were, كَانُوا they were
+Write three pairs "once and now" about yourself, your house or your school.|For example: كَانَ الْبَيْتُ صَغِيرًا. الْآنَ هُوَ كَبِيرٌ.
+Ask three people where they were yesterday. Write one answer in Arabic.|For example: كَانَ أَبِي فِي السُّوقِ.

@@ -1,0 +1,398 @@
+=== new 2 4
+cov: Language and Style
+top: Language and Style: Three Quiet Tools
+sub: Dramatic irony, foreshadowing and symbol at work in one passage
+min: 80
+[obj] 1. describe the style of a passage by its words, sentences and pictures.
+2. identify foreshadowing, dramatic irony and symbol and tell them apart.
+3. explain the effect of each tool with words from the text.
+4. use one of the tools in a short text of their own.
+[mat] Chalkboard, Figure 1, the passage of Step 1 copied for all, exercise books. This is a double period.
+[prev] Students know diction and style (first term, week 3) and met dramatic irony on the stage last week.
+[intro] Tell the class: "My neighbour bought a new bucket. He showed it to all of us. 'This one will last,' he said, and hung it on the old rope." Stop there. Ask, "What will happen?" Everybody knows. "But I have told you nothing!" The old rope told them. Good writers work with such old ropes.
+[pres] Step 1: Read twice.
+"The White Shirt
+On the morning of the interview Kelechi ironed his white shirt three times. His sister Adaeze watched from the door. She had read the letter that came the night before, the one that said the post was already filled, and had put it under the rice bag until she could find the words.
+'Do I need anything else?' he asked. 'Take the umbrella,' she said. The sky was blue. He laughed and left it.
+At the junction one drop fell on his collar, and no second one. He rubbed it. It became a grey spot, about the size of a full stop. In the bus he held his file over it and practised his smile in the window.
+'Today you will hear good news,' said the conductor, who said this to everybody."
+Ask only, "What do you feel for Kelechi?"
+
+Step 2: The language first. Style is the manner of writing. Look at words: plain and everyday (shirt, rice bag, file); only a few adjectives. Sentences: mostly short; "He rubbed it." stands alone, as if it did not matter. Pictures: one comparison, "about the size of a full stop". Tone: calm, a little sad; the narrator never says "poor boy". The plain style lets us do the worrying.
+
+Step 3: Foreshadowing. This is a hint of something that comes later. The hints: the umbrella, the single drop, the word "full stop", which means an end. How do we prove foreshadowing? Ask: Is it strange that the writer mentions this? Does it fit what comes later? A hint does not tell. "He would not get the post" would tell.
+End of the first period.
+
+Step 4: Dramatic irony. We and Adaeze know about the letter; Kelechi does not. So every hopeful act (the third ironing, the practised smile) hurts. The conductor's greeting is the sharpest point: he means to be kind, Kelechi is pleased, and we know better. Ask, "What if the letter were mentioned only at the end?" Then we should have a surprise and no irony. Dramatic irony lives in novels as well as on the stage: the reader takes the place of the audience.
+
+Step 5: Symbol. The shirt is a real shirt. But it returns (ironing, collar, spot), he cares for it more than for anything else, and the change in it goes with the change in his chances. So the shirt may stand for his hope, and the spot for the end that he covers and does not want to see. Say "may stand for" and give the reasons. The bus window is only a window.
+
+Step 6: Put the tools beside each other with Figure 1. Foreshadowing looks forward. Dramatic irony is a gap between two kinds of knowledge. A symbol goes deeper: a thing carries an idea. Students write the effect sentence: "By (tool and quotation) the writer ..., so that the reader ...". Model: "By letting the conductor promise 'good news', the writer uses dramatic irony, so that the reader feels pity while Kelechi smiles." Pairs then write five sentences about a woman who cooks for a guest. Use one of the three tools. Another pair names it.
+
+Board summary:
+Style: the manner of writing: words, sentences, pictures, tone.
+"The White Shirt": plain words, short sentences, calm tone; the reader does the worrying.
+Foreshadowing: a hint of what comes later: umbrella, one drop, "full stop".
+Dramatic irony: the reader knows more than a character: the letter under the rice bag.
+Symbol: a thing that is itself and stands for an idea: the shirt = hope, the spot = the end he covers.
+Proof: hint: does it fit what follows? Irony: who knows what? Symbol: does it return, does it change, does it matter?
+Effect: By ... the writer ..., so that the reader ... (Figure 1)
+[eval] 1. Name the tool: (a) We know that the bridge is broken; the driver sings. (b) A candle goes out while the family plans a journey. (c) A mother's empty chair is kept at the table for years.
+2. What does Adaeze know that Kelechi does not?
+3. Why does the writer compare the spot with a full stop and not with a coin?
+4. How can you prove that the shirt is a symbol?
+5. Describe the sentences of the passage and their effect.
+6. What would be lost if the narrator wrote, "Poor Kelechi, he had no chance"?
+Answers:
+1. (a) dramatic irony (b) foreshadowing (c) symbol
+2. The post is already filled; the letter lies under the rice bag.
+3. A full stop ends a sentence, so the word hints that his hope is at its end; a coin would only give the size.
+4. It returns several times, he cares for it greatly, and its change goes with the change in his chances.
+5. Mostly short and plain; they give facts without comment, so that we feel the sadness ourselves.
+6. The irony and the hints would lose their force; we should be told what to feel and have nothing to discover.
+[conc] Ask each student for one thing that could be mentioned "by chance" in a story about a proud goalkeeper (a hole in the net, a loose shoelace). The class says what it expects. Point out: the shorter the hint, the better.
+[assi] 1. Write the next five sentences of "The White Shirt". Keep the style: plain words, short sentences, no comment.
+2. Write a passage of 100 words about a family before a journey with one foreshadowing and one symbol. Underline them.
+3. In a story you have read, find one place where the reader knows more than a character. Name the place and the effect.
+=== new 2 6
+cov: The Trials of Dedan Kimathi by Ngugi wa Thiong'o and Micere Mugo
+top: The Trials of Dedan Kimathi 2: People and Power
+sub: A character table with page numbers, and who can command whom
+min: 80
+care: Read this first: The class needs its own copies of the play; this note does not tell the story. The subject, colonial rule and resistance, includes real suffering. Keep the talk calm, blame no people of today, and make nobody act violence.
+[obj] 1. name six means by which a character on the stage can hold power.
+2. find the sources of power in a short scene.
+3. keep a character table of the set play with page numbers.
+4. write a paragraph on the power of one character with two proofs.
+[mat] The class's own copies of the play, scene sheets of last week, the scene of Step 2 on two sheets, a table, a chair, Figure 1. This is a double period.
+[prev] Students have the facts about the play and its authors, a cast map and their first scene sheet.
+[intro] Put one chair behind a table and let six students stand before it. Let one sit down and simply write in a book. Ask, "Who has the power in this room?" Everybody says: the one who writes. "But she has said nothing and has no weapon!" A table, a chair and a book were enough.
+[pres] Step 1: Six means of power. Power is the ability to make others do something, or to stop them. On a stage we can see it. Means: 1. office (judge, chief, teacher); 2. law and paper; 3. force; 4. money, land or food; 5. words (speech, song, silence); 6. other people who follow. The weak side usually has only the last two. That is why plays are interesting: words can answer guns.
+
+Step 2: Read a scene that is not from the set play. Four readers, the class as villagers.
+"THE NEW NAME
+(A village under foreign rule, about 1935. A table, a book. The CLERK sits. A GUARD stands. ADAMA, a potter, is called.)
+CLERK: Name?
+ADAMA: Adama, daughter of Sule the potter.
+CLERK: Too long for the line. (Writes.) Ada. Three shillings for the hut.
+ADAMA: The hut has stood since my grandmother. It has never asked me for a shilling.
+GUARD: Speak to the table, not to the people.
+ADAMA: The table does not know me. (She turns round.) What is my name?
+VILLAGERS: (quietly) Adama.
+(The GUARD looks at the ground.)
+CLERK: (after a pause) Read her the law again.
+ADAMA: Read it slowly. I want to hear where my name stands in it."
+
+Step 3: Who holds what? Draw Figure 1. Clerk: office, paper, the chair; he can shorten a name with a pen. Guard: force, yet he looks at the ground: his power begins to shake. Adama: words, and the people behind her. Ask, "Where does the power move?" At the whispered "Adama". Nobody has been hurt, and the tax is not gone; but the clerk needs a pause. Proof in a play may be a look or a pause as well as a speech.
+End of the first period.
+
+Step 4: The character table of the set play. Rule six columns: name; first appearance (page); what he or she wants; means of power; who obeys, who refuses (page); change. Each group takes two characters from the cast list and searches the part read so far for twelve minutes. Rules: no entry without a page number; write only what the page says; if a person has no name but only a description, such as "a soldier", ask why the writers left the name out. Groups report; others check the page.
+
+Step 5: From table to paragraph. Model on our scene: "In 'The New Name' Adama has no office and no weapon, but she has the people. When she asks 'What is my name?', the villagers answer quietly, and the Guard 'looks at the ground'. Her question turns watchers into witnesses, and so the power of the table grows smaller." Now each student writes on one character of the set play: point (which means of power), two proofs with page, explanation, one sentence on who resists. Fifteen minutes.
+
+Step 6: Check in pairs. Three questions: Is there a page for each proof? Is the means of power named? Does the text speak of the stage (enters, turns, is silent)?
+
+Board summary:
+Power on the stage: 1. office 2. law and paper 3. force 4. money, land, food 5. words, song, silence 6. followers
+"The New Name" (Figure 1): Clerk: office, paper. Guard: force. Adama: words and people.
+Turning: the villagers say her name; the Guard looks at the ground.
+Character table: name; first page; wants; means of power; who obeys, who refuses; change.
+No entry without a page number.
+Nameless characters: ask why they have no name.
+Paragraph: point, two proofs with page, explanation, who resists?
+[eval] 1. Name four means of power on a stage.
+2. What does the clerk do to Adama's name, and what does it show?
+3. Which stage direction shows that the guard is uncertain?
+4. What is the strongest weapon of Adama? Prove it.
+5. Which six columns has the character table?
+6. How would you judge this answer on the set play: "He is powerful because he is the hero"?
+Answers:
+1. Any four: office, law and paper, force, money or land or food, words or silence, followers
+2. He shortens it to fit his line; it shows that the office treats a person as an entry in a book.
+3. "The GUARD looks at the ground."
+4. Her words, which win the people: she asks "What is my name?" and the villagers answer.
+5. Name, first appearance with page, what the person wants, means of power, who obeys and who refuses, change
+6. It is weak. A good answer names the means of power, gives two proofs with page numbers and says who obeys or resists; the word hero proves nothing.
+[conc] Return to the chair and the table. Let another student stand where Adama stood and say one sentence that would make the writer look up. Collect four such sentences. Close: "A play about power is a play about such sentences."
+[assi] 1. Complete the character table for all persons in the part read so far.
+2. Write your paragraph as a fair copy and mark the page numbers in another colour.
+3. Write six more speeches for "The New Name". The power may move once more.
+4. Read the next part of the set play by the day agreed and bring one pause or one look that changes something, with its page.
+=== new 2 7
+cov: The Trials of Dedan Kimathi by Ngugi wa Thiong'o and Micere Mugo
+top: The Trials of Dedan Kimathi 3: History on the Stage
+sub: Fact, invention and purpose; a theme tracker; the first essay plan
+min: 80
+care: Read this first: The class needs its own copies of the play; this note does not tell the story. The execution of a real man lies behind the work. Speak of it with respect, describe no cruelty, and let no one act it.
+[obj] 1. tell a recorded fact from a writer's invention in a play about history.
+2. explain three reasons why a playwright adds to the records.
+3. follow a theme through the set play with a tracker.
+4. plan an essay on the set play in four points.
+[mat] The class's own copies of the play, scene sheets and character tables, Figure 1, exercise books. This is a double period.
+[prev] Students have read a good part of the play and have noted persons, pages and means of power. They know that Kimathi was a real person.
+[intro] Ask two students who saw the same event of last week, such as a match or a storm, to tell it. Then ask a third, who was not there, to act it in half a minute. "Which one gives us the facts? Which one makes us feel it?" A history play tries to do both, and the reader must see the join.
+[pres] Step 1: Record and scene. Read an invented record: "12 March 1929. Forty-two women came to the office about the tax. They were told to go home. They left at five o'clock." Now an invented scene made from it:
+"(Evening. The women have gone. Only their footprints are left in the sand before the office. The MESSENGER begins to sweep them away, stops, and sweeps round them.)
+OFFICER: (within) Have they gone?
+MESSENGER: Yes, sir. (He looks at the sand.) Most of them."
+Ask, "What comes from the record?" Women, office, they left. "What is invented?" The footprints, the messenger, his answer. "Is the scene a lie?" No: it claims nothing as a record. It lets us see that the women have left something behind.
+
+Step 2: Why add? 1. Records are often written by the side in power and leave voices out. 2. A stage needs people, speech and conflict, not numbers. 3. The writer wants to say something to people of today. So ask three questions of any scene: Could a record prove this? What has been added? What for?
+
+Step 3: Test the set play. Each group chooses one scene and rules three columns: known from history (only what the introduction of the book, the teacher or a history lesson supports); shaped by the writers (persons, songs, dreams, order of time, whatever the group finds); purpose. Write "not known" where you cannot tell. A careful reader never uses a play as the only witness in history, and never blames a play for not being a record.
+End of the first period.
+
+Step 4: The theme tracker. Draw Figure 1, filled in for our scene "The New Name". For the set play the class proposes words, for example courage, loyalty, land, justice, fear, unity. A word stays only if the group can show it on three pages from different parts of the play. Then fill: page; who speaks or acts; exact words, at most ten; what is new here. The last column is the best one: a theme that says the same thing every time has not been read closely.
+
+Step 5: From tracker to plan. Question: "Examine one theme of the play." Plan in four points: 1. the theme as a full sentence; 2. how it is first shown (page, proof); 3. how it is tested or contradicted (page, proof); 4. how it stands at the end, and by which means of the stage (song, light, silence, an object). If the class has not finished the play, leave point 4 open until it has. In twelve minutes each student writes such a plan on one page. No plot summary: one half sentence is enough to place a scene.
+
+Step 6: Speak for two minutes. Three students speak from their plans. The class listens for three things: full sentence, page numbers, means of the stage.
+
+Board summary:
+A history play joins fact and invention.
+Why writers add: 1. records leave voices out 2. a stage needs people and conflict 3. a message for today
+Three questions: Could a record prove this? What has been added? What for?
+Never use a play as the only witness in history.
+Theme tracker (Figure 1): page; who; exact words; what is new here. At least three places from different parts.
+Plan: 1. theme as a sentence 2. first shown 3. tested 4. at the end, and by which means of the stage
+[eval] 1. Which parts of the scene with the footprints are invented?
+2. Give two reasons why a playwright adds to the records.
+3. What may the footprints stand for?
+4. Which four columns has the theme tracker?
+5. A student writes, "This is how it happened, for it stands in the play." Correct this.
+6. What must a good answer on a theme of the set play contain?
+Answers:
+1. The footprints, the messenger, his sweeping and the words "Most of them"
+2. Any two: records leave out voices, often those of the weak; a stage needs persons, speech and conflict; the writer wants to speak to people of today.
+3. For example: the protest that remains although the women have gone; it cannot simply be swept away.
+4. Page, who speaks or acts, exact words, what is new here
+5. A play mixes fact and invention; facts must be checked in history books and other sources.
+6. The theme as a full sentence; at least three places from different parts with page and short exact words; how the theme changes or is tested; one means of the stage with its effect. Retelling the plot is not enough.
+[conc] Sweep with an imaginary broom round imaginary footprints. Ask, "What would you not sweep away from the lesson of these three weeks?" Each group names one line or one moment of the set play, with its page, that the class should keep.
+[assi] 1. Write the essay from your plan (about 300 words).
+2. Complete the tracker for a second theme.
+3. Turn this record into a scene of eight speeches: "3 August. The well was closed. The children were sent to the river." Underline what you invented.
+4. Ask a teacher of history or read in a history book about one fact that the play uses. Write down the fact and its source.
+=== new 2 8
+cov: Great Expectations by Charles Dickens
+top: Great Expectations 1: A Boy in a Churchyard
+sub: Dickens and his time, the opening of the novel and its two voices
+min: 80
+care: Read this first: Lines in quotation marks come from the novel, which is free of copyright. It has 59 chapters: reading begins after week 10 of the first term. Chapter 12 and some others hold insulting old words about other peoples. Say calmly that such words wound and that we do not use them.
+[obj] 1. state the main facts about Charles Dickens and the first publication of the novel.
+2. describe the opening scene and its setting.
+3. distinguish the child Pip from the grown narrator.
+4. explain why Pip's first good deed feels to him like a crime.
+5. follow a reading plan in three stages.
+[mat] Copies of the novel, or the quoted lines on the board, Figure 1, reading logs. This is a double period.
+[prev] Students can keep a reading log and know first person narration, setting and the Bildungsroman, the novel of growing up (first term).
+[intro] Ask, "Which is worse: to steal a loaf, or to let a hungry man starve?" Let the class argue for two minutes without deciding. Then say, "Great Expectations begins with a small boy who must answer this question before sunrise, and he has nobody to ask."
+[pres] Step 1: The writer. Charles Dickens lived in England from 1812 to 1870. When he was twelve, his father was put in prison for debt, and the boy worked in a factory where boot polish was packed. He became a reporter and then the most popular novelist of his time. "Great Expectations" appeared in parts in his weekly magazine "All the Year Round", from December 1860 to August 1861. So readers had to wait for a week, and many chapters end with a shock or a question. "Expectations" here means the hope of receiving money or property.
+
+Step 2: Read the opening. "My father's family name being Pirrip, and my Christian name Philip, my infant tongue could make of both names nothing longer or more explicit than Pip. So, I called myself Pip, and came to be called Pip." He has never seen his parents. From the letters on the tombstone he imagines his father: "a square, stout, dark man, with curly black hair". Then a voice: "Hold your noise!" A man starts up among the graves, "all in coarse grey, with a great iron on his leg".
+Ask, "What do his clothes tell us?" He is an escaped convict. He demands a file and "wittles", that is, victuals, food.
+
+Step 3: Setting. Ask students to find it in chapter 1: "Ours was the marsh country, down by the river, within, as the river wound, twenty miles of the sea." Flat wet land, mist, graves, and prison ships, called hulks, on the river. The place is bare, and so is the boy's life: his sister, Mrs Joe, brings him up with a hard hand; her husband, the blacksmith Joe Gargery, is his only friend.
+End of the first period.
+
+Step 4: Two voices. Pip tells the story as a grown person. The child takes the shape of letters for a portrait; the man smiles at this, and we smile with him, though the child stands at a grave. Rule for the whole book: ask, "Is this what Pip felt then, or what he thinks now?" Mark the margin of the log with T (then) and N (now).
+
+Step 5: The good crime. Pip takes food, a pork pie and a file and brings them to the man at dawn (chapters 2 and 3). He is full of guilt: even the cattle in the mist seem to call him a thief. Soldiers catch the convict in chapter 5. He says that he himself took the food: "I took some wittles, up at the willage over yonder". So he protects the boy. Ask, "Who has been kind to whom?" Both, and each in secret. Tell the class to keep this moment in the log; the whole novel grows out of it.
+
+Step 6: The reading plan. Draw Figure 1. Dickens himself divides Pip's expectations into three stages: chapters 1 to 19, 20 to 39, 40 to 59. Students who began in the holidays say how far they are. Share out the rest by groups and dates. Each group reports three sentences for a chapter and one line with its chapter number. All read chapters 1, 8, 18, 27, 39, 49, 57 and 59.
+
+Board summary:
+Charles Dickens, 1812 to 1870, English novelist. "Great Expectations": in weekly parts, 1860 to 1861.
+Expectations: the hope of money or property.
+Kind: novel of growing up (Bildungsroman). Narrator: Pip as a grown person, first person.
+Two voices: Pip then, Pip now.
+Setting of the opening: marshes, churchyard, mist, prison ships (hulks).
+Pip, an orphan, lives with his sister Mrs Joe and the blacksmith Joe Gargery. He brings food and a file to an escaped convict, who later takes the blame.
+Three stages (Figure 1): chapters 1 to 19, 20 to 39, 40 to 59
+[eval] 1. In what form was the novel first published, and how did this shape the chapters?
+2. What does the word "expectations" mean in the title?
+3. Who are the members of Pip's home?
+4. How can we hear two voices when Pip describes his father from the tombstone?
+5. What does the convict do for Pip in chapter 5?
+6. Why does Pip feel guilty although he has helped a hungry man?
+Answers:
+1. In weekly parts in a magazine, from December 1860 to August 1861; many chapters end with a shock or a question, so that readers would wait for the next part.
+2. The hope or promise of receiving money or property
+3. Pip, his sister Mrs Joe Gargery and her husband, the blacksmith Joe
+4. The child believes that the shape of letters shows a person's look; the grown narrator knows that this is funny and sad.
+5. He says that he took the food himself, so nobody suspects the boy.
+6. He has stolen from his own home and hidden it from Joe; he was also forced by fear.
+[conc] Close the books. One student is Pip at the gate of the churchyard after chapter 1. The class gives him advice: bring the file, or tell Joe? He may answer each only with "But ...". Then ask, "Which answer would the grown Pip give?"
+[assi] 1. Read chapters 1 to 5 and complete the log, with T (then) and N (now) in the margin.
+2. Describe the marshes in 80 words in your own English. Use sound and light.
+3. Read chapter 8. Write down three things that are strange in Miss Havisham's house.
+4. Write the diary entry of Joe on the night of the soldiers (80 words).
+=== new 2 9
+cov: Great Expectations by Charles Dickens
+top: Great Expectations 2: The Plot and Its Secret
+sub: Three stages, one false belief and the night of the truth
+min: 80
+[obj] 1. retell the main events of the three stages in order.
+2. compare what Pip believes with what is true.
+3. explain how Dickens hides the secret and still plays fair.
+4. show that chapter 39 is the turning point.
+[mat] The novel, reading logs, Figure 1, eight slips with events. This is a double period.
+[prev] Students have read chapters 1 to 8, and the groups have begun to report on the later ones. They know cause and effect in a plot, and dramatic irony.
+[intro] Say, "Somebody has paid your school fees for years and does not want to be named. Whom would you suspect? How would you behave towards this person?" Collect names of types: an uncle, a rich neighbour. Then: "And if it was the one person of whom you were most ashamed?"
+[pres] Step 1: First stage, chapters 1 to 19. Students lay the slips in order; you complete.
+Pip helps the convict. Later he is sent to play at Satis House, where the rich Miss Havisham lives with her adopted daughter Estella. Estella laughs at his "coarse hands" and "thick boots". From that day he is ashamed of his home. He becomes Joe's apprentice, but tells his friend Biddy, "I want to be a gentleman." His sister is struck down by an unknown attacker. Then the lawyer Mr Jaggers announces that Pip "has great expectations": money from a person who must not be named. Pip is sure that it is Miss Havisham and leaves Joe for London.
+
+Step 2: Second stage, chapters 20 to 39. In London Pip shares rooms with the friendly Herbert Pocket, learns manners and makes debts. When Joe visits him, he is embarrassed. He loves Estella without hope. One stormy night, when he is twenty-three, a rough old man climbs his stairs. It is the convict of the marshes, Abel Magwitch, who has grown rich in Australia. "Yes, Pip, dear boy, I've made a gentleman on you!" Pip shrinks from him. All his pride rested on a mistake.
+
+Step 3: What Pip believes, what is true. Draw Figure 1 and read it line by line. Ask, "Who let him believe it?" Mr Jaggers gave no name; Miss Havisham saw the mistake and enjoyed it. But above all Pip believed what he wished.
+End of the first period.
+
+Step 4: Does Dickens cheat? No, he leaves tracks. In chapter 10 a stranger in the inn stirs his drink with Joe's file, and Pip receives two one-pound notes. In chapter 11 Mr Jaggers appears at Satis House, which misleads Pip and us. After chapter 39 we look back and say, "We could have known." A good secret is hidden in the open. When the lawyer is asked afterwards, he says, "Take nothing on its looks; take everything on evidence." This is also the best rule for a reader.
+
+Step 5: Third stage, chapters 40 to 59. Magwitch will be hanged if he is found in England. Slowly Pip's disgust turns to care. Estella marries the brutal Bentley Drummle. Miss Havisham begs for forgiveness and is badly burnt; she dies later. Pip discovers that Magwitch is Estella's father. The escape by boat fails: his old enemy Compeyson has betrayed him and drowns in the struggle. Magwitch is condemned, and his money is lost to the Crown. Pip stays with him until he dies and tells him that his daughter lives. Then Pip falls ill, in debt. Joe nurses him, pays the debt and leaves quietly. Joe marries Biddy. Pip works abroad in Herbert's firm. Eleven years later he meets Estella, now a widow, in the ruins of Satis House.
+
+Step 6: Cause and effect. Groups join six events with "because" or "therefore", beginning with the pork pie and ending with Joe's visit to the sickbed. Each group names the turning point. Chapter 39 is the best answer: before it Pip rises through a mistake; after it he loses money and gains a heart.
+
+Board summary:
+Stage 1 (1 to 19): marshes, Satis House, shame, great expectations.
+Stage 2 (20 to 39): London, debts, false pride; Magwitch returns.
+Stage 3 (40 to 59): danger and care, loss of the money, Joe's help, Estella again.
+False belief: Miss Havisham pays. Truth: Magwitch pays (Figure 1).
+Turning point: chapter 39.
+Tracks of the secret: the file and the two one-pound notes (chapter 10).
+"Take nothing on its looks; take everything on evidence."
+After the turning point Pip loses his money and gains a heart.
+[eval] 1. What does Estella say about Pip, and what follows from it?
+2. Why does Pip believe that Miss Havisham is his benefactor?
+3. Who is the real benefactor, and how did he become rich enough?
+4. Name two tracks that prepare the secret.
+5. Why is chapter 39 the turning point?
+6. What happens to Magwitch's money, and what does Pip do all the same?
+7. Who pays Pip's debt?
+Answers:
+1. That he has coarse hands and thick boots; he becomes ashamed of himself and of his home and wants to be a gentleman.
+2. She is rich, he knows no other rich person, her lawyer is Mr Jaggers, and he wishes it, for he hopes that she means him for Estella.
+3. Abel Magwitch, the convict, who made money in Australia
+4. The stranger with Joe's file; the two one-pound notes (also Mr Jaggers, who never names the giver)
+5. Pip learns the truth; his false pride falls, and everything after it is a result of this night.
+6. It is forfeited to the Crown; Pip stays with him until his death.
+7. Joe
+[conc] Give each of eight students one slip. They stand in the order of events. Then ask them to stand in the order in which Pip understands them. Who has to move? The student with "Magwitch sends money" walks from the middle of the line towards chapter 39. The class sees how a secret works.
+[assi] 1. Write the plot of one stage in six sentences joined by because, so, but or therefore.
+2. Read chapter 39 again. Copy three short quotations that show how Pip feels, and explain one.
+3. Write the letter that Magwitch might have sent from Australia but never did (100 words).
+4. "Chance plays too great a part in this plot." Give one example for this view and one against.
+=== new 2 10
+cov: Great Expectations by Charles Dickens
+top: Great Expectations 3: People around Pip
+sub: Joe, Magwitch, Miss Havisham, Estella and the others, with evidence
+min: 80
+[obj] 1. describe Pip at three moments of his life with proof.
+2. compare Joe and Magwitch as fathers to Pip.
+3. explain how Miss Havisham has shaped Estella.
+4. state the use of three minor characters.
+5. write a paragraph on a character with quotation and chapter.
+[mat] The novel, reading logs, Figure 1, exercise books. This is a double period.
+[prev] Students know the plot of the three stages, round and flat, static and dynamic characters.
+[intro] Write two lines without names: "And what coarse hands he has!" and "ever the best of friends". Ask, "From which of these two people would you want a present? Which one would you try to impress?" Most answer honestly: not the same one. This is Pip's whole trouble.
+[pres] Step 1: Pip, a character who changes. Three moments.
+Chapter 14, the apprentice: "It is a most miserable thing to feel ashamed of home."
+Chapter 27, the young gentleman: Joe is coming to visit him, and Pip admits, "If I could have kept him away by paying money, I certainly would have paid money."
+Chapter 54, beside the captured Magwitch: "I only saw in him a much better man than I had been to Joe."
+Ask, "What has he learnt between the second and the third?" To look at a person and not at the boots. He also does good before he is reformed: in secret he buys Herbert a place in a firm. He is neither a saint nor just a snob; he is a round and dynamic character.
+
+Step 2: Two fathers. Joe is steady, gentle and poor in school learning. In London he feels out of place and says with dignity, "I'm wrong in these clothes. I'm wrong out of the forge, the kitchen, or off th' meshes" (meshes: marshes). He asks for nothing. Magwitch says, "I'm your second father." His love is true and hungry; he wants to own a gentleman: "I lived rough, that you should live smooth". Joe remains the same from first to last (static); what changes is Pip's power to see him.
+
+Step 3: Miss Havisham and Estella. Deserted on her wedding day, Miss Havisham has stopped all clocks and still wears the yellowed dress. She brings up Estella to take revenge on men: "Break their hearts my pride and hope, break their hearts and have no mercy!" Estella warns Pip that she has "no heart". Later Miss Havisham sees her work: "I stole her heart away, and put ice in its place." Ask, "Is Estella guilty?" She has been made into a weapon, yet she also chooses. At the end she says, "I have been bent and broken", and hopes that it was into a better shape.
+End of the first period.
+
+Step 4: The map. Draw Figure 1. Pip stands in the middle; students say what each person gives him and give a chapter as proof.
+
+Step 5: Minor characters with a job. Herbert: a friend who tells Pip the truth kindly; he is a gentleman without money. Biddy: clear sight; she asks whether he wants to be a gentleman "to spite her or to gain her over". Mr Jaggers: the law that asks for evidence and keeps away from feeling; he washes his hands with scented soap. Wemmick: two men in one: hard in the office, where he praises "portable property", tender at home with his old father. Each shows another way to live with money.
+
+Step 6: Write. "How does Dickens make us respect Joe?" Model beginning: "Dickens does not tell us that Joe is noble; he lets him speak. Joe's words, 'I'm wrong in these clothes', sound like an apology, yet they show that he knows who he is, while Pip does not." Students write their own paragraph on another person: claim, quotation with chapter, explanation, link with Pip. Fifteen minutes. Partners check that the quotation is exact.
+
+Board summary:
+Pip: ashamed of home (14), ashamed of Joe (27), faithful to Magwitch (54): round, dynamic.
+Joe: gentle, honest, asks for nothing: "ever the best of friends" (18). Static; Pip's eyes change.
+Magwitch: grateful, generous, possessive: "I'm your second father." (39)
+Miss Havisham: lives in one lost day; makes Estella her revenge; repents (49).
+Estella: "no heart" (29); "bent and broken", but into a better shape, as she hopes (59).
+Herbert: true friend. Biddy: clear sight. Jaggers: law without feeling. Wemmick: office face and home face.
+Map: Figure 1
+Paragraph: claim, quotation with chapter, explanation, link with Pip
+[eval] 1. Which quotation shows Pip's shame of home?
+2. What is the difference between the love of Joe and the love of Magwitch?
+3. Why has Miss Havisham brought up Estella without feeling?
+4. Is Joe a static or a dynamic character? Explain.
+5. What is the use of Wemmick in the novel?
+6. Show with two moments that Pip changes.
+Answers:
+1. "It is a most miserable thing to feel ashamed of home." (chapter 14)
+2. Joe gives without asking for anything; Magwitch gives from gratitude but also wants to own "his" gentleman.
+3. She was deserted on her wedding day and wants to take revenge on men through her.
+4. Static: he remains kind and honest; it is Pip who learns to value him.
+5. He shows how a person can be hard at work and tender at home, and lightens the dark parts with humour.
+6. For example: in chapter 27 he would pay to keep Joe away; in chapter 54 he sits beside Magwitch and sees that he himself was worse to Joe.
+[conc] Put five chairs in a half circle: Joe, Magwitch, Miss Havisham, Estella, Biddy. Pip, played by a student, stands before each and says one sentence beginning "I did not see that you ...". The person answers in one sentence that fits the book.
+[assi] 1. Complete a character page for Estella: five pieces of evidence, each with chapter.
+2. Write a comparison of Joe and Magwitch in 150 words, point by point.
+3. Write what Mrs Joe might say in her own defence (80 words).
+4. Find one sentence of Joe that you would like to remember. Copy it exactly and explain it.
+=== new 2 11
+cov: Great Expectations by Charles Dickens | Theme
+top: Great Expectations 4: Themes, Symbols and the Essay
+sub: What makes a gentleman; clocks, iron and mist; the two endings
+min: 80
+[obj] 1. state the main theme and two minor themes of the novel with proof.
+2. follow the symbols of clock, iron and mist through the book.
+3. compare the two endings that Dickens wrote.
+4. plan an essay on the novel and write its introduction.
+[mat] The novel, reading logs, Figure 1, exercise books. This is a double period.
+[prev] Students know the plot and the people of the novel and the four tests for a main theme (first term, week 11).
+[intro] Draw three things on the board: a clock that shows twenty to nine, a chain, a cloud near the ground. Ask, "If you could keep only one of these for the cover of our novel, which one?" Students vote and give a reason. At the end of the lesson they vote once more.
+[pres] Step 1: The main theme. Groups write a sentence for the question "What makes a gentleman?" Pip thinks: money, clothes, manners. The novel disagrees. Herbert repeats his father's words: "no man who was not a true gentleman at heart ever was, since the world began, a true gentleman in manner." And: "no varnish can hide the grain of the wood". Theme: True worth lies in the heart and in deeds, not in money or rank. Test it: it runs from Estella's words on his hands to Joe at the sickbed, it touches Pip's conflict, and the end answers it, for Pip lives by work.
+
+Step 2: Minor themes, each with two proofs.
+Guilt and conscience: the stolen pie; the filed leg-iron with which his sister was struck.
+Revenge destroys the one who takes it: Miss Havisham's stopped life; Magwitch and Compeyson in the water.
+Justice and class: two men stand before the judge for the same crime; the one who looks like a gentleman, Compeyson, gets seven years, Magwitch fourteen (chapter 42).
+Forgiveness: Pip forgives Miss Havisham and asks Joe and Biddy for the same.
+
+Step 3: Symbols. Draw Figure 1 and follow each line.
+Clocks: all stopped at "twenty minutes to nine", the hour of the letter that broke her marriage. Time refused: a life that will not go on.
+Iron: leg-iron, file, forge. Iron binds and iron is worked. In chapter 9 the narrator speaks of "the long chain of iron or gold, of thorns or flowers", whose first link is made on one memorable day.
+Mist: it lies on the marshes at the beginning; when Pip leaves, "the mists had all solemnly risen now"; on the last page the evening mists are rising. Mist hides and lifts: Pip's sight.
+Ask, "Which of the three changes its meaning?"
+End of the first period.
+
+Step 4: Two endings. Dickens first wrote a short, sad end: Pip and Estella meet for a moment in London and part. His friend, the novelist Bulwer-Lytton, asked for a change, and Dickens wrote the scene in the ruined garden. It closes: "I saw no shadow of another parting from her." Does this promise marriage? It can be read as hope or as an old mistake of Pip, who has been wrong before. Two sides argue for three minutes each. Every speaker must use a word of the text.
+
+Step 5: The essay. Question: "Money does Pip more harm than good. Discuss." Plan together. Thesis: Money does him harm as long as he believes that it makes him better. Points: 1. harm: shame of Joe, debts, idleness; 2. good: Herbert's place, the only thing that remains; 3. it is not the money but the false belief (chapter 39); 4. after the loss he works and can love. Each point needs a chapter and a short quotation.
+
+Step 6: Write the introduction in eight minutes: title and author, answer in one sentence, the way of the essay. Forbidden: the life of Dickens, a summary of the plot. Three are read; the class asks, "Do we know the answer already?" It should.
+
+Board summary:
+Main theme: true worth lies in the heart and in deeds, not in money or rank. "no varnish can hide the grain of the wood" (22)
+Minor themes: guilt and conscience; revenge destroys the avenger; justice is not equal for rich and poor; forgiveness.
+Symbols (Figure 1): clocks: refused time. Iron: what binds and is forged. Mist: what hides and lifts.
+Two endings: the first short and sad; the printed one in the ruined garden, open: "no shadow of another parting".
+Essay: thesis, four points with chapter and quotation, answer on a higher step.
+[eval] 1. State the main theme of the novel in a full sentence.
+2. What does the saying about varnish and wood mean?
+3. What do the stopped clocks tell us about Miss Havisham?
+4. How does the trial in chapter 42 show that justice and class are mixed?
+5. Why can the last sentence of the novel be read in two ways?
+6. What is wrong with this beginning: "Charles Dickens was born in 1812. He had many children"?
+Answers:
+1. For example: True worth lies in the heart and in deeds, not in money or rank.
+2. Fine manners cannot hide for long what a person really is.
+3. She has stopped her life at the hour of her great disappointment and refuses to go on.
+4. For the same crime Compeyson, who looks and speaks like a gentleman, gets seven years and Magwitch fourteen.
+5. Pip sees no new parting, which sounds like hope; but it is only what he sees, and he has been mistaken before.
+6. It gives the life of the author and does not answer any question about the novel.
+[conc] Vote again on the cover: clock, chain or mist. Those who have changed their mind explain why, with a chapter. End with one sentence from each row: "The book asks me whether ...".
+[assi] 1. Write the complete essay on money (about 350 words).
+2. Draw the line of one more symbol, hands or light, with three chapters.
+3. Write a third ending of 120 words that fits the characters. Explain your choice in two sentences.
+4. Learn two short quotations with chapter numbers by heart, one for the main theme and one for a minor theme.

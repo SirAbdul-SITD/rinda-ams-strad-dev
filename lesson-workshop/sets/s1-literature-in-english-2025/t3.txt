@@ -1,0 +1,189 @@
+=== new 3 8
+cov: 'Death be Not Proud' by John Donne
+top: 'Death be Not Proud' by John Donne
+sub: A sonnet that speaks to death as to a boaster
+min: 80
+care: Read this first: The poem speaks of death and of a Christian hope. Some students may be mourning: let nobody be forced to speak. Treat the hope as the belief of the speaker; students of every faith can study how he argues.
+[obj] 1. state the main facts about John Donne.
+2. explain the arguments of the poem in plain English.
+3. identify apostrophe, personification, metaphor and paradox with their effect.
+4. describe the form of the sonnet and its rhyme.
+5. write a paragraph on the tone.
+[mat] Chalkboard with the poem, copied by all, Figure 1, exercise books. This is a double period.
+[prev] Students know apostrophe and personification, metre, rhyme scheme, and tone and mood.
+[intro] Ask, "How do you make a bully small?" Collect ways: laugh at him, show that others command him, say that he is not as strong as he thinks. Write them up. "About four hundred years ago a poet used all of these against the greatest bully of all." Do not name him yet; the first word of the poem will.
+[pres] Step 1: The poet. John Donne (say: dun) lived in London. He died in 1631. He was a student of law, a secretary, and at last a famous preacher, Dean of St Paul's Cathedral. His poems are called metaphysical: they think hard, argue, and bring far things together. This one belongs to his Holy Sonnets and was printed in 1633, after his death.
+
+Step 2: Read twice, by sentences.
+"Death, be not proud, though some have called thee
+Mighty and dreadful, for thou art not so;
+For those whom thou think'st thou dost overthrow,
+Die not, poor Death, nor yet canst thou kill me.
+From rest and sleep, which but thy pictures be,
+Much pleasure; then from thee much more must flow,
+And soonest our best men with thee do go,
+Rest of their bones, and soul's delivery.
+Thou art slave to fate, chance, kings, and desperate men,
+And dost with poison, war, and sickness dwell;
+And poppy or charms can make us sleep as well
+And better than thy stroke; why swell'st thou then?
+One short sleep past, we wake eternally,
+And death shall be no more; Death, thou shalt die."
+Words: thou, thee, thy: you, your. Art: are. Dost: do. But: only. Delivery: setting free. Poppy: a plant that brings sleep. Swell: be puffed up with pride.
+
+Step 3: Say it plainly. Pairs take two lines each. Result: Do not be proud, Death; those whom you seem to defeat do not really die. Sleep is your picture, and sleep is pleasant; so you must be more so. Good people go early and find rest. You are a slave, and you live in bad company. Drugs and charms also bring sleep. After a short sleep we wake for ever, and then you are finished.
+End of the first period.
+
+Step 4: Follow the attack with Figure 1. Apostrophe: he speaks to death directly. Personification: only a person can be proud, and a person can be shamed. Metaphors: sleep is a picture of death; death is a slave. "Poor Death" is pity for the mighty: an insult. Ask, "Which argument is the strongest for you, which the weakest?" The comparison with sleep is clever but does not prove much; the speaker needs the faith of the last lines.
+Paradox: "Death, thou shalt die." A paradox sounds impossible and yet has sense: when the dead wake to eternal life, death has lost its work.
+
+Step 5: Form and sound. Fourteen lines, mostly iambic pentameter: a sonnet. Rhyme: a b b a, a b b a, c d d c, e e. ("Eternally" and "die" no longer make a full rhyme for our ears.) The couplet at the end brings the hope. The first line begins with a stressed word, "Death", like a finger pointed at someone. Read line 9 and count the masters of death; the list makes him smaller with each name.
+
+Step 6: Tone. It is bold, mocking, sure. Some readers hear fear under it: does one shout at something that is not dreadful? Write a paragraph: "The tone of the poem is ... This can be heard in the words ... They ... Yet ...". Ten minutes. Two are read.
+
+Board summary:
+John Donne, English poet and preacher, died 1631; metaphysical poetry. Poem printed 1633.
+Content: death has no reason to be proud; for the believer it is a short sleep before eternal life.
+Arguments (Figure 1): 1. those you strike do not die 2. sleep is pleasant 3. you are a slave 4. others also bring sleep 5. we wake for ever
+Devices: apostrophe, personification, metaphor (slave, sleep as picture), paradox ("Death, thou shalt die").
+Form: sonnet, iambic pentameter, a b b a a b b a c d d c e e
+Tone: bold, mocking, sure; perhaps fear beneath.
+[eval] 1. To whom does the speaker talk, and what is this device called?
+2. Name three masters of death in line 9.
+3. Why does the speaker mention sleep?
+4. What is insulting in the words "poor Death"?
+5. Explain the paradox of the last line.
+6. Give the rhyme scheme and the number of lines. What kind of poem is this?
+7. A student writes, "The poet says that medicine is better than death." Improve this.
+Answers:
+1. To death; apostrophe (death is also personified)
+2. Any three: fate, chance, kings, desperate men
+3. Sleep looks like death and is pleasant; so death itself should bring even more pleasure and need not be feared.
+4. He pities the one who is called mighty, and so makes him small.
+5. Death "dies" when the dead wake to eternal life, for then it has no more power.
+6. a b b a a b b a c d d c e e, fourteen lines; a sonnet
+7. The speaker says that "poppy or charms" can bring sleep as well as death can; so death has no special power to boast of.
+[conc] Return to the list about the bully. Students say beside each way the line in which Donne uses it. Then the class speaks the last half line together, first loudly, then softly. Which is stronger?
+[assi] 1. Write the poem as a speech of ten sentences in modern English.
+2. Learn the first four and the last two lines by heart.
+3. Write eight lines to something that boasts: Fear, Hunger or Exam. Use apostrophe and one paradox.
+4. "The poem persuades more by its tone than by its reasons." Do you agree? Use two quotations (120 words).
+=== new 3 9
+cov: 'Ours to Plough, Not to Plunder' by Niyi Osundare
+top: 'Ours to Plough, Not to Plunder' by Niyi Osundare
+sub: Working on a poem that commands: verbs, pairs and sound
+min: 80
+care: Read this first: The poem is in copyright. The class needs its own copy, from a printed textbook or the poet's book. This note neither quotes nor retells it: it gives the facts about the poet and a method, tried on another short poem.
+[obj] 1. state four facts about Niyi Osundare.
+2. find the commands and the pairs "this, not that" in a poem.
+3. collect sound effects and explain their work.
+4. fill a pair sheet for the set poem with line numbers.
+5. write a paragraph on the message of the set poem with proof.
+[mat] The class's own copies of the set poem, the short poem of Step 2 on the board, Figure 1, two stones or sticks for the beat. This is a double period.
+[prev] Students know sound devices, imagery, symbol, and diction, tone and theme. They can number lines and quote exactly.
+[intro] Write only the title of the set poem on the board and cover the word "Plunder" with your hand. Read aloud, "Ours to plough, not to ...". Students fill the gap in many ways. Uncover it. Ask, "What do the two words have in common, and what separates them?" Both begin with the same sound; one is work, the other robbery.
+[pres] Step 1: The poet. Niyi Osundare was born in 1947 in Ikere-Ekiti, in the Yoruba south-west of Nigeria. He is a poet, a teacher of literature and a writer for newspapers. His verse is made to be heard: he learns from Yoruba oral poetry, its repetition, its word play and its drums. He often writes about the earth and about ordinary people. His book "The Eye of the Earth" (1986) won the Commonwealth Poetry Prize.
+
+Step 2: A practice poem, written for this lesson. Half of the class taps a slow beat.
+"Rules for the Well
+Draw, do not drain.
+Bend, and the rope will hold.
+Leave the night its share of water,
+leave the frog his piece of cold.
+
+Draw, do not drain.
+Your bucket is not the last.
+Somebody small is coming
+with a cup, and not so fast."
+
+Step 3: Three coloured marks. Students copy the poem and mark.
+Commands (imperatives): draw, do not drain, bend, leave, leave. Who speaks? Somebody with the right to speak for the well. To whom? To everybody who draws.
+Pairs: draw and drain: use and misuse. Use gives water today and tomorrow; misuse only today.
+Sounds: d in "draw, do not drain"; the repeated first line, like a refrain; hold and cold, last and fast.
+Then ask the question that makes the analysis: "Why must it sound like a rule that one can sing?" Because rules for a whole village are kept in the ear.
+End of the first period.
+
+Step 4: Now your own copy. Read the set poem aloud twice, once by one voice, once by groups; decide yourselves where the groups change. Then draw Figure 1 and fill the pair sheet with line numbers: commands; word for use; word for misuse; pictures (of whom or what?); sounds; who is "we" or "ours"? Ten minutes. Where a box stays empty, write "not found": that is also a result. Groups compare, and every claim is checked in the text.
+
+Step 5: From sheet to message. Ask four questions of the set poem. 1. What exactly is ours? 2. What are we allowed to do, and what not? 3. Who would be harmed? 4. What does the poem hope for at its end? Each answer needs a line number. Then the message as one full sentence without the word "should" at the beginning: a theme, not a command.
+
+Step 6: Write. Model on the practice poem: "The poem contrasts right use with greed. The speaker repeats 'Draw, do not drain'; the two verbs begin alike, as if use and misuse lay close together. So the hearer feels how small the step from one to the other is." Students write the same kind of paragraph on the set poem: contrast, exact words with line, sound, effect.
+
+Board summary:
+Niyi Osundare, born 1947 in Ikere-Ekiti; poet, teacher, writer for newspapers; learns from Yoruba oral poetry. "The Eye of the Earth", 1986.
+Reading a poem that commands: mark 1. commands 2. pairs (use and misuse) 3. sounds
+Practice poem: "Draw, do not drain": repeated d; refrain; rule that can be sung.
+Pair sheet for the set poem: Figure 1, always with line number.
+Four questions: What is ours? What is allowed? Who is harmed? What is hoped for?
+Paragraph: contrast, exact words, sound, effect
+[eval] 1. From which tradition does Osundare learn, and what does he take from it? Name two things.
+2. What is an imperative? Give one from "Rules for the Well".
+3. What is the difference between "draw" and "drain"?
+4. Who may be meant by "somebody small"?
+5. What belongs in the pair sheet beside every entry?
+6. What must a good paragraph on the message of the set poem contain?
+Answers:
+1. From Yoruba oral poetry; for example repetition, word play, drum rhythm, call to hearers
+2. The form of the verb that commands; for example draw, bend, leave
+3. To draw is to take what one needs; to drain is to take everything.
+4. A child, or anybody weak who comes later; also the people of the future
+5. The line number and the exact words
+6. The contrast named in a full sentence; exact words with line numbers from the student's own copy; at least one sound or picture with its effect; no mere retelling. The teacher checks the words against the poem.
+[conc] Perform the set poem with the whole class: commands by all, pictures by single voices, the stones for the beat. Ask at the end, "Which line will you hear tonight when you close your eyes?" Each student says it with its number.
+[assi] 1. Complete the pair sheet and learn four lines of the set poem by heart.
+2. Write your own poem of eight lines with commands for one good of all: a road, a forest, a river, a library. Use one pair of verbs that begin alike.
+3. Compare the speaker of "Rules for the Well" with the speaker of the set poem: who speaks, how, to whom (100 words)?
+=== new 3 10
+cov: Introduction to Literature and Digitization
+top: Literature and Digitization
+sub: From paper to screen: what we gain, what we lose, and how to check a text
+min: 80
+[obj] 1. explain digitization and name five digital forms of literature.
+2. compare a printed book with a digital text.
+3. check a text from a screen with five questions.
+4. explain copyright and public domain in simple words.
+5. use and name digital sources honestly.
+[mat] Chalkboard, a printed book, Figure 1, the two copies of Step 4. No computer is needed; show one if the school has it. This is a double period.
+[prev] Students know oral and written literature as two branches, and have worked with printed texts and exact quotations all year.
+[intro] Hold up a book and ask, "How many people can read this at the same time?" One, or two with their heads together. "How many could read it if it were a file?" Then hide the book and ask, "And how many can read it when the battery is empty?" Write both answers up: gain and loss.
+[pres] Step 1: Two words. Digitization means turning a text, a picture or a voice into a form that a computer can store and send. An old book is photographed or typed; an old singer is recorded. Much new writing is born digital: it was never on paper first. Literature began in the mouth, moved to the hand, to the printing press, and now also lives on the screen. No step has killed the one before.
+
+Step 2: Forms. Draw Figure 1. E-book: a book as a file. Audiobook: a book read aloud; useful for the blind and on long journeys. Digital library: many works with a catalogue and a search. Recorded performance: a play or a storyteller on film. Online magazine, blog or serial: new writing in parts, as Dickens once wrote for a weekly paper. Some works can exist only on a screen: a story in which the reader chooses the way by touching words.
+
+Step 3: Gain and loss. Two teams collect, then complete. Gains: cheap copies, far readers, quick search for a word, large letters for weak eyes, rescue of old or rare texts, a chance for young writers. Losses and dangers: power and data cost money; easy distraction; files vanish or cannot be opened; errors spread fast; stealing is easy; those without a device stay outside. Ask, "Which loss is the greatest in our town, and what could a school library do?"
+End of the first period.
+
+Step 4: Trust, but check. Two copies of a line of the poem of John Donne which the class knows are on the board:
+Copy A: "Death, be not proud, though some have called thee"
+Copy B: "Death is not proud, they say some called you"
+Which one is right? Students check with the text in their books: A. Copy B sounds simpler, and somebody has changed it or remembered it badly. Five questions for every text from a screen: 1. Who put it there? 2. Which edition does it come from? 3. Is it complete? 4. Does a second good source agree, best a printed one? 5. May I use it? A summary on a screen is not the work, and a computer program that writes answers can invent quotations. So open the book itself.
+
+Step 5: Whose is it? Copyright is the right of the maker to decide about copying, selling and performing a work. In Nigeria it protects a literary work during the life of the author and for seventy years after the year of death. After that the work is in the public domain: it belongs to all. Donne and Dickens may be copied freely. The novel of a living Nigerian writer may not be passed round as a file, for this takes the daily bread of writer, printer and bookseller. Short quotations with the name of the author are usual in study.
+
+Step 6: Name your source. Pattern: author, title, who published it on the screen, date on which you read it. Practise: "Charles Dickens, Great Expectations, in a digital library (name), read on 4 May." Copying sentences without a name is plagiarism, on paper as on a screen. Pairs judge three cases: (a) Tunde sends photographs of every page of a new novel to his class. (b) Hauwa records her grandfather's tale with his permission and names him. (c) Chidi takes his essay from a screen and signs it.
+
+Board summary:
+Digitization: turning text, picture or voice into a form that a computer can store and send.
+Forms (Figure 1): e-book, audiobook, digital library, recorded performance, online magazine, story with choices
+Gains: cheap copies, search, large letters, rescue of old texts. Dangers: cost, distraction, errors, theft, people left out.
+Check: 1. Who? 2. Which edition? 3. Complete? 4. Second source? 5. May I?
+Copyright: the maker's right; in Nigeria life and seventy years. Afterwards public domain.
+Name the source: author, title, place, date of reading. Without it: plagiarism.
+[eval] 1. What is digitization?
+2. Name four digital forms of literature.
+3. Give two gains and two dangers.
+4. Why is copy B of the line not to be trusted?
+5. What does "public domain" mean? Name a writer of this year whose work belongs to it.
+6. Judge the three cases of Step 6.
+Answers:
+1. Turning a text, a picture or a voice into a form that a computer can store and send
+2. Any four: e-book, audiobook, digital library, recorded performance, online magazine or blog, story with choices
+3. For example: gains: cheap copies, quick search; dangers: errors spread fast, people without a device are left out
+4. It does not agree with the printed text; words have been changed.
+5. The work is free of copyright and belongs to all; Dickens or Donne
+6. (a) wrong: it breaks copyright (b) right: permission and name (c) wrong: plagiarism
+[conc] Hold up the book and, if there is one, a telephone. Each student finishes one sentence: "I would take the book when ..." or "I would take the screen when ...". Count the two kinds. A good reader owns both doors.
+[assi] 1. Draw a table with gains and dangers of digital literature, four each, and mark the two that matter most to you.
+2. Plan a small digital collection for your school: which ten local texts or voices would you save first, whose permission do you need, who may use it?
+3. "Soon nobody will need printed books." Write two arguments for and two against (120 words).
+4. Copy four lines of a poem by hand, let a friend check them letter by letter, and count the mistakes. What does this show about copies?

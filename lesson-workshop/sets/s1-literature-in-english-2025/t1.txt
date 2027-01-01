@@ -1,0 +1,64 @@
+=== new 1 11
+cov: Theme
+top: Main and Minor Themes
+sub: How to tell the idea that carries a story from the ideas beside it
+min: 80
+[obj] 1. tell a subject from a theme and word a theme as a full sentence.
+2. distinguish the main theme from minor themes with four tests.
+3. draw the threads of a story with their proofs.
+4. write a paragraph on a minor theme and its link with the main theme.
+[mat] Chalkboard, Figure 1, the story of Step 1 copied for all, two pieces of string of different length, exercise books. This is a double period.
+[prev] Students know subject and theme (week 3), plot, characters, setting and point of view.
+[intro] Hold up a long and a short piece of string. Say, "I tie this parcel with the long one. I can take away the short one, and the parcel holds. I take away the long one: what happens?" It falls open. A story is tied with several ideas, and one of them holds the whole. Today we find the long string.
+[pres] Step 1: Read twice.
+"The Ladder
+There was one ladder in our street. It belonged to Mr Danladi, who lent it to everybody except Mr Obi; nobody remembered why. When the storm took half of Mr Obi's roof, his children set out plates to catch the rain, and all of us stood at our doors and looked at Mr Danladi's wall. My brother Musa said that he would help at once, and lay down for a minute.
+Mr Danladi was seventy-one. He lifted the ladder down himself, carried it across the street and held its foot while Mr Obi climbed. 'You are standing badly,' he called up. 'You are holding badly,' said Mr Obi. The hammer woke Musa.
+By evening there was a roof. The ladder stayed, leaning on the wrong side of the street. It has never been fetched back."
+
+Step 2: Collect before you judge. Ask, "Which ideas about people do you meet here?" Write all answers up, then make full sentences of them.
+A: A quarrel kept alive by pride can end when one person acts.
+B: Many people watch a need and do nothing.
+C: A promise without a deed is worth nothing.
+Words such as "quarrel" or "laziness" are subjects, not themes. Ask of each sentence, "Could somebody agree or disagree?"
+
+Step 3: Four tests for the main theme. Put each question to A, B and C.
+1. Length: does the idea run from the beginning to the end? A: yes, from "except Mr Obi" to the ladder that stays.
+2. People: does it touch the chief characters and their conflict? A: yes, the two neighbours.
+3. End: does the last event answer it? A: the ladder is never fetched back; the street has no wrong side any more.
+4. Removal: what is left if we cut it out? Without A, nothing. Without C, we lose Musa and a smile.
+Result: A is the main theme, B and C are minor themes. Minor does not mean worthless. A minor theme gives depth, contrast or humour.
+End of the first period.
+
+Step 4: Draw the threads. Draw Figure 1. Along the top stand the five parts of the story. Each theme has a thread; a dot marks a place where the text proves it. Students call out the proofs. Ask, "Where do all three threads meet?" In the storm: the need shows the quarrel, the watchers and the easy promise at once. Writers like such knots.
+
+Step 5: How the threads work together. Beside Musa, who speaks and sleeps, the silent old man becomes greater. Beside the street, which looks at his wall, his walk across becomes braver. So a minor theme serves the main one. Model paragraph: "A minor theme of 'The Ladder' is that promises without deeds are worthless. Musa says that he will help 'at once' and lies down. His words make us value Mr Danladi, who promises nothing and carries the ladder. In this way the small theme strengthens the main one: peace is made by acts." Point, proof, explanation, link: students name the parts, then write their own paragraph on theme B in ten minutes.
+
+Step 6: Warnings. A theme is not a command ("Lend your ladder!"). It is not the plot ("A man mends a roof"). Two readers may choose different main themes in a long novel; the better tests and proofs decide.
+
+Board summary:
+Main theme: the idea that carries the whole work. Minor themes: ideas that appear beside it.
+Four tests: 1. Does it run from beginning to end? 2. Does it touch the chief characters and the conflict? 3. Does the end answer it? 4. What is left without it?
+"The Ladder": main: a quarrel kept alive by pride can end when one person acts. Minor: many watch a need and do nothing; a promise without a deed is worthless.
+Figure 1: threads and proofs. Where threads meet, look closely.
+A minor theme gives depth, contrast or humour and serves the main theme.
+Paragraph: point, proof, explanation, link with the main theme.
+Not a theme: one word, the plot, a command.
+[eval] 1. What is the difference between a main and a minor theme?
+2. Name the four tests.
+3. Which detail in the first two sentences prepares the main theme of "The Ladder"?
+4. Why is "laziness" not a theme? Turn it into one.
+5. What do the two men's short remarks at the ladder show about their relation?
+6. Why is the sentence "It has never been fetched back" a good end for the main theme?
+Answers:
+1. The main theme carries the whole work and touches its chief characters and its end; a minor theme appears only in parts and supports it.
+2. Length (from beginning to end), people and conflict, end, removal
+3. Mr Danladi lends the ladder to everybody "except Mr Obi".
+4. It is one word, a subject. For example: A lazy helper leaves the work to those who talk less.
+5. They still scold each other, but now they work together and depend on each other; the scolding is almost friendly.
+6. The ladder stays with the former enemy: the peace has lasted, and nobody needs to speak about it.
+[conc] Give back the two strings. One student names a story that all know, such as a film or a folktale. The class agrees on one sentence for the long string and one for the short string, and tests the first with the question, "What is left if we take it away?"
+[assi] 1. Copy Figure 1 and add the words of the text that belong to each dot.
+2. Write "The Ladder" again in five sentences so that theme B, the watchers, becomes the main theme.
+3. Choose a story you have read. Write its main theme and one minor theme as full sentences, each with two proofs.
+4. Explain in 60 words why a novel usually has more minor themes than a short story.
