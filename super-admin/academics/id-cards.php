@@ -87,6 +87,7 @@ if (isset($_GET['print'])) {
       @page { size: A4; margin: 10mm; }
     }
   </style>
+<?php require_once __DIR__ . '/../../includes/paper-script.php'; echo paper_script(); ?>
 </head>
 <body>
   <div class="bar">

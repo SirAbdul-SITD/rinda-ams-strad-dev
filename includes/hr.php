@@ -845,6 +845,7 @@ if (!function_exists('hr_ensure')) {
             }
         }
         $notes = trim((string) ($p['notes'] ?? ''));
+        require_once __DIR__ . '/paper-script.php';
         return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             . '<title>Payslip ' . $h($month) . ' · ' . $h($p['first_name'] . ' ' . $p['last_name']) . '</title><style>'
             . 'body{font-family:Arial,Helvetica,sans-serif;color:#222;background:#f3f4f6;margin:0;padding:24px}'
@@ -860,7 +861,7 @@ if (!function_exists('hr_ensure')) {
             . '.bar{max-width:760px;margin:0 auto 12px;text-align:right}'
             . '@media(max-width:600px){.info,.cols{grid-template-columns:1fr}.slip{padding:18px}}'
             . '@media print{body{background:#fff;padding:0}.slip{box-shadow:none}.bar{display:none}}'
-            . '</style></head><body><div class="bar"><button class="btn" onclick="window.print()">Print / Save as PDF</button></div><div class="slip">'
+            . '</style>' . paper_script() . '</head><body><div class="bar"><button class="btn" onclick="window.print()">Print / Save as PDF</button></div><div class="slip">'
             . '<div class="head">' . ($logoUrl !== '' ? '<img src="' . $h($logoUrl) . '" alt="">' : '')
             . '<div><h1>' . $h($school['name'] ?? '') . '</h1><div class="muted">' . $h($school['address'] ?? '') . '</div></div></div>'
             . '<div class="title"><div><h2>Payslip · ' . $h($month) . '</h2><div>' . $h($p['first_name'] . ' ' . $p['last_name']) . '</div></div>'

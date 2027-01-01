@@ -110,6 +110,7 @@ if (!function_exists('fee_receipt_load')) {
       @page { margin:16mm; }
     }
   </style>
+<?php require_once __DIR__ . '/paper-script.php'; echo paper_script(); ?>
 </head>
 <body>
   <div class="bar">

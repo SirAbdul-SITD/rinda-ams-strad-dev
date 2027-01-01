@@ -146,6 +146,7 @@ if (!function_exists('rinda_ui_head')) {
         if (!in_array($portal, ['super-admin', 'admin', 'staffs', 'parent', 'student'], true)) {
             return '';
         }
+        require_once __DIR__ . '/paper-script.php';
         $p = ui_e($prefix);
         $more = '';
         if ($user > 0) {
@@ -160,7 +161,7 @@ if (!function_exists('rinda_ui_head')) {
             . '<link rel="apple-touch-icon" href="' . $p . 'app.php?f=icon&amp;s=180">' . "\n"
             . '<meta name="mobile-web-app-capable" content="yes">' . "\n"
             . '<meta name="rinda-app" content="' . ($user > 0 ? ui_e("$portal-$user") : '') . '" data-root="' . ($p ?: './') . '"' . $more . '>' . "\n"
-            . '<script defer src="' . $p . 'ui/app.js?v=' . ui_version() . '"></script>' . "\n";
+            . '<script defer src="' . $p . 'ui/app.js?v=' . ui_version() . '"></script>' . "\n" . paper_script();
     }
 
     /** The portal's menu (see the nav.php files). */

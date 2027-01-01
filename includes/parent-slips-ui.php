@@ -403,12 +403,13 @@ function pslips_print(array $rows, array $fresh): void
     $school = sp_h(pslips_school());
     $url = sp_h(preg_replace('#^https?://#', '', pslips_address()));
     header('Cache-Control: no-store');
+    require_once __DIR__ . '/paper-script.php';
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parent sign-in slips</title><style>'
         . 'body{margin:0;font:14px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#111827;background:#eef0f3}.bar{padding:12px 16px;background:#fff;border-bottom:1px solid #d1d5db}'
         . '.bar button{font:inherit;min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:#2456d3;color:#fff;cursor:pointer;margin-right:12px}.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;max-width:800px;margin:16px auto;background:#fff}'
         . '.slip{padding:14px 18px;border:1px dashed #9ca3af;break-inside:avoid}.slip h2{margin:0 0 2px;font-size:13px;color:#4b5563}.slip h3{margin:0;font-size:17px}.slip .kids{margin:0 0 8px}.slip dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 8px}'
         . '.slip dt{color:#4b5563}.slip dd{margin:0;font-weight:700;overflow-wrap:anywhere}.slip .pw{font:700 19px/1.3 ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.06em}.slip p{margin:0;font-size:12px;color:#4b5563}'
-        . '@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;max-width:none;grid-template-columns:1fr 1fr}@page{size:A4;margin:10mm}}</style></head><body>'
+        . '@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;max-width:none;grid-template-columns:1fr 1fr}@page{size:A4;margin:10mm}}</style>' . paper_script() . '</head><body>'
         . '<div class="bar"><button type="button" onclick="print()">Print</button>' . count($rows) . ' slip' . (count($rows) === 1 ? '' : 's') . '. Give each parent only their own.</div><div class="sheet">';
     foreach ($rows as $id => $p) {
         $names = [];

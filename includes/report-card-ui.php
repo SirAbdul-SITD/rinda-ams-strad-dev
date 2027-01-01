@@ -754,6 +754,7 @@ if (!function_exists('rf_page')) {
       .sheet { transform: none !important; }
     }
   </style>
+<?php require_once __DIR__ . '/paper-script.php'; echo paper_script(); ?>
 </head>
 <body>
   <div class="bar"><a href="<?= $h($back) ?>">Back</a><b><?= $h($title) ?> <span><?= $n === 1 ? '1 report card' : $n . ' report cards' ?>, <?= $sheets === 1 ? '1 page' : $sheets . ' pages' ?></span></b><button type="button" id="go" disabled>Preparing…</button></div>

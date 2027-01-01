@@ -173,12 +173,13 @@ function pins_print(array $viewer, string $class, array $rows, array $pins): voi
     // The student portal's address, when it is a folder of this site.
     $url = preg_replace('#^https?://#', '', rtrim(acct_app_url('student'), '/'));
     header('Cache-Control: no-store');
+    require_once __DIR__ . '/paper-script.php';
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PIN slips · ' . sp_h($class) . '</title><style>'
         . 'body{margin:0;font:14px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#111827;background:#eef0f3}.bar{padding:12px 16px;background:#fff;border-bottom:1px solid #d1d5db}'
         . '.bar button{font:inherit;padding:8px 16px;border:0;border-radius:8px;background:#2456d3;color:#fff;cursor:pointer;margin-right:12px}.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;max-width:800px;margin:16px auto;background:#fff}'
         . '.slip{padding:16px 18px;border:1px dashed #9ca3af;break-inside:avoid}.slip h2{margin:0 0 2px;font-size:13px;color:#4b5563}.slip h3{margin:0 0 8px;font-size:17px}.slip dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 8px}'
         . '.slip dt{color:#6b7280}.slip dd{margin:0;font-weight:700;overflow-wrap:anywhere}.slip .pin{font-size:20px;letter-spacing:.18em}.slip p{margin:0;font-size:12px;color:#4b5563}'
-        . '@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;max-width:none;grid-template-columns:1fr 1fr}@page{size:A4;margin:10mm}}</style></head><body>'
+        . '@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;max-width:none;grid-template-columns:1fr 1fr}@page{size:A4;margin:10mm}}</style>' . paper_script() . '</head><body>'
         . '<div class="bar"><button type="button" style="min-height:44px" onclick="print()">Print</button>' . count($rows) . ' slip' . (count($rows) === 1 ? '' : 's') . '. Give each student only their own.</div><div class="sheet">';
     foreach ($rows as $s) {
         echo '<div class="slip"><h2>' . sp_h($school) . ' · Student portal</h2><h3>' . sp_h(trim($s['firstName'] . ' ' . $s['lastName'])) . '</h3><dl><dt>Class</dt><dd>' . sp_h($class) . '</dd><dt>Open</dt><dd>' . sp_h($url) . '</dd><dt>Admission number</dt><dd>'
