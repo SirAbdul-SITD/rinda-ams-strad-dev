@@ -102,7 +102,7 @@
       card.innerHTML = '<div><strong></strong><span></span></div><button type="button" class="btn btn-primary" data-app-go></button>'
         + '<button type="button" class="rapp-x" data-app="later" aria-label="Not now"><i class="fe fe-x" aria-hidden="true"></i></button>';
       var inner = main.querySelector('.container-fluid') || main;
-      var after = document.querySelector('.main-content .hero + .stats') || document.querySelector('.main-content .hero');
+      var after = matchMedia('(max-width: 767.98px)').matches && document.querySelector('.main-content .phone-home') || document.querySelector('.main-content .hero + .stats') || document.querySelector('.main-content .hero');
       if (after) after.insertAdjacentElement('afterend', card); // the welcome band stays at the very top
       else inner.insertBefore(card, inner.firstChild);
     }

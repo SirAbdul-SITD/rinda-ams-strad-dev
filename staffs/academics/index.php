@@ -267,12 +267,39 @@ try {
             . '<a class="btn" href="../assessments/index.php"><i class="fe fe-edit-3" aria-hidden="true"></i> Enter marks</a>');
         ?>
 
-        <div class="stats is-4">
+        <div class="stats is-4 has-phone-home">
           <?= dash_kpi('My students', number_format((int) $my_students_count), 'In my classes', 'users', 'info', 'students.php') ?>
           <?= dash_kpi('My subjects', number_format((int) $my_subjects_count), 'Teaching this term', 'book', 'info', 'subjects.php') ?>
           <?= dash_kpi('My classes', number_format((int) $my_classes_count), 'Class teacher or assistant', 'home', 'info', 'classes.php') ?>
           <?= dash_kpi('Open homework', number_format((int) $pending_assignments), 'Not due yet', 'edit', 'info', '../assessments/assignments.php') ?>
         </div>
+        <?php
+        // On a phone: the class still to be marked (else the first one), the next lesson, and the homework to mark
+        $cards = [];
+        $unmarked = array_values(array_filter($my_classes, fn($c) => !(int) $c['marked']));
+        if ($c = $unmarked[0] ?? $my_classes[0] ?? null) {
+            $more = count($my_classes) > 1 ? ($unmarked ? dash_plural(count($unmarked), 'class', 'classes') . ' to mark' : 'All ' . count($my_classes) . ' classes marked') : '';
+            $cards[] = (int) $c['marked']
+                ? [$c['class'] . ' today', (int) $c['present'] . ' of ' . (int) $c['marked'], $more ?: dash_plural((int) $c['marked'] - (int) $c['present'], 'student') . ' absent', 'See attendance', 'view_attendance.php']
+                : [$c['class'] . ' today', 'Not marked', $more ?: dash_plural((int) $c['pupils'], 'student'), 'Mark attendance', 'mark_attendance.php?class_id=' . (int) $c['id']];
+        }
+        $coming = $isToday ? array_values(array_filter($lessons, fn($l) => $l['end_time'] > $now)) : $lessons;
+        if ($l = $coming[0] ?? null) {
+            $cards[] = [$isToday ? ($now >= $l['start_time'] ? 'On now' : 'Next lesson') : 'First lesson on ' . $days[$lessonDay], timetable_time((string) $l['start_time']),
+                trim(($l['entry']['subject'] ?: ($l['entry']['note'] ?: 'Lesson')) . ', ' . $l['entry']['class'], ', '), 'My timetable', 'timetable.php'];
+        }
+        $waiting = (int) array_sum(array_column($to_mark, 'waiting'));
+        $cards[] = $waiting ? ['Homework to mark', number_format($waiting), 'Handed in, no mark yet', 'Open homework', '../assessments/assignments.php']
+            : ['Open homework', number_format((int) $pending_assignments), 'Not due yet', 'Open homework', '../assessments/assignments.php'];
+        if (count($cards) < 3) {
+            $cards[] = ['My students', number_format((int) $my_students_count), 'In my classes', 'See students', 'students.php'];
+        }
+        echo ui_phone_home($cards, [
+            ['mark_attendance.php', 'check-square', 'Attendance'],
+            ['../assessments/index.php', 'edit-3', 'Marks'],
+            ['../assessments/assignments.php', 'edit', 'Homework'],
+            ['message-class.php', 'send', 'Message'],
+        ]); ?>
 
         <div class="row">
           <?= dash_card_open($isToday || !$lessons ? "Today's lessons" : "Lessons on {$days[$lessonDay]}", 'col-lg-7', 'timetable.php', 'My timetable') ?>

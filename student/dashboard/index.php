@@ -69,12 +69,28 @@ echo ui_hero(ui_greeting() . ', ' . trim((string) $student['firstName']), date('
     $news['tests'] ? '<a class="btn btn-primary" href="tests.php"><i class="fe fe-edit-3" aria-hidden="true"></i> ' . (count($news['tests']) === 1 ? 'A test is open' : count($news['tests']) . ' tests are open') . '</a><a class="btn" href="homework.php">Homework</a>'
         : '<a class="btn btn-primary" href="homework.php"><i class="fe fe-clipboard" aria-hidden="true"></i> Homework</a><a class="btn" href="results.php"><i class="fe fe-award" aria-hidden="true"></i> Results</a>');
 ?>
-<div class="stats">
+<div class="stats has-phone-home">
   <?= dash_kpi('Homework to hand in', (string) count($hw), $hw ? asg_due($hw[0]['due_date'])[0] : 'Nothing waiting', 'clipboard', 'info', 'homework.php') ?>
   <?php if ($tests): ?><?= dash_kpi('Tests open now', (string) count($news['tests']), $news['tests'] ? $news['tests'][0]['title'] : 'None at the moment', 'edit-3', 'info', 'tests.php') ?><?php endif; ?>
   <?= dash_kpi('In school', ($att['days'] ?? 0) ? round($att['present'] / $att['days'] * 100) . '%' : '–', ($att['days'] ?? 0) ? (int) $att['present'] . ' of the last ' . (int) $att['days'] . ' days marked' : 'No attendance marked yet', 'check-square', 'info', 'attendance.php') ?>
   <?php if (sp_feature($pdo, 'progress')): $badges = sp_badge_count($pdo, $student); ?><?= dash_kpi('Badges', (string) $badges, $badges ? 'See what you have earned' : 'See how to earn one', 'award', 'info', 'progress.php#badges') ?><?php endif; ?>
 </div>
+<?php
+$cards = [];
+if ($tests && $news['tests']) {
+    $cards[] = [count($news['tests']) === 1 ? 'A test is open' : 'Tests open now', (string) count($news['tests']), (string) $news['tests'][0]['title'], 'Go to tests', 'tests.php'];
+}
+$cards[] = ['Homework to hand in', (string) count($hw), $hw ? asg_due($hw[0]['due_date'])[0] : 'Nothing waiting', 'See homework', 'homework.php'];
+$cards[] = ['In school', ($att['days'] ?? 0) ? round($att['present'] / $att['days'] * 100) . '%' : '–', ($att['days'] ?? 0) ? (int) $att['present'] . ' of the last ' . (int) $att['days'] . ' days' : 'No attendance marked yet', 'See my days', 'attendance.php'];
+if (isset($badges)) {
+    $cards[] = ['Badges', (string) $badges, $badges ? 'See what you have earned' : 'See how to earn one', 'My progress', 'progress.php#badges'];
+}
+echo ui_phone_home($cards, [
+    ['homework.php', 'clipboard', 'Homework'],
+    ['results.php', 'award', 'Results'],
+    ['timetable.php', 'clock', 'Timetable'],
+    ['messages.php', 'mail', 'Messages'],
+]); ?>
 <?php if (ce_open($pdo, $student)): ?>
 <section class="block"><div class="rows"><?= student_row('target', 'Common Entrance practice', 'Ready questions, marked at once', '<span class="btn btn-secondary">Practise</span>', 'entrance.php') ?></div></section>
 <?php endif; ?>

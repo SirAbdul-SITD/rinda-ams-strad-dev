@@ -80,7 +80,7 @@ $page_light = true; // see includes/head.php
         }
         ?>
 
-        <div class="stats">
+        <div class="stats has-phone-home">
           <?= $laterSum > 0 ? dash_kpi('Fees due now', $money($owedSum - $laterSum), 'Later terms: ' . $money($laterSum), 'credit-card', 'info', 'invoices.php') : dash_kpi('Fees to pay', $money($owedSum), implode(' · ', array_filter([$owedCount ? dash_plural($owedCount, 'open invoice') : '', $svcCount ? dash_plural($svcCount, 'school service') : ''])) ?: 'Everything is paid', 'credit-card', 'info', 'invoices.php') ?>
           <?= dash_kpi('Homework to hand in', number_format(count($homework)), $homework ? asg_due($homework[0]['due_date'])[0] : 'Nothing waiting', 'clipboard', 'info', 'assignments.php') ?>
           <?php if ($unread || !$next): ?>
@@ -89,6 +89,17 @@ $page_light = true; // see includes/head.php
             <a class="stat is-text" href="timeline.php"><span class="stat-label"><i class="fe fe-calendar" aria-hidden="true"></i>Next at school</span><strong class="stat-value"><?= dash_h($next['title']) ?></strong><span class="stat-meta"><?= dash_h(parent_event_dates($next)) ?></span></a>
           <?php endif; ?>
         </div>
+        <?= ui_phone_home([
+            $laterSum > 0 ? ['Fees due now', $money($owedSum - $laterSum), 'Later terms: ' . $money($laterSum), $owedSum - $laterSum > 0 ? 'Pay fees' : 'See fees', 'invoices.php']
+                : ['Fees to pay', $money($owedSum), implode(', ', array_filter([$owedCount ? dash_plural($owedCount, 'open invoice') : '', $svcCount ? dash_plural($svcCount, 'school service') : ''])) ?: 'Everything is paid', $owedSum > 0 ? 'Pay fees' : 'See fees', 'invoices.php'],
+            ['Homework to hand in', number_format(count($homework)), $homework ? asg_due($homework[0]['due_date'])[0] : 'Nothing waiting', 'See homework', 'assignments.php'],
+            ['New messages', number_format($unread), $unread ? 'From the school' : 'All read', 'Open messages', 'messages.php'],
+        ], [
+            ['invoices.php', 'credit-card', 'Fees'],
+            ['past-results.php', 'award', 'Results'],
+            ['assignments.php', 'clipboard', 'Homework'],
+            ['timeline.php', 'calendar', 'Events'],
+        ]) ?>
 
 <?php if ($online): ?>
         <?= oc_page_css() ?>

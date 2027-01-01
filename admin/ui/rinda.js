@@ -118,7 +118,9 @@
     input.setAttribute("aria-activedescendant", items[at].id);
     if (!mouse) items[at].scrollIntoView({ block: "nearest" });
   }
-  doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-palette]")) { e.preventDefault(); openPalette(); } });
+  doc.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-palette]"); if (b) { e.preventDefault(); openPalette(); } });
+  /* Search and All sections in the phone's menu: the menu goes first */
+  doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-from-menu]") && body.classList.contains("menu-open")) { opener = null; setMenu(false); } }, true);
   doc.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") { e.preventDefault(); if (pal && pal.classList.contains("on")) closePalette(); else openPalette(); }
     else if (e.key === "Escape" && body.classList.contains("menu-open")) setMenu(false);
@@ -510,12 +512,12 @@
   function placePill(tab, glide) {
     if (!tabbar) return;
     if (!tab) { if (pill) { pill.remove(); pill = null; tabbar.classList.remove("has-pill"); } return; }   /* a page outside the tabs */
-    var i = tab.querySelector(".tabbar-ico").getBoundingClientRect(), b = tabbar.getBoundingClientRect();
+    var i = tab.getBoundingClientRect(), b = tabbar.getBoundingClientRect();
     if (!i.width) return;   /* no tab bar on a computer */
     if (!pill) { pill = make("span", "tabbar-pill"); pill.setAttribute("aria-hidden", "true"); tabbar.insertBefore(pill, tabbar.firstChild); tabbar.classList.add("has-pill"); glide = false; }
     pill.classList.toggle("is-still", !glide);
-    /* measured from the bar's corner; the icon may be a little smaller while the finger is on it */
-    pill.style.transform = "translate(" + Math.round(i.left + i.width / 2 - b.left - 28) + "px," + Math.round(i.top + i.height / 2 - b.top - 15) + "px)";
+    pill.style.width = Math.round(i.width) + "px"; pill.style.height = Math.round(i.height) + "px";
+    pill.style.transform = "translate(" + Math.round(i.left - b.left) + "px," + Math.round(i.top - b.top) + "px)";
     if (!glide) { void pill.offsetWidth; pill.classList.remove("is-still"); }
   }
   placePill(tabOn);
@@ -537,6 +539,8 @@
     function figures() { return '<div class="stats">' + many(4, function () { return '<div class="stat">' + b("60%", ".875rem") + b("45%", "1.75rem", ";margin-top:.75rem") + b("75%", ".75rem", ";margin-top:.75rem") + "</div>"; }) + "</div>"; }
     function rows() { return '<div class="block">' + many(4, function (i) { return '<div class="sk-row">' + b("2.25rem", "2.25rem") + "<div>" + b(ws[i], ".875rem") + b(ws[i + 3], ".75rem") + "</div></div>"; }) + "</div>"; }
     var head = '<div class="sk-head">' + (name ? "<strong></strong>" : b("11rem", "1.75rem")) + b("16rem", ".875rem") + "</div>";
+    if (/(^|\/)student\/dashboard\/(index\.php)?$/.test(a.pathname)) home = true;
+    if (home && phone()) return '<div class="hero"><div class="sk-hero">' + b("11rem", "1rem") + b("15rem", "2rem") + '</div></div><div class="deck">' + many(2, function () { return '<i class="sk deck-card"></i>'; }) + '</div><div class="deck-dots"></div><div class="acts">' + many(4, function () { return b("62px", "62px", ";border-radius:50%;margin:0 auto"); }) + "</div>" + rows();
     if (home) return '<div class="hero"><div class="sk-hero">' + b("8rem", "1.25rem") + b("13rem", "2rem") + b("10rem", "1rem") + "</div></div>" + figures() + rows();
     if (start) return head + figures() + rows();
     if (form) return head + '<div class="block sk-form">' + many(6, function () { return "<div>" + b("7rem", ".75rem") + b("100%", "2.75rem") + "</div>"; }) + "</div>";
@@ -554,7 +558,7 @@
     skel.addEventListener("click", function (e) { if (e.target.closest(".skel-slow")) return; slow(); });   /* a way back before the 8 seconds are over */
     if (going.name && skel.querySelector(".sk-head strong")) skel.querySelector(".sk-head strong").textContent = going.name;
     going.look = [root.classList.contains("on-hero"), root.classList.contains("is-scrolled")];
-    root.classList.toggle("on-hero", !!skel.querySelector(".hero")); root.classList.remove("is-scrolled");
+    root.classList.toggle("on-hero", !!skel.querySelector(".hero") && !phone()); root.classList.remove("is-scrolled");
     /* what is open now goes with the page; what is opened from here on is seen as usual */
     going.hid = all(".modal.show, .modal-backdrop, .pal, .dropdown-menu.show, .popup").filter(function (x) { return getComputedStyle(x).display !== "none"; });
     going.hid.forEach(function (x) { x.classList.add("sk-hid"); });
@@ -772,10 +776,51 @@
       wait = false;
       if (document.body.classList.contains("is-leaving")) return;
       root.classList.toggle("is-scrolled", window.scrollY > 8);
-      root.classList.toggle("on-hero", hero.getBoundingClientRect().bottom > 72);
+      root.classList.toggle("on-hero", hero.getBoundingClientRect().bottom > 72 && !phone());
     }
     addEventListener("scroll", function () { if (!wait) { wait = true; requestAnimationFrame(look); } }, { passive: true });
     addEventListener("resize", look);
     look();
+  })();
+  /* The phone's first screen: the dots follow the cards; long lists and notices show their start, the rest is one tap away. */
+  (function () {
+    var deck = doc.querySelector(".phone-home .deck");
+    if (!deck) return;
+    var cards = all(".deck-card", deck), dots = all(".phone-home .deck-dots i"), wait = false;
+    deck.addEventListener("scroll", function () {
+      if (wait) return;
+      wait = true;
+      requestAnimationFrame(function () {
+        wait = false;
+        var end = deck.scrollLeft + deck.clientWidth >= deck.scrollWidth - 4, at = end ? cards.length - 1 : 0, best = 1e9;
+        if (!end) cards.forEach(function (c, n) { var d = Math.abs(c.offsetLeft - cards[0].offsetLeft - deck.scrollLeft); if (d < best) { best = d; at = n; } });
+        dots.forEach(function (d, n) { d.classList.toggle("on", n === at); });
+      });
+    }, { passive: true });
+    function shorten() {
+      if (!phone()) return;
+      all(".hero ~ .block .rows, .hero ~ .row .block .rows, .hero ~ .row .block > .list-group, .hero ~ .row .block tbody").forEach(function (list) {
+        var rows = Array.prototype.slice.call(list.children);
+        var table = list.matches("tbody"), keep = table ? 5 : 3;
+        if (list.hasAttribute("data-short") || rows.length < keep + 2) return;
+        list.setAttribute("data-short", "");
+        rows.forEach(function (r, n) { if (n >= keep && !r.classList.contains("is-now") && !/^Now$/m.test((r.querySelector(".badge-success") || r).textContent.trim())) r.classList.add("is-rest"); });
+        var left = list.querySelectorAll(".is-rest").length;
+        if (!left) return;
+        var b = make("button", "rows-more"); b.type = "button"; b.textContent = "Show " + left + " more";
+        b.addEventListener("click", function () { var first = list.querySelector(".is-rest"); all(".is-rest", list).forEach(function (r) { r.classList.remove("is-rest"); }); b.remove(); if (first) { if (!first.matches("a,button")) first.tabIndex = -1; first.focus({ preventScroll: true }); } });
+        if (table) { var box = list.closest(".table-responsive") || list.closest("table"); box.appendChild(b); if (!box.matches(".table-responsive")) box.insertAdjacentElement("afterend", b); }
+        else if (list.matches("ul,ol")) { var li = make("li", "rows-more-in"); li.appendChild(b); list.appendChild(li); } else list.appendChild(b);
+      });
+      all("#schoolNotices .small").forEach(function (t) {
+        if (t.hasAttribute("data-short") || t.scrollHeight <= t.clientHeight + 2) return;
+        t.setAttribute("data-short", "");
+        var b = make("button", "notice-more"); b.type = "button"; b.textContent = "Read more";
+        b.addEventListener("click", function () { t.classList.add("is-open"); b.remove(); });
+        t.insertAdjacentElement("afterend", b);
+      });
+    }
+    shorten();
+    addEventListener("resize", shorten);
   })();
 })();

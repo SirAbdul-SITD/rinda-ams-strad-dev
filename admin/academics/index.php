@@ -105,7 +105,7 @@ require __DIR__ . '/../includes/page-top.php';
           date('l, j F Y') . ' · ' . dash_term_label((int) ($term ?? 1), (string) ($curr_session ?? '')),
           '<a class="btn btn-primary" href="all-students.php"><i class="fe fe-users" aria-hidden="true"></i> All students</a>'
           . '<a class="btn" href="../assessments/index.php"><i class="fe fe-edit-3" aria-hidden="true"></i> Assessments</a>') ?>
-      <div class="stats is-4">
+      <div class="stats is-4 has-phone-home">
         <?= dash_kpi('Students', number_format($students), $genderNote, 'users', 'info', 'all-students.php') ?>
         <?= dash_kpi('Present today', $markedPct === null ? 'Not marked' : $markedPct . '%',
             $present + $absent > 0 ? "$present present · $absent absent · " . dash_plural($classesMarked, 'class', 'classes') . ' marked'
@@ -114,6 +114,18 @@ require __DIR__ . '/../includes/page-top.php';
         <?= dash_kpi('Classes', number_format($classes), $noTeacher ? dash_plural($noTeacher, 'class', 'classes') . ' without a teacher' : 'All have a class teacher', 'layers', 'success', 'all-classes.php') ?>
         <?= dash_kpi('Parents', number_format($parents), $noParent ? dash_plural($noParent, 'student') . ' not linked' : 'Every student is linked', 'user-check', 'warning', 'parents.php') ?>
       </div>
+
+      <?= ui_phone_home([
+          ['Present today', $markedPct === null ? 'Not marked' : $markedPct . '%',
+              $present + $absent > 0 ? dash_plural($absent, 'student') . ' absent' : ($lastMarked ? 'Last marked ' . date('j M Y', strtotime((string) $lastMarked)) : 'No attendance marked yet'), 'See classes', 'all-classes.php'],
+          ['Students', number_format($students), 'In ' . dash_plural($classes, 'class', 'classes'), 'All students', 'all-students.php'],
+          ['Parents', number_format($parents), $noParent ? dash_plural($noParent, 'student') . ' not linked' : 'Every student is linked', 'All parents', 'parents.php'],
+      ], [
+          ['all-students.php', 'users', 'Students'],
+          ['../assessments/index.php', 'edit-3', 'Marks'],
+          ['../resources/index.php', 'book-open', 'Lessons'],
+          ['../profile/messages.php', 'mail', 'Messages'],
+      ]) ?>
 
       <?php require_once __DIR__ . '/../../includes/notice-board.php'; echo notice_board_card($pdo, 'staffs'); ?>
 
