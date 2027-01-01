@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/student-list.php';
+require_once __DIR__ . '/list-page.php';
 require_once __DIR__ . '/admin-permissions.php';
 require_once __DIR__ . '/ui.php';
 
@@ -16,17 +17,27 @@ $slPortal = $slOwner ? 'super-admin' : 'admin';
 $slSelf = basename((string) $_SERVER['SCRIPT_NAME']);
 $slH = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $csrf = (string) ($_SESSION['csrf_token'] ?? '');
-$slFilter = student_list_filter($studentList);
+$slFilter = list_page_asked() ? student_list_clean($_GET, $studentList) : student_list_filter($studentList); // the next rows of a list do not change the filter that is kept
 $slStates = student_list_states();
 
 $slFlash = (string) ($_SESSION['student_list_flash'] ?? '');
 unset($_SESSION['student_list_flash']);
 $students = $slEvery = [];
+$slCount = $slSame = 0;
 $slError = false;
 try {
-  $students = student_list_rows($pdo, $studentList, (int) $user_id, $slFilter);
-  $slEvery = $slFilter['status'] === 'all' && $slFilter['class'] . $slFilter['gender'] === '' ? $students
-    : student_list_rows($pdo, $studentList, (int) $user_id, ['class' => '', 'gender' => '', 'status' => 'all']);
+  $students = list_page($pdo, student_list_spec($pdo, $studentList, (int) $user_id, $slFilter));
+  $slCount = list_page_total();
+  // What the boxes offer: every class and gender there is in this list, whatever is chosen now.
+  $slAny = ['class' => '', 'gender' => '', 'status' => 'all'];
+  [$w, $a] = student_list_where($pdo, $studentList, (int) $user_id, $slAny);
+  $st = $pdo->prepare("SELECT s.class_id, s.gender, TRIM(c.class) AS class FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE $w GROUP BY s.class_id, s.gender, c.class");
+  $st->execute($a);
+  $slEvery = $st->fetchAll(PDO::FETCH_ASSOC);
+  [$w, $a] = student_list_where($pdo, $studentList, (int) $user_id, ['status' => $slFilter['status']] + $slAny); // without the class and gender
+  $st = $pdo->prepare("SELECT COUNT(*) FROM students s LEFT JOIN classes c ON c.id = s.class_id WHERE $w");
+  $st->execute($a);
+  $slSame = (int) $st->fetchColumn();
 } catch (Throwable $e) {
   error_log('student list: ' . $e->getMessage());
   $slError = true;
@@ -51,7 +62,6 @@ foreach ($slEvery as $s) {
   $slNoGender = $slNoGender || !in_array(strtolower(trim((string) $s['gender'])), ['male', 'female'], true);
 }
 $slChosen = student_list_words($slFilter, $slClasses, $studentList);
-$slSame = count(array_filter($slEvery, static fn($s) => $slFilter['status'] === 'all' || $s['state'] === $slFilter['status'])); // without the class and gender
 
 $slMayExport = $slOwner || admin_can($pdo, 'student_export');
 $slQuery = http_build_query(['class' => $slFilter['class'], 'gender' => $slFilter['gender'], 'status' => $slFilter['status']]);
@@ -147,7 +157,7 @@ $slOption = static fn(string $v, string $text, string $now): string => '<option 
         </form>
 
         <p class="sl-found" role="status">
-          <span><strong><?= number_format(count($students)) ?></strong> <?= $slFilter['class'] . $slFilter['gender'] !== '' ? 'of ' . number_format($slSame) . ' ' : '' ?><?= count($students) === 1 && $slFilter['class'] . $slFilter['gender'] === '' ? 'student' : 'students' ?><?= $slChosen !== '' ? ': ' . $slH($slChosen) : '' ?></span>
+          <span><strong><?= number_format($slCount) ?></strong> <?= $slFilter['class'] . $slFilter['gender'] !== '' ? 'of ' . number_format($slSame) . ' ' : '' ?><?= $slCount === 1 && $slFilter['class'] . $slFilter['gender'] === '' ? 'student' : 'students' ?><?= $slChosen !== '' ? ': ' . $slH($slChosen) : '' ?></span>
           <?php if ($slChosen !== ''): ?><a href="<?= $slH($slSelf) ?>?clear=1">Clear the filter</a><?php endif; ?>
         </p>
 
@@ -205,7 +215,7 @@ $slOption = static fn(string $v, string $text, string $now): string => '<option 
                   </tr>
                 <?php endforeach; ?>
               </tbody>
-            </table>
+            </table><?= list_page_end() ?>
           </div></div>
         <?php endif; ?>
       </div>
@@ -255,11 +265,14 @@ $slOption = static fn(string $v, string $text, string $now): string => '<option 
       if (out) out.addEventListener('click', function (e) {
         if (!table || !table.search()) return;
         e.preventDefault();
-        var ids = table.rows({ search: 'applied' }).nodes().toArray().map(function (tr) { return tr.getAttribute('data-id'); }), some = document.getElementById('slSome');
+        rindaFound(table.table().node(), function (tr) { return tr.getAttribute('data-id'); }, send);
+      });
+      function send(ids) {
+        var some = document.getElementById('slSome');
         if (!ids.length) { rindaToast('No student matches your search, so there is nothing to export.', 'bad'); return; }
         some.elements.ids.value = ids.join(',');
         some.submit();
-      });
+      }
     })();
   </script>
   <script src="../js/apps.js"></script>

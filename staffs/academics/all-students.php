@@ -103,14 +103,14 @@
                       <tbody>
                         <?php
                         try {
-                          // Prepare SQL statement to fetch student data
-                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, s.gender, c.class, s.class_id, s.`2ndClass_id` AS second_class_id 
-            FROM students s
-            INNER JOIN classes c ON s.class_id = c.id
-            WHERE s.status = 1";
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->execute();
-                          $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          require_once __DIR__ . '/../../includes/list-page.php';
+                          $students = list_page($pdo, [
+                            'select' => "s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, s.gender, c.class, s.class_id, s.`2ndClass_id` AS second_class_id",
+                            'from' => 'students s INNER JOIN classes c ON s.class_id = c.id WHERE s.status = 1',
+                            'order' => ['s.id ASC'],
+                            'cols' => [1 => 's.admission_no', 2 => list_name('s.firstName', 's.lastName'), 3 => 'c.class', 4 => 's.gender'],
+                            'class' => ['at' => 3],
+                          ]);
                         } catch (PDOException $e) {
                           // Handle database error
                           error_log($e->getMessage());
@@ -157,7 +157,7 @@
                         <?php endforeach; ?>
 
                       </tbody>
-                    </table>
+                    </table><?= list_page_end() ?>
                   </div>
                 </div>
               </div> <!-- simple table -->

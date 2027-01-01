@@ -119,9 +119,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
 
 $students = [];
 try {
-    $students = $pdo->query("SELECT s.id, s.admission_no, s.firstName, s.lastName, s.phoneNumber, s.status, c.class
-        FROM students s LEFT JOIN classes c ON c.id = s.class_id
-        ORDER BY s.firstName, s.lastName")->fetchAll(PDO::FETCH_ASSOC);
+    require_once __DIR__ . '/../../includes/list-page.php';
+    $students = list_page($pdo, [
+        'select' => 's.id, s.admission_no, s.firstName, s.lastName, s.phoneNumber, s.status, c.class',
+        'from' => 'students s LEFT JOIN classes c ON c.id = s.class_id',
+        'order' => ['s.firstName ASC', 's.lastName ASC', 's.id ASC'],
+        'per' => 25,
+        'url' => [],
+        'cols' => [1 => 's.admission_no', 2 => list_name('s.firstName', 's.lastName'), 3 => 'c.class', 4 => 's.phoneNumber', 5 => "CASE WHEN s.status = 1 THEN 'Active' ELSE 'Disabled' END"],
+        'class' => ['at' => 3],
+    ]);
 } catch (PDOException $e) {
     error_log('delete-student list: ' . $e->getMessage());
     $flash = ['type' => 'danger', 'message' => 'Could not load students.'];
@@ -175,7 +182,7 @@ rinda_ui_menu();
                   </tr>
                 <?php endforeach; ?>
               </tbody>
-            </table>
+            </table><?= list_page_end() ?>
           </div>
         </div>
       </div>

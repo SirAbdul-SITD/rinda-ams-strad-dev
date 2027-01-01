@@ -80,8 +80,8 @@ if (!function_exists('student_list_filter')) {
                    AND (b.assigned = ? OR b.id IN (SELECT t.subject_id FROM assigned_subjects t WHERE t.teacher_id = ?)))))', [$userId, $userId, $userId]];
     }
 
-    /** The pupils a list shows, each with 'state': active, disabled or left. */
-    function student_list_rows(PDO $pdo, string $list, int $userId, array $f): array
+    /** WHERE for the pupils a list shows with this filter: [sql, values]. */
+    function student_list_where(PDO $pdo, string $list, int $userId, array $f): array
     {
         [$where, $args] = student_list_scope($list, $userId);
         if ($f['class'] === 'none') {
@@ -97,24 +97,48 @@ if (!function_exists('student_list_filter')) {
             $args[] = $f['gender'];
         }
         if ($f['status'] !== 'all') {
-            $where .= $f['status'] === 'active' ? ' AND s.status = 1' : ' AND COALESCE(s.status, 0) <> 1';
+            $where .= $f['status'] === 'active' ? ' AND s.status = 1' : ' AND COALESCE(s.status, 0) <> 1 AND s.id ' . ($f['status'] === 'left' ? '' : 'NOT ') . 'IN (' . implode(',', array_keys(student_left_ids($pdo)) ?: [0]) . ')';
         }
+        return [$where, $args];
+    }
+
+    /** One pupil with 'state': active, disabled or left. */
+    function student_list_state(PDO $pdo, array $r): array
+    {
+        static $left = null;
+        $left = $left ?? student_left_ids($pdo);
+        return $r + ['state' => (int) $r['status'] === 1 ? 'active' : (isset($left[(int) $r['id']]) ? 'left' : 'disabled')];
+    }
+
+    /** The pupils a list shows, each with 'state', for list_page(). */
+    function student_list_spec(PDO $pdo, string $list, int $userId, array $f): array
+    {
+        [$where, $args] = student_list_where($pdo, $list, $userId, $f);
+        $left = implode(',', array_keys(student_left_ids($pdo)) ?: [0]);
+        $name = "TRIM(CONCAT(COALESCE(s.firstName, ''), ' ', COALESCE(s.lastName, '')))";
+        return [
+            'select' => 's.id, s.admission_no, s.firstName, s.lastName, s.gender, s.religion, s.address, s.status, s.class_id, TRIM(c.class) AS class, TRIM(c2.class) AS second_class',
+            'from' => 'students s LEFT JOIN classes c ON c.id = s.class_id LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id` WHERE ' . $where,
+            'args' => $args,
+            'order' => $list === 'mine' ? ['c.section_id + 0 ASC', 'c.class ASC', 's.firstName ASC', 's.lastName ASC', 's.id ASC'] : ['s.id ASC'],
+            'cols' => [1 => 's.admission_no', 2 => ['sort' => $name, 'find' => "CONCAT($name, CASE WHEN s.status = 1 THEN '' WHEN s.id IN ($left) THEN ' Left' ELSE ' Disabled' END)"],
+                3 => ['sort' => 'c.class', 'find' => "CONCAT(COALESCE(c.class, 'No class'), COALESCE(CONCAT(' Also ', c2.class), ''))"], 4 => 's.gender', 5 => 's.religion', 6 => 's.address'],
+            'url' => $f,
+            'ids' => 's.id',
+            'map' => static fn(array $r): array => student_list_state($pdo, $r),
+        ];
+    }
+
+    /** All the pupils a list shows, each with 'state'. */
+    function student_list_rows(PDO $pdo, string $list, int $userId, array $f): array
+    {
+        [$where, $args] = student_list_where($pdo, $list, $userId, $f);
         $st = $pdo->prepare("SELECT s.id, s.admission_no, s.firstName, s.lastName, s.gender, s.religion, s.address, s.status, s.class_id,
                 TRIM(c.class) AS class, TRIM(c2.class) AS second_class
             FROM students s LEFT JOIN classes c ON c.id = s.class_id LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id`
             WHERE $where ORDER BY " . ($list === 'mine' ? 'c.section_id + 0, c.class, s.firstName, s.lastName, s.id' : 's.id'));
         $st->execute($args);
-        $rows = $st->fetchAll(PDO::FETCH_ASSOC);
-        $left = null;
-        foreach ($rows as $k => $r) {
-            if ((int) $r['status'] === 1) {
-                $rows[$k]['state'] = 'active';
-                continue;
-            }
-            $left = $left ?? student_left_ids($pdo);
-            $rows[$k]['state'] = isset($left[(int) $r['id']]) ? 'left' : 'disabled';
-        }
-        return $f['status'] === 'all' ? $rows : array_values(array_filter($rows, static fn($r) => $r['state'] === $f['status']));
+        return array_map(static fn(array $r): array => student_list_state($pdo, $r), $st->fetchAll(PDO::FETCH_ASSOC));
     }
 
     /** "JSS 2, Female, Disabled": the filter in words, or '' when nothing is chosen. */

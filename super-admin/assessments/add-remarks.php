@@ -66,21 +66,21 @@ require_once __DIR__ . '/../../includes/mark-limit.php';
                       <tbody>
                         <?php
                         try {
-                          // Prepare SQL statement to fetch student data
-                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name,
-              CONCAT_WS(' / ', c1.class, IF(c2.id <> c1.id, c2.class, NULL)) AS class,
-              (SELECT GROUP_CONCAT(DISTINCT TRIM(CONCAT(TRIM(u.first_name), ' ', TRIM(u.last_name))) ORDER BY u.first_name SEPARATOR ', ')
+                          require_once __DIR__ . '/../../includes/list-page.php';
+                          $teacher = "(SELECT GROUP_CONCAT(DISTINCT TRIM(CONCAT(TRIM(u.first_name), ' ', TRIM(u.last_name))) ORDER BY u.first_name SEPARATOR ', ')
                  FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id
-                WHERE a.class_id IN (s.class_id, s.`2ndClass_id`)) AS teacher_name
-            FROM students s
-            INNER JOIN classes c1 ON c1.id = s.class_id
-            LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id`
-            WHERE s.status = 1
-            ORDER BY s.admission_no";
-                          $stmt = $pdo->prepare($sql);
-                          // $stmt->bindParam(':user', $user_id);
-                          $stmt->execute();
-                          $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                WHERE a.class_id IN (s.class_id, s.`2ndClass_id`))";
+                          $class = "CONCAT_WS(' / ', c1.class, IF(c2.id <> c1.id, c2.class, NULL))";
+                          $from = 'students s INNER JOIN classes c1 ON c1.id = s.class_id LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id` WHERE s.status = 1';
+                          $done = 'EXISTS (SELECT 1 FROM result_info r WHERE r.student_id = s.id AND r.session = ' . $pdo->quote((string) $session) . ' AND r.term = ' . $pdo->quote((string) $term) . ')';
+                          $students = list_page($pdo, [
+                            'select' => "s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, $class AS class, $teacher AS teacher_name",
+                            'from' => $from,
+                            'order' => ['s.admission_no ASC', 's.id ASC'],
+                            'cols' => [1 => 's.admission_no', 2 => list_name('s.firstName', 's.lastName'), 3 => $class, 4 => "COALESCE($teacher, 'No teacher')", 5 => "CASE WHEN $done THEN 'Done' ELSE 'Not yet' END"],
+                            'class' => ['at' => 3, 'where' => 'TRIM(c1.class) = ? OR TRIM(c2.class) = ?',
+                              'names' => $pdo->query("SELECT TRIM(c1.class) FROM $from UNION SELECT TRIM(c2.class) FROM $from AND c2.class IS NOT NULL")->fetchAll(PDO::FETCH_COLUMN)],
+                          ]);
                           // Report card details saved this term, as counted on the dashboard.
                           $stmt = $pdo->prepare('SELECT student_id, 1 FROM result_info WHERE session = ? AND term = ?');
                           $stmt->execute([$session, $term]);
@@ -119,7 +119,7 @@ require_once __DIR__ . '/../../includes/mark-limit.php';
                         <?php endforeach; ?>
 
                       </tbody>
-                    </table>
+                    </table><?= list_page_end() ?>
                   </div>
                 </div>
               </div> <!-- simple table -->

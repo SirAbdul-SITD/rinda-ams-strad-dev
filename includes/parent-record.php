@@ -58,22 +58,17 @@ if (!function_exists('parent_register')) {
     {
         return <<<'HTML'
 <script>
-    (function () {
-      var table = $('#dataTable-1').DataTable(), form = document.getElementById('slipForm'), count = document.getElementById('slipCount');
-      if (!form) { return; }
-      function ticked() { return $(table.rows().nodes()).find('.parent-tick:checked').map(function () { return this.value; }).get(); }
-      function show() { var n = ticked().length; count.textContent = n ? ' (' + n + ')' : ''; }
-      $('#dataTable-1').on('change', '.parent-tick', function () {
-        if (this.value === '0') { $(table.rows({ search: 'applied' }).nodes()).find('.parent-tick').prop('checked', this.checked); }
-        show();
-      });
+    $(function () {
+      var table = document.getElementById('dataTable-1'), form = document.getElementById('slipForm'), count = document.getElementById('slipCount');
+      if (!form || !table) { return; }
+      var ticks = rindaTicks(table, '.parent-tick', function (ids) { count.textContent = ids.length ? ' (' + ids.length + ')' : ''; });
+      $(table).on('change', 'thead .parent-tick', function () { ticks.all(this.checked); });
       $(form).on('submit', function (e) {
-        var ids = ticked();
+        var ids = ticks.ids();
         if (!ids.length) { e.preventDefault(); location.href = 'parent-slips.php'; return; }
         form.ids.value = ids.join(',');
       });
-      show();
-    })();
+    });
   </script>
 HTML;
     }

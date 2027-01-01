@@ -87,16 +87,15 @@
                 <div class="card shadow">
                   <div class="card-body">
                     <?php
-                    $query = "SELECT s.*, c.class, CONCAT(u.first_name, ' ', u.last_name) AS teacher_name 
-                    FROM subjects s 
-                    INNER JOIN classes c ON s.class_id = c.id 
-                    LEFT JOIN staffs u ON s.assigned = u.id 
-                    WHERE s.status = 1 AND c.status = 1
-                    ORDER BY c.section_id + 0, c.class, s.subject";
-
-                    $stmt = $pdo->prepare($query);
-                    $stmt->execute();
-                    $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                    require_once __DIR__ . '/../../includes/list-page.php';
+                    $teacher = "(SELECT CONCAT(u.first_name, ' ', u.last_name) FROM staffs u WHERE u.id = s.assigned)";
+                    $subjects = list_page($pdo, [
+                      'select' => "s.*, c.class, $teacher AS teacher_name",
+                      'from' => 'subjects s INNER JOIN classes c ON s.class_id = c.id WHERE s.status = 1 AND c.status = 1',
+                      'order' => ['c.section_id + 0 ASC', 'c.class ASC', 's.subject ASC', 's.id ASC'],
+                      'cols' => [1 => 's.subject', 2 => 'c.class', 3 => "COALESCE($teacher, 'No teacher')"],
+                      'class' => ['at' => 2],
+                    ]);
 
 
                     if (count($subjects) === 0) {
@@ -144,7 +143,7 @@
                             </tr>
                           <?php endforeach ?>
                         </tbody>
-                      </table>
+                      </table><?= list_page_end() ?>
                     <?php } ?>
                   </div>
 

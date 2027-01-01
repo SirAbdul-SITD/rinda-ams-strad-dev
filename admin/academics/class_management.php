@@ -95,29 +95,15 @@
                       </thead>
                       <tbody>
                         <?php
+                        require_once __DIR__ . '/../../includes/list-page.php';
                         try {
-                          if (isset($_POST['id'])) {
-                            $sent_student_id = (int) $_POST['id'];
-
-                            $sql = "SELECT s.*, c.class
-                              FROM students s
-                              LEFT JOIN classes c ON s.class_id = c.id
-                              WHERE s.status = 1 AND s.id = :id";
-
-                            $stmt = $pdo->prepare($sql);
-                            $stmt->bindParam(':id', $sent_student_id, PDO::PARAM_INT);
-                            $stmt->execute();
-                            $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                          } else {
-                            $sql = "SELECT s.*, c.class
-                              FROM students s
-                              LEFT JOIN classes c ON s.class_id = c.id
-                              WHERE s.status = 1";
-
-                            $stmt = $pdo->prepare($sql);
-                            $stmt->execute();
-                            $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                          }
+                          $students = list_page($pdo, [
+                            'select' => 's.*, c.class',
+                            'from' => 'students s LEFT JOIN classes c ON c.id = s.class_id LEFT JOIN classes c2 ON c2.id = s.`2ndClass_id`
+                              WHERE s.status = 1' . (isset($_POST['id']) ? ' AND s.id = ' . (int) $_POST['id'] : ''),
+                            'order' => ['s.id ASC'],
+                            'cols' => [1 => 's.admission_no', 2 => list_name('s.firstName', 's.lastName'), 3 => 'c.class', 5 => 'c2.class'],
+                          ]);
                         } catch (PDOException $e) {
                           error_log($e->getMessage());
                           die();
@@ -209,7 +195,7 @@
                           </tr>
                         <?php endforeach; ?>
                       </tbody>
-                    </table>
+                    </table><?= list_page_end() ?>
                   </div>
                 </div>
               </div> <!-- simple table -->

@@ -75,18 +75,16 @@ if ($filterClassId > 0) {
                       <tbody>
                         <?php
                         try {
-                          // Prepare SQL statement to fetch student data
-                          $sql = "SELECT s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, c.id AS class_id,
-              (SELECT GROUP_CONCAT(DISTINCT TRIM(CONCAT(TRIM(u.first_name), ' ', TRIM(u.last_name))) ORDER BY u.first_name SEPARATOR ', ') FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id WHERE a.class_id = c.id) AS teacher_name
-            FROM students s INNER JOIN classes c ON s.class_id = c.id OR s.`2ndClass_id` = c.id
-            WHERE s.status = 1" . ($filterClassId ? " AND c.id = :cid" : "") . "
-            ORDER BY c.class, s.firstName, s.lastName";
-                          $stmt = $pdo->prepare($sql);
-                          if ($filterClassId) {
-                            $stmt->bindValue(':cid', $filterClassId, PDO::PARAM_INT);
-                          }
-                          $stmt->execute();
-                          $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          require_once __DIR__ . '/../../includes/list-page.php';
+                          $teacher = "(SELECT GROUP_CONCAT(DISTINCT TRIM(CONCAT(TRIM(u.first_name), ' ', TRIM(u.last_name))) ORDER BY u.first_name SEPARATOR ', ') FROM assigned_classes a INNER JOIN staffs u ON u.id = a.teacher_id WHERE a.class_id = c.id)";
+                          $students = list_page($pdo, [
+                            'select' => "s.admission_no, s.id, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, c.id AS class_id, $teacher AS teacher_name",
+                            'from' => 'students s INNER JOIN classes c ON s.class_id = c.id OR s.`2ndClass_id` = c.id WHERE s.status = 1' . ($filterClassId ? ' AND c.id = ' . $filterClassId : ''),
+                            'order' => ['c.class ASC', 's.firstName ASC', 's.lastName ASC', 's.id ASC', 'c.id ASC'],
+                            'cols' => [1 => 's.admission_no', 2 => list_name('s.firstName', 's.lastName'), 3 => 'c.class', 4 => "COALESCE($teacher, 'No teacher')"],
+                            'class' => ['at' => 3],
+                            'url' => $filterClassId ? ['class_id' => $filterClassId] : [],
+                          ]);
                         } catch (PDOException $e) {
                           // Handle database error
                           error_log($e->getMessage());
@@ -118,7 +116,7 @@ if ($filterClassId > 0) {
                         <?php endforeach; ?>
 
                       </tbody>
-                    </table>
+                    </table><?= list_page_end() ?>
                   </div>
                 </div>
               </div> <!-- simple table -->

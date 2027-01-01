@@ -327,6 +327,7 @@ if (!function_exists('mark_max')) {
         stateSaveParams: function (_, d) { d.cls = new URLSearchParams(location.search).get('class_id') || ''; },
         stateLoadParams: function (_, d) { var c = new URLSearchParams(location.search).get('class_id'); if (c && c !== d.cls) return false; }
       });
+      if (list.page.info().serverSide) return; // a long list: ui/rinda.js has its "All classes"
       var col = list.column(LIST_CLASS_COL), was = col.search(), names = {}, box = document.createElement('div'), pick, found = false;
       // A pupil in two classes reads "Basic 4 / Islamiyya 2".
       function rx(v) { return '(^|/)\\s*' + $.fn.dataTable.util.escapeRegex(v) + '\\s*(/|$)'; }
