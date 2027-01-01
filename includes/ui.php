@@ -531,7 +531,7 @@ if (!function_exists('rinda_ui_head')) {
             foreach ($nav['tabs'] as $t) {
                 $on = !$any && ui_is_active($t) > 0;
                 $any = $any || $on;
-                echo '  <a class="tabbar-item' . ($on ? ' active' : '') . '" href="' . ui_e($p . $t['href']) . '"' . ($on ? ' aria-current="page"' : '') . '>'
+                echo '  <a class="tabbar-item' . ($on ? ' active' : '') . '" href="' . ui_e($p . $t['href']) . '"' . ($on ? ' aria-current="page"' : '') . (preg_match('/message/', $t['href']) ? '' : ' data-early') . '>' // opening messages marks them read: never early
                     . '<span class="tabbar-ico"><i class="fe fe-' . ui_e($t['icon']) . '" aria-hidden="true"></i>' . ui_count_html($t['badge'] ?? null) . '</span><span>' . ui_e($t['label']) . "</span></a>\n";
             }
             echo '  <button type="button" class="tabbar-item' . ($any ? '' : ' active') . '" data-menu-toggle aria-controls="leftSidebar"><span class="tabbar-ico"><i class="fe fe-menu" aria-hidden="true"></i></span><span>Menu</span></button>' . "\n</nav>\n";

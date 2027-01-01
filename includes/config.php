@@ -87,6 +87,10 @@ error_reporting(E_ALL);
 // Safe session cookies (HttpOnly, SameSite, Secure on HTTPS, strict mode).
 require_once __DIR__ . '/session.php';
 secure_session_settings();
+if (($_SERVER['HTTP_X_RINDA_EARLY'] ?? '') === '1' && PHP_SAPI !== 'cli') { // loaded just before a tap on the bottom bar
+    require_once __DIR__ . '/early-page.php';
+    early_page_start();
+}
 
 /*
  * Browser safety headers for every page that loads this file:

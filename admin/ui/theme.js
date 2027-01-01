@@ -54,7 +54,11 @@ function rindaGlide() {
   var x = document.querySelector(".main-content .chips [aria-current], .main-content .chips .active, .main-content .nav-tabs .active");
   if (x && x.getClientRects().length) x.style.viewTransitionName = "chosen";
 }
-window.addEventListener("pageswap", function (e) { if (e.viewTransition) rindaGlide(); });
+window.addEventListener("pageswap", function (e) {
+  if (!e.viewTransition) return;
+  rindaGlide();
+  e.viewTransition.ready.catch(function () {}); e.viewTransition.finished.catch(function () {});   /* the next page may have none */
+});
 window.addEventListener("pagereveal", function (e) {
   var t = e.viewTransition, a = window.navigation && navigation.activation, way = "";
   try {
