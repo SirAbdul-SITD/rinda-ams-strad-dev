@@ -136,11 +136,16 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
                       </thead>
                       <tbody>
                         <?php
+                        require_once __DIR__ . '/../../includes/list-page.php';
                         try {
-                          $sql = "SELECT * FROM parents WHERE " . $shows[$show][1] . " ORDER BY id DESC";
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->execute();
-                          $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          $parents = list_page($pdo, [
+                            'select' => 'p.*',
+                            'from' => 'parents p WHERE ' . $shows[$show][1],
+                            'order' => ['p.id DESC'],
+                            'num' => 1,
+                            'cols' => [2 => list_name('p.firstName', 'p.lastName'), 3 => 'p.occupation', 4 => 'p.email', 5 => 'p.phoneNumber'],
+                            'ids' => ['p.id', 'COALESCE(p.status, 1) = 1'], // an inactive parent has no tick box
+                          ]);
                         } catch (PDOException $e) {
                           echo 'Error: ' . e($e->getMessage());
                           die();
@@ -178,7 +183,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
                           </tr>
                         <?php endforeach; ?>
                       </tbody>
-                    </table>
+                    </table><?= list_page_end() ?>
                   </div>
                 </div>
               </div>

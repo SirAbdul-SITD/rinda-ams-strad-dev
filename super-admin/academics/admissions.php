@@ -115,22 +115,14 @@
                       <tbody>
                         <?php
                         try {
-                          // Prepare SQL statement to fetch student data
-                          $sql = "SELECT s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, ic.class AS admitted_class, s.session,
-                CASE 
-                    WHEN s.term = 1 THEN 'First Term'
-                    WHEN s.term = 2 THEN 'Second Term'
-                    WHEN s.term = 3 THEN 'Third Term'
-                    ELSE ''
-                END AS term,
-                s.join_date 
-            FROM students s
-            LEFT JOIN classes c ON s.class_id = c.id
-            LEFT JOIN classes ic ON s.init_class_id = ic.id
-            ORDER BY s.id DESC";
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->execute();
-                          $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          require_once __DIR__ . '/../../includes/list-page.php';
+                          $term = "CASE s.term WHEN 1 THEN 'First Term' WHEN 2 THEN 'Second Term' WHEN 3 THEN 'Third Term' ELSE '' END";
+                          $students = list_page($pdo, [
+                            'select' => "s.admission_no, CONCAT(s.firstName, ' ', s.lastName) AS full_name, c.class, ic.class AS admitted_class, s.session, $term AS term, s.join_date",
+                            'from' => 'students s LEFT JOIN classes c ON s.class_id = c.id LEFT JOIN classes ic ON s.init_class_id = ic.id',
+                            'order' => ['s.id DESC'],
+                            'cols' => [1 => 's.admission_no', 2 => list_name('s.firstName', 's.lastName'), 3 => 'ic.class', 4 => 'c.class', 5 => $term, 6 => 's.session', 7 => 's.join_date'],
+                          ]);
                         } catch (PDOException $e) {
                           // Handle database error
                           error_log($e->getMessage());
@@ -168,7 +160,7 @@
                         <?php endforeach; ?>
 
                       </tbody>
-                    </table>
+                    </table><?= list_page_end() ?>
                   </div>
                 </div>
               </div> <!-- simple table -->

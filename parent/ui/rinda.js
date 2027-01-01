@@ -313,7 +313,8 @@
     if (all0.sEmptyTable === "No data available in table") all0.sEmptyTable = "Nothing here yet";
     if (all0.sZeroRecords === "No matching records found") all0.sZeroRecords = "Nothing matches your search";
     if (!s.aoData.length) all(".dataTables_empty", s.nTable).forEach(function (x) { if (x.textContent === "No data available in table") x.textContent = "Nothing here yet"; });
-    if (s.oFeatures.bServerSide || s.rindaTuned) return;
+    if (s.rindaTuned) return;
+    if (s.oFeatures.bServerSide) { if (s.nTable.hasAttribute("data-list")) { s.rindaTuned = true; farList(s); } return; }
     s.rindaTuned = true;
     s.aoColumns.forEach(function (c) {
       if (c.nTh && /^(#|s\/?n|s\.n\.?|sn|actions?|options?)$/i.test(label(c.nTh))) c.bSearchable = false;
@@ -325,6 +326,87 @@
     else if (s.aoData.length) { s.oApi._fnColumnTypes(s); if (s.aaSorting.some(function (o, i) { var c = s.aoColumns[o[0]]; return c && c.sType !== old[i] && /^rinda-/.test(c.sType); })) api.draw(false); }
     classPick(s, api);
   }
+  /* A list whose next rows come from the server (includes/list-page.php). The server searches as the other lists do.
+     Page, search, order, class and ticks are kept with this visit of the page, so that Back comes to the same place. */
+  function listKept(table, put) {
+    var all = history.state && history.state.lists || {}, key = (table.id || "list") + location.search;
+    if (!put) return all[key] || {};
+    all[key] = Object.assign({}, all[key], put);
+    try { history.replaceState(Object.assign({}, history.state, { lists: all }), ""); } catch (e) { }
+  }
+  function farAsk(s, more) {
+    return $.ajax({ url: s.ajax, dataType: "json", cache: false, data: Object.assign({ search: { value: plain(s.oPreviousSearch.sSearch) }, list_class: s.rindaClass ? s.rindaClass.name : "" }, more) });
+  }
+  function farFailed(x) {
+    if (x && x.status === 200) { location.reload(); return; }   /* signed out meanwhile: the sign-in page came */
+    toast(navigator.onLine === false ? "No internet connection. The list was not changed." : "The list could not be loaded. Please try again.", "bad");
+  }
+  function farList(s) {
+    var t = s.nTable, api = new DT.Api(s), info = JSON.parse(t.getAttribute("data-list")) || {}, own = s.oFeatures.bStateSave, was = own ? s.oLoadedState || {} : listKept(t);
+    s.searchDelay = s.searchDelay || 350;
+    $(t).on("preXhr.dt", function (e, x, d) {
+      d.list_class = s.rindaClass ? s.rindaClass.name : "";
+      d.search = { value: plain(s.oPreviousSearch.sSearch) };
+      delete d.columns;   /* long, and not needed */
+    }).on("xhr.dt", function (e, x, json, xhr) {
+      if (!json || json.failed) { t.classList.remove("is-fetching"); if (!xhr || xhr.statusText !== "abort") farFailed(xhr); return true; }
+      if (json.rows === undefined) return;
+      var box = make("table");
+      box.innerHTML = "<tbody>" + json.rows + "</tbody>";
+      json.data = Array.prototype.map.call(box.rows, function (tr) { var d = Array.prototype.map.call(tr.cells, function (c) { return c.innerHTML; }); d.tr = tr; return d; });
+    }).on("processing.dt", function (e, x, on) { t.classList.toggle("is-fetching", on); });   /* pale, and only after 300 ms, so that nothing blinks */
+    s.aoRowCreatedCallback.push({ sName: "rinda", fn: function (tr, d) {
+      if (!d.tr) return;
+      var same = function (from, to) { Array.prototype.forEach.call(from.attributes, function (a) { to.setAttribute(a.name, a.value); }); };
+      same(d.tr, tr);
+      Array.prototype.forEach.call(d.tr.cells, function (c, i) { same(c, tr.cells[i]); });
+    } });
+    if (was.rindaClass) s.rindaClass = { at: 0, name: was.rindaClass };
+    classPick(s, api, info.classes || []);
+    if (s.rindaClass && !t.closest(".dataTables_wrapper").querySelector(".class-pick")) s.rindaClass = null;
+    if (own) $(t).on("stateSaveParams.dt", function (e, x, d) { d.rindaClass = s.rindaClass ? s.rindaClass.name : ""; });
+    else {
+      if (was.search) { api.search(was.search); all(".dataTables_filter input", t.closest(".dataTables_wrapper")).forEach(function (i) { i.value = was.search; }); }
+      if (was.order) api.order(was.order);
+      if (was.length) api.page.len(was.length);
+      $(t).on("draw.dt", function () {
+        listKept(t, { start: s._iDisplayStart, length: s._iDisplayLength, search: s.oPreviousSearch.sSearch, order: api.order().map(function (o) { return [o[0], o[1]]; }), rindaClass: s.rindaClass ? s.rindaClass.name : "" });
+      });
+    }
+    /* the rows in the page are the first ones in the usual order; anything else is fetched */
+    var start = was.start, per = +t.getAttribute("data-page-length"), num = s.aoColumns.findIndex(function (c) { return c.nTh && INDEX.test(label(c.nTh)); }), o = api.order();
+    if (start || s.oPreviousSearch.sSearch || s.rindaClass || s._iDisplayLength !== per || o.length && !(o.length === 1 && o[0][0] === num && o[0][1] === "asc")) {
+      s._iDisplayStart = start || 0;
+      api.draw(false);
+    }
+  }
+  /* The ids of all rows that the search finds, on every page of the list. of(tr) gives the id of a row that is here. */
+  window.rindaFound = function (table, of, then, sorry) {
+    var s = $(table).DataTable().settings()[0];
+    if (!s.oFeatures.bServerSide) { then(new DT.Api(s).rows({ search: "applied" }).nodes().toArray().map(of).filter(Boolean)); return; }
+    farAsk(s, { list_ids: 1 }).done(function (r) { then(r.ids.map(String)); }).fail(function (x) { farFailed(x); if (sorry) sorry(); });
+  };
+  /* Ticks in a list that count on every page of it: var t = rindaTicks(table, ".pick", function (ids) {..}); t.ids(), t.clear(), t.all(on) for all that the search finds. */
+  window.rindaTicks = function (table, what, tell) {
+    var on = listKept(table).ticks || {}, s = $(table).DataTable().settings()[0], api = new DT.Api(s), far = s.oFeatures.bServerSide;
+    function ids() { return Object.keys(on); }
+    function show(quiet) {
+      $(far ? table : api.rows().nodes()).find(what).each(function () { if (this.value !== "0") this.checked = !!on[this.value]; });
+      listKept(table, { ticks: on });
+      if (quiet !== true) tell(ids());
+    }
+    function put(list, yes) { list.forEach(function (id) { if (yes) on[id] = 1; else delete on[id]; }); show(); }
+    $(table).on("change", "tbody " + what, function () { put([this.value], this.checked); }).on("draw.dt", function () { show(true); });
+    window.addEventListener("pageshow", function () { show(); });
+    show();
+    return {
+      ids: ids,
+      clear: function () { on = {}; show(); },
+      all: function (yes) {
+        rindaFound(table, function (tr) { var b = tr.querySelector(what); return b && b.value; }, function (list) { put(list, yes); }, show);
+      }
+    };
+  };
   /* "All classes" beside the search box, when a long list has a column "Class" and the page offers no choice
      of class itself. A page can leave it out with data-class-pick="no" on the table. */
   function classRank(t) {
@@ -332,13 +414,14 @@
     while (i < k.length && !k[i].test(t)) i++;
     return i;
   }
-  function classPick(s, api) {
+  function classPick(s, api, given) {
     var at = -1, table = s.nTable, box = table.closest(".dataTables_wrapper"), found = {}, n = 0;
     s.aoColumns.forEach(function (c, i) { if (at < 0 && c.nTh && c.bVisible && /^class$/i.test(label(c.nTh))) at = i; });
     box = box && box.querySelector(".dataTables_filter");
-    if (at < 0 || !box || box.querySelector("select") || s.aoData.length < 20 || table.getAttribute("data-class-pick") === "no") return;
+    if (at < 0 || !box || box.querySelector("select") || (given ? s.fnRecordsTotal() : s.aoData.length) < 20 || table.getAttribute("data-class-pick") === "no") return;
     if (all(".main-content select").some(function (x) { return !x.closest("table, .modal") && (!x.form || /^get$/i.test(x.form.getAttribute("method") || "") || !x.required && x.form.method !== "post") && /class/i.test(x.name + " " + x.id); })) return;
-    s.aoData.forEach(function (r, i) { var t = r ? cellText(api.cell(i, at).data()) : ""; if (t && !noValue(t) && !Object.prototype.hasOwnProperty.call(found, t)) { found[t] = 1; n++; } });
+    if (given) given.forEach(function (t) { t = cellText(t); if (t && !found[t]) { found[t] = 1; n++; } });
+    else s.aoData.forEach(function (r, i) { var t = r ? cellText(api.cell(i, at).data()) : ""; if (t && !noValue(t) && !Object.prototype.hasOwnProperty.call(found, t)) { found[t] = 1; n++; } });
     var names = Object.keys(found);
     if (n < 2 || n > 60 || names.some(function (t) { return t.length > 40; })) return;
     names.sort(function (a, b) { return classRank(a) - classRank(b) || a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }); });
@@ -347,6 +430,7 @@
     pick.add(new Option("All classes", ""));
     names.forEach(function (t) { pick.add(new Option(t, t)); });
     pick.addEventListener("change", function () { s.rindaClass = pick.value === "" ? null : { at: at, name: pick.value }; api.draw(); });
+    if (s.rindaClass && found[s.rindaClass.name]) pick.value = s.rindaClass.name;
     box.classList.add("has-pick"); box.insertBefore(pick, box.firstChild);
   }
   if (DT) {

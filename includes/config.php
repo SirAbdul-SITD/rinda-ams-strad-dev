@@ -11,6 +11,11 @@ if (basename($_SERVER['PHP_SELF'] ?? '') === 'config.php') {
     exit('Forbidden');
 }
 
+// A list asks for its next page (includes/list-page.php): nothing of the page itself is sent.
+if (isset($_GET['list_rows']) || isset($_GET['list_ids'])) {
+    ob_start();
+}
+
 /**
  * Load .env file and return values as associative array.
  */

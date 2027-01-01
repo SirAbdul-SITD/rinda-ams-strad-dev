@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once '../settings.php';
 require_once __DIR__ . '/../../includes/fee-totals.php';
 require_once __DIR__ . '/../../includes/invoice-cancel.php';
+require_once __DIR__ . '/../../includes/invoice-list.php';
 $activePage = 'invoices';
 
 
@@ -12,7 +13,12 @@ function e($v): string
   return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 }
 
-$termNames = [1 => 'First Term', 2 => 'Second Term', 3 => 'Third Term'];
+$termNames = invoice_list_terms();
+
+// The list asks for its next page, a search or another order: these values are in the address, and the filter that is kept is not touched.
+if (list_page_asked()) {
+  invoice_list_send($pdo);
+}
 
 /**
  * Ensure we have sessions list.
@@ -87,84 +93,25 @@ $showCancelled = ($_GET['show'] ?? '') === 'cancelled';
 // --------------------------
 // Fetch invoices
 // --------------------------
-$params = [':session' => $selectedSession];
-
-$sql = "
-  SELECT
-    s.id,
-    CONCAT(s.firstName, ' ', s.lastName) AS full_name,
-    s.status AS student_status,
-    c.class,
-    i.id AS invoice_id,
-    i.invoice_ref,
-    i.type,
-    i.amount,
-    i.paid_amount,
-    i.validity,
-    i.session,
-    i.term,
-    i.status,
-    COALESCE(ps.parent_id, NULL) AS parent_id
-  FROM students s
-  INNER JOIN fees_invoices i ON i.student_id = s.id
-  LEFT JOIN classes c ON i.class_id = c.id
-  LEFT JOIN (
-    SELECT l.student_id, MIN(l.parent_id) AS parent_id
-    FROM parent_student l INNER JOIN parents p ON p.id = l.parent_id AND COALESCE(p.status, 1) = 1
-    WHERE l.status = 1
-    GROUP BY l.student_id
-  ) ps ON ps.student_id = s.id
-  WHERE " . fee_who_sql($who) . "
-    AND " . ($showCancelled ? fee_invoice_cancelled_sql() : fee_invoice_shown_sql($pdo)) . "
-    AND i.session = :session
-";
-
-if (in_array($selectedTerm, [1, 2, 3], true)) {
-  $sql .= " AND i.term = :term ";
-  $params[':term'] = $selectedTerm;
-}
-
-$sql .= " ORDER BY i.term ASC, full_name ASC ";
-
+// Only the first rows and the totals; the list asks for the rest when it is needed (includes/list-page.php).
+$listFor = ['session' => (string) $selectedSession, 'term' => $selectedTerm, 'who' => $who, 'cancelled' => $showCancelled];
+$invoices = [];
+$sums = ['count' => 0, 'amount' => 0.0, 'paid' => 0.0, 'settled' => 0, 'unsettled' => 0, 'owed' => 0.0];
 try {
-  $stmt = $pdo->prepare($sql);
-  $stmt->execute($params);
-  $invoices = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+  $invoices = invoice_list_rows($pdo, $listFor);
+  $sums = invoice_list_sums($pdo, $listFor);
 } catch (Throwable $e) {
   error_log("Invoices query error: " . $e->getMessage());
-  $invoices = [];
 }
 
 $cancels = $showCancelled ? invoice_cancel_history($pdo, array_column($invoices, 'invoice_id')) : []; // what each one was before
 
-// --------------------------
-// Summaries
-// --------------------------
-$totalInvoices = 0;
-$totalInvoicesPaid = 0;
-$totalInvoicesUnpaid = 0;
-$totalAmountPaid = 0.0;
-$totalAmount = 0.0;
-
 // Same rules as the Administration dashboard (includes/fee-totals.php).
-$totalAmountUnpaid = 0.0;
-foreach ($invoices as $k => $inv) {
-  $totalInvoices++;
-  $amt = (float) ($inv['amount'] ?? 0);
-  $paid = fee_invoice_paid($inv);
-  $invoices[$k]['paid_amount'] = $paid;
-  $invoices[$k]['owed'] = fee_invoice_owed($inv);
-
-  $totalAmount += $amt;
-  $totalAmountPaid += $paid;
-
-  if (fee_invoice_settled($inv)) {
-    $totalInvoicesPaid++;
-  } else {
-    $totalInvoicesUnpaid++;
-    $totalAmountUnpaid += $invoices[$k]['owed'];
-  }
-}
+$totalInvoicesPaid = $sums['settled'];
+$totalInvoicesUnpaid = $sums['unsettled'];
+$totalAmount = $sums['amount'];
+$totalAmountPaid = $sums['paid'];
+$totalAmountUnpaid = $sums['owed'];
 
 // School services are charged outside the invoices: shown under the totals, never mixed into them.
 require_once __DIR__ . '/../../includes/service-plans.php';
@@ -359,87 +306,12 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                     </tr>
                   </thead>
                   <tbody>
-                    <?php foreach ($invoices as $index => $inv): ?>
-                      <?php
-                      $amount = (float) $inv['amount'];
-                      $paid = (float) $inv['paid_amount'];
-                      $status = (string) $inv['status'];
-                      $outstanding = $inv['owed'];
-                      $termLabel = $termNames[(int) $inv['term']] ?? '';
-                      ?>
-                      <tr>
-                        <td><label class="tick-box"><input type="checkbox" class="inv-tick" value="<?= (int) $inv['invoice_id'] ?>" aria-label="<?= e('Tick ' . $inv['full_name'] . ', ' . $inv['type']) ?>"></label></td>
-                        <td><?= (int) $index + 1 ?></td>
-                        <td><?= e($inv['full_name'] ?? '') ?><?= fee_left_badge($inv['student_status']) ?></td>
-                        <td><?= e($inv['class'] ?? '') ?></td>
-                        <td><?= e($inv['type'] ?? '') ?></td>
-                        <td><?= e($termLabel) ?></td>
-                        <td>₦<?= number_format($amount, 2) ?></td>
-                        <td>₦<?= number_format($paid, 2) ?></td>
-                        <td>
-                          <?php if ($outstanding <= 0): ?>
-                            <span class="text-success">₦0.00</span>
-                          <?php else: ?>
-                            <span class="text-danger">₦<?= number_format($outstanding, 2) ?></span>
-                          <?php endif; ?>
-                        </td>
-                        <td>
-                          <?php
-                          if ($status === 'Paid')
-                            echo "<span class='text-success'>Paid in full</span>";
-                          elseif ($status === 'Paid (Discounted)')
-                            echo "<span class='text-success'>Paid (Discounted)</span>";
-                          elseif ($status === 'Unpaid')
-                            echo "<span class='text-danger'>Unpaid</span>";
-                          elseif ($outstanding <= 0)
-                            echo "<span class='text-success'>Paid in full</span>";
-                          else
-                            echo "<span class='text-warning'>" . e($status) . "</span>";
-                          ?>
-                        </td>
-                        <td>
-                          <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown"
-                            aria-haspopup="true" aria-expanded="false">
-                            <span class="text-muted sr-only">Action</span>
-                          </button>
-                          <div class="dropdown-menu dropdown-menu-right">
+                    <?php foreach ($invoices as $i => $inv): ?>
+                      <?= invoice_list_row($inv, $i + 1) ?>
 
-                            <form action="update-invoice-status.php" method="POST">
-                              <input type="hidden" name="invoice_id" value="<?= (int) $inv['invoice_id'] ?>">
-                              <button type="submit" class="dropdown-item">Payments &amp; discounts</button>
-                            </form>
-                            <a class="dropdown-item" href="family-payment.php?student=<?= (int) $inv['id'] ?>">Family payment</a>
-                            <?php if ($paid <= 0.004): ?>
-                              <a class="dropdown-item" href="cancel-invoice.php?id=<?= (int) $inv['invoice_id'] ?>">Cancel invoice</a>
-                            <?php endif; ?>
-                            <?php if ($paid > 0 || $status === 'Paid'): ?>
-                              <a class="dropdown-item" href="receipt.php?id=<?= (int) $inv['invoice_id'] ?>" target="_blank" rel="noopener">Print receipt</a>
-                            <?php endif; ?>
-
-                            <?php if (!empty($inv['parent_id'])): ?>
-                              <form action="invoice-reminder.php" method="POST">
-                                <input type="hidden" name="parent" value="<?= (int) $inv['parent_id'] ?>">
-                                <input type="hidden" name="student" value="<?= (int) $inv['id'] ?>">
-                                <button type="submit" class="dropdown-item">Send Reminder</button>
-                              </form>
-
-                              <form action="../academics/parent.php" method="POST">
-                                <input type="hidden" name="parent_id" value="<?= (int) $inv['parent_id'] ?>">
-                                <button type="submit" class="dropdown-item">Parent Profile</button>
-                              </form>
-                            <?php else: ?>
-                              <button class="dropdown-item disabled" title="Student not linked to any parent">Send
-                                Reminder</button>
-                              <button class="dropdown-item disabled" title="Student not linked to any parent">Parent
-                                Profile</button>
-                            <?php endif; ?>
-
-                          </div>
-                        </td>
-                      </tr>
                     <?php endforeach; ?>
                   </tbody>
-                </table>
+                </table><?= list_page_end() ?>
                 <form method="post" action="cancel-invoice.php" id="tickedBar" class="form-actions is-sticky" hidden>
                   <input type="hidden" name="ids" value="">
                   <div class="btn-row">
@@ -540,26 +412,22 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
     $('#dataTable-1').DataTable({
       autoWidth: true,
       order: [[1, 'asc']],
-      columnDefs: [{ orderable: false, searchable: false, targets: 0 }],
+      columnDefs: [{ orderable: false, searchable: false, targets: [0, 10] }],
       lengthMenu: [[16, 32, 64, -1], [16, 32, 64, "All"]]
     });
     $('#cancelledTable').DataTable({ order: [], autoWidth: true, lengthMenu: [[16, 32, 64, -1], [16, 32, 64, "All"]] });
 
-    // Ticked invoices, also the ones on other pages of the list.
-    (function () {
-      var bar = document.getElementById('tickedBar');
-      if (!bar) return;
-      var boxes = function () { return $('#dataTable-1').DataTable().$('.inv-tick:checked'); };
-      function show() {
-        var n = boxes().length;
-        bar.hidden = n === 0;
-        bar.querySelector('button[type=submit]').textContent = n === 1 ? 'Cancel 1 ticked invoice' : 'Cancel ' + n + ' ticked invoices';
-      }
-      $('#dataTable-1').on('change', '.inv-tick', show);
-      $('#tickedClear').on('click', function () { boxes().prop('checked', false); show(); });
-      bar.addEventListener('submit', function () { bar.elements.ids.value = boxes().map(function () { return this.value; }).get().join(','); });
-      window.addEventListener('pageshow', show);
-    })();
+    $(function () {
+      var bar = document.getElementById('tickedBar'), table = document.getElementById('dataTable-1');
+      if (!bar || !table) return;
+      // Ticks count on every page of the list (ui/rinda.js).
+      var ticks = rindaTicks(table, '.inv-tick', function (ids) {
+        bar.hidden = !ids.length;
+        bar.querySelector('button[type=submit]').textContent = ids.length === 1 ? 'Cancel 1 ticked invoice' : 'Cancel ' + ids.length + ' ticked invoices';
+      });
+      $('#tickedClear').on('click', ticks.clear);
+      bar.addEventListener('submit', function () { bar.elements.ids.value = ticks.ids().join(','); });
+    });
 
     // Accessibility: return focus to Filter button after modal close (kills Chrome aria warning)
     $('#filterModal').on('hidden.bs.modal', function () {

@@ -111,13 +111,15 @@
                         <?php
                         // Only show active/non-removed students if you want:
                         // WHERE s.status IN (0,1) (depending on your meaning). Keeping your original query logic.
-                        $sql = "SELECT s.*, c.class
-                          FROM students s
-                          LEFT JOIN classes c ON s.class_id = c.id";
-
-                        $stmt = $pdo->prepare($sql);
-                        $stmt->execute();
-                        $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                        require_once __DIR__ . '/../../includes/list-page.php';
+                        $students = list_page($pdo, [
+                          'select' => 's.id, s.admission_no, s.firstName, s.lastName, s.gender, s.status, c.class',
+                          'from' => 'students s LEFT JOIN classes c ON c.id = s.class_id',
+                          'order' => ['s.id ASC'],
+                          'cols' => [1 => 's.admission_no', 2 => list_name('s.firstName', 's.lastName'), 3 => ['sort' => 'c.class', 'find' => "COALESCE(c.class, 'No class')"], 4 => 's.gender',
+                            5 => "CASE WHEN s.status = 1 THEN 'Active' ELSE 'Disabled' END"],
+                          'class' => ['at' => 3, 'names' => array_column($pdo->query('SELECT DISTINCT TRIM(c.class) AS class FROM students s INNER JOIN classes c ON c.id = s.class_id')->fetchAll(PDO::FETCH_ASSOC), 'class')],
+                        ]);
 
                         foreach ($students as $index => $student) { ?>
                           <tr>
@@ -139,7 +141,7 @@
                           </tr>
                         <?php } ?>
                       </tbody>
-                    </table>
+                    </table><?= list_page_end() ?>
                   </div>
                 </div>
               </div>

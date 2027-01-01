@@ -88,12 +88,17 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
                       </thead>
                       <tbody>
                         <?php
+                        require_once __DIR__ . '/../../includes/list-page.php';
+                        $n = $canEditParent ? 1 : 0; // the column "#"
                         try {
-                          // Prepare SQL statement to fetch parent records
-                          $sql = "SELECT * FROM parents WHERE " . $shows[$show][1] . "";
-                          $stmt = $pdo->prepare($sql);
-                          $stmt->execute();
-                          $parents = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                          $parents = list_page($pdo, [
+                            'select' => 'p.*',
+                            'from' => 'parents p WHERE ' . $shows[$show][1],
+                            'order' => ['p.id ASC'],
+                            'num' => $n,
+                            'cols' => [$n + 1 => list_name('p.firstName', 'p.lastName'), $n + 2 => 'p.occupation', $n + 3 => 'p.email', $n + 4 => 'p.phoneNumber'],
+                            'ids' => ['p.id', 'COALESCE(p.status, 1) = 1'], // an inactive parent has no tick box
+                          ]);
                         } catch (PDOException $e) {
                           // Handle database error
                           error_log($e->getMessage());
@@ -142,7 +147,7 @@ $howMany = $pdo->query('SELECT COALESCE(SUM(COALESCE(status, 1) = 1), 0) AS acti
                         <?php endforeach; ?>
 
                       </tbody>
-                    </table>
+                    </table><?= list_page_end() ?>
                   </div>
                 </div>
               </div> <!-- simple table -->

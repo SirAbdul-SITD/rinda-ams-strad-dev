@@ -156,15 +156,15 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; require_once __DIR
                 <div class="card shadow">
                   <div class="card-body">
                     <?php
-                    $query = "SELECT s.*, c.class, " . subject_teacher_names_sql('s') . " AS teacher_name
-                    FROM subjects s
-                    INNER JOIN classes c ON s.class_id = c.id
-                    WHERE s.status = 1 AND c.status = 1
-                    ORDER BY " . class_order_sql() . ", s.subject";
-
-                    $stmt = $pdo->prepare($query);
-                    $stmt->execute();
-                    $subjects = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                    require_once __DIR__ . '/../../includes/list-page.php';
+                    $teacher = subject_teacher_names_sql('s');
+                    $subjects = list_page($pdo, [
+                      'select' => "s.*, c.class, $teacher AS teacher_name",
+                      'from' => 'subjects s INNER JOIN classes c ON s.class_id = c.id WHERE s.status = 1 AND c.status = 1',
+                      'order' => ['c.section_id + 0 ASC', 'c.class ASC', 'c.id ASC', 's.subject ASC', 's.id ASC'],
+                      'cols' => [1 => 's.subject', 2 => 'c.class', 3 => "COALESCE($teacher, 'No teacher')"],
+                      'class' => ['at' => 2],
+                    ]);
 
 
                     if (count($subjects) === 0) {
@@ -224,7 +224,7 @@ require_once __DIR__ . '/../../includes/subject-teacher.php'; require_once __DIR
                             </tr>
                           <?php endforeach ?>
                         </tbody>
-                      </table>
+                      </table><?= list_page_end() ?>
                     <?php } ?>
                   </div>
 
