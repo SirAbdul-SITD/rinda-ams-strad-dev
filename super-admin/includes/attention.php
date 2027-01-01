@@ -148,6 +148,22 @@ if (!function_exists('attention_items')) {
             : '';
     }
 
+    /** The lines of what needs attention: in the bell and on the notifications page. */
+    function attention_rows($pdo): string
+    {
+        $pre = attention_prefix();
+        $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+        $colour = ['danger' => 'text-danger', 'warning' => 'text-warning', 'info' => 'text-primary'];
+        $rows = '';
+        foreach ($pdo instanceof PDO ? attention_items($pdo) : [] as $i) {
+            $rows .= '<a class="list-group-item list-group-item-action bg-transparent" href="' . $h($pre . $i['href']) . '">'
+                . '<div class="row align-items-center"><div class="col-auto"><span class="fe fe-' . $h($i['icon']) . ' fe-20 '
+                . ($colour[$i['level']] ?? 'text-muted') . '"></span></div>'
+                . '<div class="col pl-0"><small>' . $h($i['text']) . '</small></div></div></a>';
+        }
+        return $rows;
+    }
+
     /** The notifications modal the bell opens. */
     function attention_modal_html($pdo): string
     {
@@ -157,17 +173,9 @@ if (!function_exists('attention_items')) {
             return '';
         }
         $printed = true;
-        $items = $pdo instanceof PDO ? attention_items($pdo) : [];
         $pre = attention_prefix();
         $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
-        $colour = ['danger' => 'text-danger', 'warning' => 'text-warning', 'info' => 'text-primary'];
-        $rows = notice_bell_rows($pdo, 'super-admin', (int) ($GLOBALS['user_id'] ?? 0));
-        foreach ($items as $i) {
-            $rows .= '<a class="list-group-item list-group-item-action bg-transparent" href="' . $h($pre . $i['href']) . '">'
-                . '<div class="row align-items-center"><div class="col-auto"><span class="fe fe-' . $h($i['icon']) . ' fe-20 '
-                . ($colour[$i['level']] ?? 'text-muted') . '"></span></div>'
-                . '<div class="col pl-0"><small>' . $h($i['text']) . '</small></div></div></a>';
-        }
+        $rows = notice_bell_rows($pdo, 'super-admin', (int) ($GLOBALS['user_id'] ?? 0)) . attention_rows($pdo);
         if ($rows === '') {
             $rows = '<div class="list-group-item bg-transparent"><div class="row align-items-center"><div class="col text-center">'
                 . '<small><strong>You\'re all up to date</strong></small>'

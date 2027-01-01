@@ -260,18 +260,13 @@ if (!function_exists('parent_notif_items')) {
         return '<span class="dot dot-md bg-danger" title="' . $n . ' new notification' . ($n === 1 ? '' : 's') . '"></span>';
     }
 
-    /** The notifications modal the bell opens. Printed once per page. */
-    function parent_notif_modal_html($pdo, $parentId): string
+    /** The lines of what is new or waiting: in the bell and on the notifications page. */
+    function parent_notif_rows($pdo, $parentId): string
     {
-        static $printed = false;
-        if ($printed) {
-            return '';
-        }
-        $printed = true;
         $data = $pdo instanceof PDO ? parent_notif_items($pdo, (int) $parentId) : ['items' => [], 'unread' => 0];
         $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         $colour = ['danger' => 'text-danger', 'warning' => 'text-warning', 'info' => 'text-primary'];
-        $list = notice_bell_rows($pdo, 'parent', (int) $parentId);
+        $list = '';
         foreach ($data['items'] as $i) {
             $when = $i['when'] ? '<small class="text-muted d-block">' . $h(date('j M, g:ia', strtotime((string) $i['when']))) . '</small>' : '';
             $list .= '<a class="list-group-item list-group-item-action bg-transparent" href="' . $h($i['href']) . '">'
@@ -290,6 +285,19 @@ if (!function_exists('parent_notif_items')) {
             $list .= '<a class="list-group-item list-group-item-action bg-transparent text-center" href="invoices.php"><small>'
                 . $feeExtra . ' more fee update' . ($feeExtra === 1 ? '' : 's') . '</small></a>';
         }
+        return $list;
+    }
+
+    /** The notifications modal the bell opens. Printed once per page. */
+    function parent_notif_modal_html($pdo, $parentId): string
+    {
+        static $printed = false;
+        if ($printed) {
+            return '';
+        }
+        $printed = true;
+        $h = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+        $list = notice_bell_rows($pdo, 'parent', (int) $parentId) . parent_notif_rows($pdo, $parentId);
         if ($list === '') {
             $list = '<div class="list-group-item bg-transparent"><div class="row align-items-center"><div class="col text-center">'
                 . '<span class="fe fe-check-circle fe-24 text-success d-block mb-2"></span>'

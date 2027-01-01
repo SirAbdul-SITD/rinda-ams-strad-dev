@@ -85,15 +85,23 @@ if (!function_exists('student_news')) {
         return student_news($pdo, $id)['items'] || notice_unread($pdo, 'student', $id) ? '<span class="dot dot-md bg-danger"></span>' : '';
     }
 
-    function student_bell_panel(PDO $pdo, int $id): string
+    /** The lines of what waits for the student: in the bell and on the notifications page. */
+    function student_bell_rows(PDO $pdo, int $id): string
     {
         $p = ui_here()['prefix'];
-        $list = notice_bell_rows($pdo, 'student', $id);
+        $list = '';
         foreach (student_news($pdo, $id)['items'] as [$icon, $tone, $title, $text, $href]) {
             $list .= '<a class="list-group-item list-group-item-action bg-transparent" href="' . sp_h($p . 'dashboard/' . $href) . '"><div class="row align-items-center">'
                 . '<div class="col-auto"><span class="fe fe-' . $icon . ' fe-20 text-' . ($tone === 'info' ? 'primary' : $tone) . '"></span></div>'
                 . '<div class="col pl-0"><small><strong>' . sp_h($title) . '</strong></small><div class="my-0 text-muted small">' . sp_h($text) . '</div></div></div></a>';
         }
+        return $list;
+    }
+
+    function student_bell_panel(PDO $pdo, int $id): string
+    {
+        $p = ui_here()['prefix'];
+        $list = notice_bell_rows($pdo, 'student', $id) . student_bell_rows($pdo, $id);
         $list = $list ?: '<div class="list-group-item bg-transparent text-center"><span class="fe fe-check-circle fe-24 text-success d-block mb-2"></span>'
             . '<small><strong>You\'re all caught up</strong></small><div class="my-0 text-muted small">No homework, tests or messages waiting</div></div>';
         return '<div class="modal fade modal-notif modal-slide" tabindex="-1" role="dialog" aria-labelledby="studentNotifLabel" aria-hidden="true">'

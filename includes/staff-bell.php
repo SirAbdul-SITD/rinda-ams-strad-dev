@@ -6,6 +6,33 @@
 require_once __DIR__ . '/notices.php';
 
 if (!function_exists('staff_bell_html')) {
+    /** Messages of the school as lines: in the bell and on the notifications page. $openUrl: page that shows one message, ending in "id=". */
+    function staff_bell_rows(array $msgs, string $openUrl): string
+    {
+        $h = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+        $list = '';
+        foreach ($msgs as $m) {
+            $list .= '<a class="list-group-item list-group-item-action bg-transparent" href="' . $h($openUrl . (int) $m['id']) . '"><div class="d-flex" style="gap:.75rem">'
+                . '<span class="row-ico' . ($m['is_read'] ? '' : ' is-accent') . '"><i class="fe fe-mail" aria-hidden="true"></i></span><div class="row-main">'
+                . '<strong>' . $h($m['subject']) . '</strong><small>' . $h(mb_strimwidth(trim((string) preg_replace('/\s+/', ' ', (string) $m['message'])), 0, 140, '…')) . '</small>'
+                . '<small>' . $h(date('j M Y, g:ia', strtotime((string) $m['created_at']))) . '</small></div></div></a>';
+        }
+        return $list;
+    }
+
+    /** The bell's messages for the notifications page, also those read already (opening the bell marks them as read). */
+    function staff_message_rows(PDO $pdo, int $staffId, string $openUrl): string
+    {
+        try {
+            $st = $pdo->prepare('SELECT id, subject, message, is_read, created_at FROM staff_messages WHERE staff_id = ? ORDER BY created_at DESC, id DESC LIMIT 8');
+            $st->execute([$staffId]);
+            return staff_bell_rows($st->fetchAll(PDO::FETCH_ASSOC), $openUrl);
+        } catch (Throwable $e) {
+            error_log('staff bell: ' . $e->getMessage());
+            return '';
+        }
+    }
+
     /**
      * @param string $openUrl page that shows one message, ending in "id="
      * @param string $allUrl  page with every message
@@ -31,12 +58,7 @@ if (!function_exists('staff_bell_html')) {
         $portal = ui_here()['portal'];
         $list = notice_bell_rows($pdo, $portal, $staffId);
         $unread += $pdo instanceof PDO ? count(notice_unread($pdo, $portal, $staffId)) : 0;
-        foreach ($msgs as $m) {
-            $list .= '<a class="list-group-item list-group-item-action bg-transparent" href="' . $h($openUrl . (int) $m['id']) . '"><div class="d-flex" style="gap:.75rem">'
-                . '<span class="row-ico' . ($m['is_read'] ? '' : ' is-accent') . '"><i class="fe fe-mail" aria-hidden="true"></i></span><div class="row-main">'
-                . '<strong>' . $h($m['subject']) . '</strong><small>' . $h(mb_strimwidth(trim((string) preg_replace('/\s+/', ' ', (string) $m['message'])), 0, 140, '…')) . '</small>'
-                . '<small>' . $h(date('j M Y, g:ia', strtotime((string) $m['created_at']))) . '</small></div></div></a>';
-        }
+        $list .= staff_bell_rows($msgs, $openUrl);
         if ($list === '') {
             $list = '<div class="empty"><span class="empty-ico"><i class="fe fe-bell" aria-hidden="true"></i></span><h3>You\'re all caught up</h3><p>Messages from the school will show here.</p></div>';
         }
