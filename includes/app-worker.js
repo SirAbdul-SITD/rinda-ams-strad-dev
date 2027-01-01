@@ -33,6 +33,7 @@ function load(url) {
 if (self.BroadcastChannel) new BroadcastChannel('rinda-early').onmessage = e => { if (e.data !== self.registration.scope) drop(); };
 self.addEventListener('message', e => {
   const d = e.data || {};
+  if (d.drop) { drop(); return; }
   if (!Array.isArray(d.early)) return;
   const urls = d.early.filter(u => typeof u === 'string' && u.startsWith(self.registration.scope) && !/[?#]/.test(u));
   if (d.tap) { if (!quiet) e.waitUntil(Promise.all(urls.map(load))); return; }
