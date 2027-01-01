@@ -259,7 +259,7 @@ rinda_ui_menu();
         <?php endif; ?>
 
         <!-- Money -->
-        <div class="stats is-4">
+        <div class="stats is-4 has-phone-home">
           <?php $owingCount = count($owing);
           $owingLeft = count(array_filter($owing, fn($s) => $s !== 1));
           $invoicesUrl = 'invoices.php?' . http_build_query(['session' => $viewSession, 'term' => $viewTerm, 'who' => 'all']); ?>
@@ -268,6 +268,17 @@ rinda_ui_menu();
           <?= dash_kpi('Outstanding', $money0($fees['outstanding']), dash_plural($owingCount, 'student') . ' owing' . ($owingLeft ? " ($owingLeft left)" : '') . ($svc['outstanding'] > 0 ? ' · services ' . $moneyShort($svc['outstanding']) : ''), 'alert-circle', 'warning', $invoicesUrl) ?>
           <?= dash_kpi('Expenses', $money0($termExpenses), $noSalaries ? 'without salaries' : 'Net ' . $money0($fees['collected'] + $otherIncome - $termExpenses) . ($otherIncome > 0 ? ' with other income' : ''), 'credit-card', 'danger', 'expenses.php') ?>
         </div>
+        <?php $phoneTerm = "$viewSession|$viewTerm" === "$currSession|$currTerm" ? 'this term' : 'in ' . $termLabel($viewSession, $viewTerm);
+        echo ui_phone_home([
+            ['Collected ' . $phoneTerm, $money0($fees['collected']), $collectedPct . '% of ' . $money0($fees['expected']), 'See fees', $invoicesUrl],
+            ['Still owed', $money0($fees['outstanding']), dash_plural($owingCount, 'student'), 'See who owes', bursar_active() && !bursar_has('administration/debtors.php') ? $invoicesUrl : 'debtors.php'],
+            ['Expenses', $money0($termExpenses), $noSalaries ? 'Without salaries' : 'Left over: ' . $money0($fees['collected'] + $otherIncome - $termExpenses), 'See expenses', 'expenses.php'],
+        ], bursar_active() ? array_values(array_filter(bursar_quick(), fn($a) => $a[0] !== '')) : [
+            ['invoices.php', 'credit-card', 'Fees'],
+            ['../academics/admit_student.php', 'user-plus', 'Admit'],
+            ['../messages/compose.php', 'send', 'Message'],
+            ['../hr/index.php', 'users', 'Staff'],
+        ]); ?>
 
         <?php if ($otherIncome > 0): ?>
           <section class="block mb-4" id="otherIncome"><div class="rows">

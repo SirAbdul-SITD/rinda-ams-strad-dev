@@ -488,6 +488,9 @@ if (!function_exists('rinda_ui_head')) {
         echo '<aside class="rnav" id="leftSidebar" aria-label="Menu">' . "\n"
             . '  <nav class="rpanel" aria-label="' . ui_e($mod['label'] !== '' ? $mod['label'] : 'Pages') . '">' . "\n"
             . '    <a class="rpanel-school" href="' . ui_e($p . $nav['home']) . '"><img src="' . ui_e(ui_logo_url()) . '" alt=""><span>' . ui_e(ui_school_name()) . '</span></a>' . "\n";
+        // On a phone the top bar has no room for these two: they stand here
+        echo '    <div class="rpanel-tools"><button type="button" data-palette data-from-menu><i class="fe fe-search" aria-hidden="true"></i>Search</button>'
+            . (empty($nav['panel']) ? '' : '<button type="button" data-toggle="modal" data-target=".modal-shortcut" data-from-menu><i class="fe fe-grid" aria-hidden="true"></i>Sections</button>') . "</div>\n";
         if ($mod['label'] !== '') {
             echo '    <div class="rpanel-head"><span>' . ui_e($mod['label']) . '</span></div>' . "\n";
         }
@@ -569,8 +572,11 @@ if (!function_exists('rinda_ui_head')) {
      */
     function ui_hero(string $title, string $sub = '', string $actions = ''): string
     {
+        // "Friday, 1 January 2027 · First Term 2026/2027": a phone has room for the day only
+        $parts = mb_strlen($sub) > 42 ? explode(' · ', $sub, 2) : [$sub];
+        $subHtml = ui_e($parts[0]) . (isset($parts[1]) ? '<span class="hero-more"> · ' . ui_e($parts[1]) . '</span>' : '');
         return '<section class="hero"><div class="hero-text"><p class="hero-school">' . ui_e(ui_school_name()) . '</p>'
-            . '<h1 class="hero-title">' . ui_e($title) . '</h1>' . ($sub !== '' ? '<p class="hero-sub">' . ui_e($sub) . '</p>' : '') . '</div>'
+            . '<h1 class="hero-title">' . ui_e($title) . '</h1>' . ($sub !== '' ? '<p class="hero-sub">' . $subHtml . '</p>' : '') . '</div>'
             . ($actions !== '' ? '<div class="hero-actions">' . $actions . '</div>' : '')
             . ui_doodles() . '</section>';
     }
@@ -585,6 +591,32 @@ if (!function_exists('rinda_ui_head')) {
             . '<g transform="translate(300 40)"><circle r="21"/><path d="M-21 0h42M0-21v42M0-21c-14 12-14 30 0 42M0-21c14 12 14 30 0 42"/></g>'
             . '<g transform="translate(352 86)"><path d="M12 30V6l22-5v24"/><circle cx="7" cy="30" r="5"/><circle cx="29" cy="25" r="5"/></g>'
             . '<path d="M84 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM384 26l2.4 5.6 5.6 2.4-5.6 2.4L384 42l-2.4-5.6L376 34l5.6-2.4zM262 24l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2z"/></svg>';
+    }
+
+    /**
+     * The first screen of a dashboard on a phone: cards swiped sideways, then up to four round buttons.
+     * Computers show the figures (.stats.has-phone-home) instead. Print it straight after those figures.
+     *   $cards   [[label, value, one short line, words of the link, href], ...]
+     *   $actions [[href, icon, label], ...]
+     */
+    function ui_phone_home(array $cards, array $actions): string
+    {
+        $out = '<section class="phone-home" aria-label="At a glance"><div class="deck">';
+        foreach ($cards as [$label, $value, $line, $go, $href]) {
+            $n = mb_strlen((string) $value);
+            $out .= '<a class="deck-card' . ($n > 14 ? ' is-longest' : ($n > 9 ? ' is-long' : '')) . '" href="' . ui_e($href) . '">' . ui_doodles()
+                . '<span class="deck-label">' . ui_e($label) . '</span><strong>' . ui_e($value) . '</strong><span class="deck-line">' . ui_e($line) . '</span>'
+                . '<span class="deck-go">' . ui_e($go) . '<i class="fe fe-chevron-right" aria-hidden="true"></i></span></a>';
+        }
+        $out .= '</div>' . (count($cards) > 1 ? '<div class="deck-dots" aria-hidden="true"><i class="on"></i>' . str_repeat('<i></i>', count($cards) - 1) . '</div>' : '');
+        if ($actions) {
+            $out .= '<nav class="acts" aria-label="Shortcuts">';
+            foreach (array_slice($actions, 0, 4) as [$href, $icon, $label]) {
+                $out .= '<a href="' . ui_e($href) . '"><i class="fe fe-' . ui_e($icon) . '" aria-hidden="true"></i>' . ui_e($label) . '</a>';
+            }
+            $out .= '</nav>';
+        }
+        return $out . '</section>';
     }
 
     /** A friendly "nothing here yet" block. $action is ready-made HTML (one button). */

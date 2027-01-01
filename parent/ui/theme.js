@@ -22,7 +22,10 @@ var colors = {
   bodyColor: rindaTok("--text-2", "#4f535b"), headingColor: rindaTok("--text", "#16181e"), borderColor: rindaTok("--border", "#e3e4e7"),
   backgroundColor: rindaTok("--surface", "#ffffff"), mutedColor: rindaTok("--text-3", "#686c73"), chartTheme: rindaRoot.getAttribute("data-theme") === "dark" ? "dark" : "light"
 };
-function rindaBar() { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", rindaRoot.getAttribute("data-theme") === "dark" ? "#121316" : "#ffffff"); }
+function rindaBar() {
+  var m = document.querySelector('meta[name="theme-color"]'), dark = rindaRoot.getAttribute("data-theme") === "dark", phone = window.matchMedia && matchMedia("(max-width:767.98px)").matches;
+  if (m) m.setAttribute("content", dark ? (phone ? "#000000" : "#121316") : (phone ? "#f2f2f7" : "#ffffff"));
+}
 rindaBar();
 function modeSwitch() {
   var next = rindaRoot.getAttribute("data-theme") === "dark" ? "light" : "dark";
