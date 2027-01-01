@@ -329,6 +329,30 @@ if (!function_exists('notice')) {
         return notice_page_html($pdo, $viewer['kind'] === 'staff' ? 'staffs' : $viewer['kind'], $viewer['id']);
     }
 
+    /** [heading, lines] of what the bell shows besides the notices: work that waits, unread messages. The same lines as in the bell. */
+    function notice_waiting(PDO $pdo, string $portal, int $userId): array
+    {
+        try {
+            if ($portal === 'super-admin') {
+                require_once dirname(__DIR__) . '/super-admin/includes/attention.php';
+                return ['Needs attention', attention_rows($pdo)];
+            }
+            if ($portal === 'parent') {
+                require_once __DIR__ . '/parent-notify.php';
+                return ['New for you', parent_notif_rows($pdo, $userId)];
+            }
+            if ($portal === 'student') {
+                require_once __DIR__ . '/student-bell.php';
+                return ['Waiting for you', student_bell_rows($pdo, $userId)];
+            }
+            require_once __DIR__ . '/staff-bell.php';
+            return ['Messages', staff_message_rows($pdo, $userId, 'messages.php?id=')]; // in the same folder as this page
+        } catch (Throwable $e) {
+            error_log('notice_waiting: ' . $e->getMessage());
+            return ['', ''];
+        }
+    }
+
     /** The notifications page: answers "mark all as read" and returns the page's HTML. */
     function notice_page_html(PDO $pdo, string $portal, int $userId): string
     {
@@ -352,8 +376,16 @@ if (!function_exists('notice')) {
             // none yet
         }
         $new = count(array_filter($rows, static fn($r) => $r['read_at'] === null));
-        $html = '<header class="phead"><div><h1 class="page-title">Notifications</h1><p>' . ($new ? $new . ' new. ' : '') . 'Kept for ' . NOTICE_KEEP_DAYS . ' days.</p></div>'
+        [$head, $waiting] = notice_waiting($pdo, $portal, $userId);
+        $kept = 'Kept for ' . NOTICE_KEEP_DAYS . ' days.';
+        $html = '<header class="phead"><div><h1 class="page-title">Notifications</h1><p>' . ($new ? $new . ' new. ' : '') . ($waiting === '' ? $kept : 'The same as in the bell, and your earlier news.') . '</p></div>'
             . ($new ? '<div class="phead-actions"><form method="post"><input type="hidden" name="csrf_token" value="' . htmlspecialchars((string) ($_SESSION['csrf_token'] ?? ''), ENT_QUOTES) . '"><button class="btn btn-secondary">Mark all as read</button></form></div>' : '') . '</header>';
+        if ($waiting !== '') {
+            $html .= '<h2 class="h5">' . $head . '</h2><div class="block mb-4"><div class="list-group list-group-flush">' . $waiting . '</div></div><h2 class="h5 mb-0">News</h2><p class="text-muted">' . ($rows ? '' : 'No other news yet. ') . $kept . '</p>';
+            if (!$rows) {
+                return $html;
+            }
+        }
         if (!$rows) {
             return $html . '<div class="block"><div class="empty"><span class="empty-ico"><i class="fe fe-bell" aria-hidden="true"></i></span><h3>Nothing yet</h3><p>News for you will show here and in the bell.</p></div></div>';
         }
