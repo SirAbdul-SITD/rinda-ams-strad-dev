@@ -669,6 +669,30 @@
   }
   function tabFor(a) { return tabs.filter(function (t) { return t.href && t.pathname === a.pathname; })[0]; }
 
+  /* ---------- the pages of the bottom bar are loaded just before they are tapped ----------
+     After the page has settled, one after the other, and again when a finger touches a tab. The service worker
+     (includes/app-worker.js) keeps them in memory for a minute at most and drops them when anything is saved.
+     Only tabs marked data-early: opening them changes nothing. Not with "data saver"; on a slow line only the touched one. */
+  (function () {
+    var app = doc.querySelector('meta[name="rinda-app"]'), since = Date.now();
+    if (app && window.BroadcastChannel) { var tell1 = new BroadcastChannel("rinda-early"); tell1.postMessage(new URL(app.getAttribute("data-root") || "./", location.href).href); }
+    var sw = navigator.serviceWorker, net = navigator.connection || {}, mine = tabs.filter(function (t) { return t.href && t.hasAttribute("data-early"); }).map(function (t) { return t.href; });
+    if (!sw || !mine.length || net.saveData) return;
+    var here = location.href.split(/[?#]/)[0].replace(/\/$/, "/index.php");
+    function ask(what) { if (sw.controller && phone()) sw.controller.postMessage(what); }
+    tabbar.addEventListener("touchstart", function (e) {
+      var t = e.target.closest("a[data-early]");
+      if (t) ask({ early: [t.href], tap: true });
+    }, { passive: true });
+    function settle() {
+      setTimeout(function () {
+        if (doc.hidden || going) return;
+        ask({ since: since, bar: mine, early: /2g|3g/.test(net.effectiveType || "") ? [] : mine.filter(function (u) { return u !== here; }) });
+      }, 800);
+    }
+    if (doc.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  })();
+
   function shapes(a, name) {
     function b(w, h, more) { return '<i class="sk"' + ' style="width:' + w + ';height:' + h + (more || "") + '"></i>'; }
     function many(n, f) { for (var s = "", i = 0; i < n; i++) s += f(i); return s; }

@@ -14,7 +14,7 @@
   <?php if (empty($_SESSION['student_stay'])): // shared computers: an untouched page signs out by itself (sp_idle_check) ?>
   <script>
   (function () {
-    var limit = <?= SP_IDLE ?> * 1000, told = Date.now(), last = told, busy = false;
+    var limit = <?= SP_IDLE ?> * 1000, last = Date.now(), told = last - <?= max(0, time() - (int) ($_SESSION['student_seen'] ?? time())) * 1000 ?>, busy = false;
     function touched() {
       last = Date.now();
       try { localStorage.setItem('student-seen', last); } catch (e) {}

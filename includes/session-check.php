@@ -137,6 +137,9 @@ if (!function_exists('account_session_problem')) {
      */
     function account_signin_required(string $portalDir): void
     {
+        if (defined('EARLY_PAGE')) {
+            early_page_no(); // the next real tap does this
+        }
         $loginUrl = account_portal_prefix($portalDir, '../') . 'login.php';
         if (account_request_is_ajax()) {
             http_response_code(401);
@@ -176,6 +179,9 @@ if (!function_exists('account_session_problem')) {
      */
     function account_session_end(string $loginUrl, string $message, bool $back = false): void
     {
+        if (defined('EARLY_PAGE')) {
+            early_page_no(); // the next real tap does this
+        }
         $_SESSION = [];
         if (ini_get('session.use_cookies')) {
             $p = session_get_cookie_params();

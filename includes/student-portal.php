@@ -237,7 +237,9 @@ if (!function_exists('sp_ready')) {
             account_session_end(account_portal_prefix($portalDir) . 'login.php', 'You were signed out because nobody used the page for ' . intdiv(SP_IDLE, 60) . ' minutes.');
             exit;
         }
-        $_SESSION['student_seen'] = $now;
+        if (!defined('EARLY_PAGE')) { // a page loaded early cannot save this: it shows the real time, and the page then reports itself (page-bottom.php)
+            $_SESSION['student_seen'] = $now;
+        }
     }
 
     /** Gives students new PINs (they choose their own at the first sign-in). Returns [student id => PIN]; the only moment a PIN can be read. */
