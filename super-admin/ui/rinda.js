@@ -239,13 +239,16 @@
     if (title.getAttribute("data-sum") === "") title.removeAttribute("data-sum");
     if (opens && phone()) { tr.tabIndex = 0; tr.setAttribute("aria-expanded", tr.classList.contains("is-open") ? "true" : "false"); }
   }
+  function still() { return !doc.body.animate || window.matchMedia("(prefers-reduced-motion:reduce)").matches; }
   function openRow(tr, open) {
-    var from = tr.offsetHeight;
+    var from = tr.getBoundingClientRect().height;   /* tapped again while it moves: it goes on from where it is */
+    if (tr.rindaMove) tr.rindaMove.cancel();
     tr.classList.toggle("is-open", open); tr.setAttribute("aria-expanded", open ? "true" : "false");
-    if (!tr.animate || window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    if (still()) return;
     var to = tr.offsetHeight; tr.style.overflow = "hidden";
     var a = tr.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 200, easing: "ease-out" });
-    a.onfinish = a.oncancel = function () { tr.style.overflow = ""; };
+    tr.rindaMove = a;
+    a.onfinish = a.oncancel = function () { if (tr.rindaMove !== a) return; tr.rindaMove = null; tr.style.overflow = ""; };
     if (open) setTimeout(function () { var r = tr.getBoundingClientRect(), low = window.innerHeight - 76; if (r.bottom > low) window.scrollBy({ top: Math.min(r.bottom - low, r.top - 72), behavior: "smooth" }); }, 210);
   }
   /* A closed row opens wherever it is tapped, also on the name. In an open row the name's link and the buttons work as usual. */
@@ -468,6 +471,32 @@
         if (api.search() !== plain(i.value)) api.search(plain(i.value)).draw();
       }, true);
     });
+    /* A list put in another order: each row glides to its new place. Next and Previous: the rows come from that side. */
+    var turn = null;
+    function rowKey(tr) { return Array.prototype.map.call(tr.cells, function (c, i) { return i && !INDEX.test(c.getAttribute("data-label") || "") ? c.textContent.replace(/\s+/g, " ").trim() : ""; }).join("|"); }
+    doc.addEventListener("click", function (e) { var h = e.target.closest && e.target.closest("th.sorting, th.sorting_asc, th.sorting_desc"); if (h) turn = { how: "sort", at: Date.now() }; }, true);
+    $(doc).on("page.dt", function (e, s) { var start = s._iDisplayStart; turn = { how: "page", at: Date.now(), table: s.nTable, way: start >= (s.rindaStart || 0) ? 1 : -1 }; });
+    $(doc).on("preDraw.dt", function (e, s) {
+      if (!turn || turn.how !== "sort" || still() || s.nTBody.rows.length > 80) return;
+      turn.table = s.nTable; turn.rows = new Map(); turn.keys = {};
+      Array.prototype.forEach.call(s.nTBody.rows, function (tr) { var y = tr.getBoundingClientRect().top; turn.rows.set(tr, y); turn.keys[rowKey(tr)] = y; });
+    });
+    $(doc).on("draw.dt", function (e, s) {
+      var t = turn;
+      s.rindaStart = s._iDisplayStart;
+      if (!t || t.table !== s.nTable) return;
+      turn = null;
+      if (still() || Date.now() - t.at > 8000) return;
+      if (t.how === "page") { s.nTBody.animate([{ opacity: 0, transform: "translateX(" + 20 * t.way + "px)" }, { opacity: 1, transform: "none" }], { duration: 180, easing: "ease-out" }); return; }
+      var rows = s.nTBody.rows, list = [];
+      if (!t.rows || rows.length > 80) return;
+      Array.prototype.forEach.call(rows, function (tr) { var was = t.rows.has(tr) ? t.rows.get(tr) : t.keys[rowKey(tr)]; list.push([tr, was === undefined ? null : was - tr.getBoundingClientRect().top]); });
+      list.forEach(function (x) {
+        if (x[1] === null) x[0].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+        else if (x[1]) x[0].animate([{ transform: "translateY(" + x[1] + "px)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.3,1)" });
+      });
+    });
+    DT.tables().forEach(function (t) { $(t).DataTable().settings()[0].rindaStart = $(t).DataTable().settings()[0]._iDisplayStart; });
     DT.tables().forEach(function (t) { tuneList($(t).DataTable().settings()[0]); });
     $(doc).on("init.dt", function (e, s) { if (s) tuneList(s); });
   }
@@ -571,9 +600,10 @@
     toasts.appendChild(t);
     while (toasts.children.length > 3) toasts.removeChild(toasts.firstChild);
     var wait = Math.min(12000, (bad ? 6000 : 3500) + msg.length * 45), id = setTimeout(end, wait);
-    function end() { clearTimeout(id); if (t.parentNode) t.parentNode.removeChild(t); }
+    t.style.setProperty("--wait", wait + "ms");
+    function end() { clearTimeout(id); t.classList.add("is-out"); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, still() ? 0 : 160); }
     t.querySelector("button").addEventListener("click", end);
-    t.addEventListener("mouseenter", function () { clearTimeout(id); }); t.addEventListener("mouseleave", function () { id = setTimeout(end, 2500); });
+    t.addEventListener("mouseenter", function () { clearTimeout(id); }); t.addEventListener("mouseleave", function () { clearTimeout(id); t.style.setProperty("--wait", "2500ms"); id = setTimeout(end, 2500); });
     last = { msg: msg, bad: bad, at: Date.now() };
     return t;
   }
@@ -581,6 +611,32 @@
   window.alert = function (m) { toast(m); };
   window.addEventListener("pagehide", function () { if (last && Date.now() - last.at < 1500) try { sessionStorage.setItem("rinda-toast", JSON.stringify(last)); } catch (e) { /* not kept */ } });
   try { var kept = JSON.parse(sessionStorage.getItem("rinda-toast") || "null"); sessionStorage.removeItem("rinda-toast"); if (kept && Date.now() - kept.at < 20000) toast(kept.msg, kept.bad ? "bad" : "ok"); } catch (e) { /* nothing kept */ }
+
+  /* ---------- the figures of a home page count up ----------
+     Once per visit, for half a second, and they always end as the page wrote them. */
+  (function () {
+    var key = "rinda-counted " + location.pathname, list = [];
+    if (still() || doc.hidden || !doc.querySelector(".main-content .hero")) return;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) { return; }
+    all(".hero ~ .stats .stat-value, .phone-home .deck-card > strong").forEach(function (x) {
+      var m = !x.children.length && /^(\D*)(\d[\d,]*)(\D*|\.\d+\D*)$/.exec(x.textContent), n = m && +m[2].replace(/,/g, "");
+      if (n > 4) list.push({ x: x, m: m, n: n, end: x.textContent });
+    });
+    if (!list.length) return;
+    var t0 = 0, over = false;
+    function finish() { if (over) return; over = true; list.forEach(function (o) { o.x.textContent = o.end; }); }
+    function step(t) {
+      if (over) return;
+      t0 = t0 || t;
+      var k = Math.min(1, (t - t0) / 550), e = 1 - Math.pow(1 - k, 3);
+      if (k === 1) { finish(); return; }
+      list.forEach(function (o) { var v = Math.round(o.n * e); o.x.textContent = o.m[1] + (o.m[2].indexOf(",") > 0 ? v.toLocaleString("en-NG") : v) + o.m[3]; });
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    setTimeout(finish, 900);   /* whatever happens */
+    ["pagehide", "beforeprint", "visibilitychange"].forEach(function (k) { window.addEventListener(k, finish); });
+  })();
 
   /* ---------- going to another page ----------
      A tap is answered at once: the pill glides to the tapped tab and the link stays pressed. If the page is
@@ -700,6 +756,10 @@
     going = { a: a, at: Date.now(), name: label ? label.textContent.trim() : "" };
     a.classList.add("is-going");
     t = t || tabFor(a);
+    /* which way the next page comes: the tab to the right from the right; a page opened from this one too */
+    var way = "", from = tabs.indexOf(tabOn), to = tabs.indexOf(t);
+    if (a.pathname !== location.pathname) way = to >= 0 && from >= 0 && to !== from ? (to > from ? "next" : "back") : a.closest(".main-content") ? "next" : "";
+    try { if (way) sessionStorage.setItem("rinda-slide", JSON.stringify({ way: way, at: Date.now() })); else sessionStorage.removeItem("rinda-slide"); } catch (e) { /* it only fades */ }
     if (t) lightTab(t);
     if (m) { going.menu = all(".rnav-link.active", nav); going.menu.forEach(function (x) { x.classList.remove("active"); }); m.classList.add("active"); }
     window.addEventListener("beforeunload", asked);
