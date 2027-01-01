@@ -1360,6 +1360,12 @@ body.is-slow .toasts{bottom:12rem}
 @keyframes page-to-left{to{opacity:0;transform:translateX(-24px)}}
 @keyframes page-to-right{to{opacity:0;transform:translateX(24px)}}
 
+/* pull down to refresh, in the app on an iPhone's home screen */
+.pull{position:fixed;z-index:1020;top:calc(var(--top-h) + env(safe-area-inset-top,0px) - 48px);left:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--surface);color:var(--text-3);box-shadow:var(--shadow-3);font-size:18px;opacity:0;pointer-events:none}
+.pull.is-back{transition:transform .2s ease-out,opacity .2s}.pull.is-far{color:var(--accent-text)}
+.pull.is-on>.fe{animation:rspin .8s linear infinite}
+@media print{.pull{display:none}}
+
 /* ---------- from page to page on a phone ----------
    The new page fades in and the top and bottom bars stay where they are. A tab to the right comes from the right, Back comes
    from the left (data-slide, set in theme.js), and the chosen chip or tab glides to its new place. Browsers that cannot do it change pages as before. */

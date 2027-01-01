@@ -669,6 +669,55 @@
   }
   function tabFor(a) { return tabs.filter(function (t) { return t.href && t.pathname === a.pathname; })[0]; }
 
+  /* ---------- pull down to refresh ----------
+     Only in the app on an iPhone's home screen: Safari and Android have their own. Never while something typed or
+     chosen on the page may not be saved, nor with a window or the menu open. */
+  if (navigator.standalone === true) (function () {
+    var FAR = 72, ring = null, y0 = 0, x0 = 0, on = false, far = 0, typed = false, busyNow = false;
+    ["input", "change"].forEach(function (k) { doc.addEventListener(k, function (e) { if (e.isTrusted && !e.target.closest(".dataTables_filter, .dataTables_length, [type=search]")) typed = true; }, true); });
+    function inner(x) {   /* inside a box that scrolls by itself, or something that is dragged */
+      for (; x && x !== body && x.nodeType === 1; x = x.parentElement) {
+        if (x.matches(".modal, .rnav, .tabbar, .pal, .toasts, canvas, iframe, textarea, input[type=range], [draggable=true], [contenteditable=true]") || (x === doc.activeElement && x.matches("input"))) return true;
+        if (x.scrollTop > 0 || getComputedStyle(x).touchAction === "none") return true;
+      }
+      return false;
+    }
+    function unsaved() {   /* typed here, or the page itself would ask "Leave this page?" (an iPhone does not show that question) */
+      if (typed) return true;
+      try { var q = doc.createEvent("BeforeUnloadEvent"); q.initEvent("beforeunload", false, true); window.dispatchEvent(q); return q.defaultPrevented || !!q.returnValue; } catch (x) { return false; }
+    }
+    function put(d, glide) {
+      if (!ring) { ring = make("div", "pull", '<i class="fe fe-refresh-cw" aria-hidden="true"></i>'); body.appendChild(ring); }
+      ring.classList.toggle("is-back", !!glide); ring.classList.toggle("is-far", d >= FAR);
+      ring.style.opacity = Math.min(1, d / 40); ring.style.transform = "translate(-50%," + Math.min(d, FAR + 16) + "px)";
+      ring.firstChild.style.transform = "rotate(" + d * 3 + "deg)";
+    }
+    function end() { if (on && ring && !busyNow) put(0, true); on = false; far = 0; }
+    doc.addEventListener("touchstart", function (e) {
+      on = !busyNow && !going && e.touches.length === 1 && window.scrollY <= 0 && !body.classList.contains("menu-open") && !doc.querySelector(".modal.show, .pal") && !inner(e.target);
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; far = 0;
+    }, { passive: true });
+    doc.addEventListener("touchmove", function (e) {
+      if (!on) return;
+      var d = e.touches[0].clientY - y0, side = Math.abs(e.touches[0].clientX - x0);
+      if (e.touches.length > 1 || (far < 12 && (d < -6 || side > Math.max(10, d)))) { end(); return; }   /* a swipe to the side, or up */
+      far = Math.max(0, (d - 12) * 0.5); put(far);
+    }, { passive: true });
+    doc.addEventListener("touchcancel", end);
+    doc.addEventListener("touchend", function () {
+      if (!on || far < FAR) { end(); return; }
+      if (navigator.onLine === false) { end(); toast("No internet connection. Check your data or Wi-Fi, then try again.", "bad"); return; }
+      if (unsaved()) { end(); toast("Not refreshed: something you changed on this page may not be saved yet.", "bad"); return; }
+      busyNow = true; put(FAR); ring.classList.add("is-on"); loading(); tell("Refreshing");
+      var sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+      if (sw) sw.postMessage({ drop: true });   /* the newest page, not one loaded early */
+      /* opened again by its address: a page that came from a form must not send the form a second time */
+      setTimeout(function () { location.replace(location.href.split("#")[0]); }, 60);
+      setTimeout(function () { busyNow = false; ring.classList.remove("is-on"); put(0, true); line.classList.remove("on"); }, 15000);
+    });
+    window.addEventListener("pageshow", function () { typed = false; if (ring) { busyNow = false; ring.classList.remove("is-on"); put(0); } });
+  })();
+
   /* ---------- the pages of the bottom bar are loaded just before they are tapped ----------
      After the page has settled, one after the other, and again when a finger touches a tab. The service worker
      (includes/app-worker.js) keeps them in memory for a minute at most and drops them when anything is saved.
