@@ -44,8 +44,33 @@ document.addEventListener("click", function (e) {
   if (!e.target.closest || !e.target.closest("#modeSwitcher, [data-mode-toggle]")) return;
   e.preventDefault(); e.stopPropagation();
   rindaSwitch();
+  rindaRoot.classList.add("mode-turn"); setTimeout(function () { rindaRoot.classList.remove("mode-turn"); }, 450);
   if (document.querySelector("canvas, .apexcharts-canvas")) location.reload();
 }, true);
+
+/* From page to page (phones, see the end of rinda.css): which way the new page comes, and the chosen chip or tab, which glides.
+   This must be known before the page is first drawn, so it is here and not in rinda.js. */
+function rindaGlide() {
+  var x = document.querySelector(".main-content .chips [aria-current], .main-content .chips .active, .main-content .nav-tabs .active");
+  if (x && x.getClientRects().length) x.style.viewTransitionName = "chosen";
+}
+window.addEventListener("pageswap", function (e) { if (e.viewTransition) rindaGlide(); });
+window.addEventListener("pagereveal", function (e) {
+  var t = e.viewTransition, a = window.navigation && navigation.activation, way = "";
+  try {
+    var said = JSON.parse(sessionStorage.getItem("rinda-slide") || "null");
+    sessionStorage.removeItem("rinda-slide");   /* always, so that a later page does not use it */
+    if (!t) return;
+    if (a && a.navigationType === "traverse") way = a.from && a.entry.index > a.from.index ? "next" : "back";
+    else if (said && Date.now() - said.at < 20000) way = said.way;
+  } catch (x) { /* then it only fades */ }
+  if (!t) return;
+  if (way) rindaRoot.setAttribute("data-slide", way);
+  rindaGlide();
+  function done() { rindaRoot.removeAttribute("data-slide"); }
+  t.finished.then(done, done);
+  t.ready.catch(done);   /* the browser may skip it, e.g. when the phone is turned */
+});
 
 /* Older pages still load js/config.js, which switches two style sheets by id. Where a page does not have them, give it empty ones. */
 ["lightTheme", "darkTheme"].forEach(function (id) { if (!document.getElementById(id)) { var l = document.createElement("link"); l.id = id; document.head.appendChild(l); } });

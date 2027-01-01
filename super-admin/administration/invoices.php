@@ -312,7 +312,7 @@ $percentageUnpaid = $totalAmount > 0 ? ($totalAmountUnpaid / $totalAmount) * 100
                     <?php endforeach; ?>
                   </tbody>
                 </table><?= list_page_end() ?>
-                <form method="post" action="cancel-invoice.php" id="tickedBar" class="form-actions is-sticky" hidden>
+                <form method="post" action="cancel-invoice.php" id="tickedBar" class="form-actions is-sticky pops" hidden>
                   <input type="hidden" name="ids" value="">
                   <div class="btn-row">
                     <button type="submit" class="btn btn-danger">Cancel ticked invoices</button>
