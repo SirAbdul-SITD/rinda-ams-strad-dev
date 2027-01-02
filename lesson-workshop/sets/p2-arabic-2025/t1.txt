@@ -1,0 +1,89 @@
+=== K p2-arabic-1-01 1 1 | 5
+=== K p2-arabic-1-03 1 2 | 1
+=== K p2-arabic-1-08 1 3 | 1
+=== K p2-arabic-2-02 1 4 | 1
+=== K p2-arabic-2-03 1 6 | 1
+=== K p2-arabic-2-05 1 7 | 1
+=== K p2-arabic-2-07 1 9 | 1
+=== K p2-arabic-2-08 1 10 | 1
+=== N 1 5 | 3 | نَكْتُبُ الْأَرْقَامَ: ١ إِلَى ٥ | We write the Arabic figures from 1 to 5 | 30
+O: read the Arabic figures from 1 to 5
+write each figure in the right shape
+match a figure with the right number of things
+M: Figures 1 and 2, sand trays or slates, five number cards, books and pencils.
+P: Pupils count aloud in Arabic up to fifty and have seen the number signs. They have not written them yet.
+I: Draw a closed door on the board and knock on it. "I bring a parcel for house number three. But no door has a number! What shall I do?" Let pupils help. "In many Arab towns the numbers on the doors look different from ours. Today we learn to read and write them."
+S: A street with five houses. Show Figure 1. The street begins at the right. Say the Arabic number of each house and let pupils count the windows.
+one, wāḥidun: ١
+two, ithnāni: ٢
+three, thalāthatun: ٣
+four, arbaʿatun: ٤
+five, khamsatun: ٥
+"Which figure looks as in English?" (The one.) "Which one looks like our zero?" (The five. Take care!) Some Arab countries write 1, 2, 3 as we do. We learn both.
+S: Watch the pen. Show Figure 2. The red dot shows where we begin, the arrow where we go. Write each figure large and say what you do.
+١ a stroke down
+٢ one small cup at the top, then down
+٣ two small cups at the top, then down
+٤ in and out, in and out
+٥ once round and close it
+S: Air, sand, book. Pupils write each figure with a big arm in the air, then with a finger in the sand or on the slate, last in the book. One line for each figure is enough. Look above all at two and three: count the cups.
+S: The parcel game. Five pupils are houses and hold a number card. Say a number in Arabic. A pupil takes the parcel to the right house and knocks that many times. The class counts the knocks.
+S: Figure and things. Write a figure on the board. Pupils draw so many windows beside it. Then turn it round: draw four windows, and a pupil writes the figure.
+B: ١ ٢ ٣ ٤ ٥
+one, wāḥidun: ١
+two, ithnāni: ٢
+three, thalāthatun: ٣
+four, arbaʿatun: ٤
+five, khamsatun: ٥
+(Pupils copy the first line and draw a house with three windows and the right figure on the door.)
+E: Which number is this? ٤|Four, arbaʿatun
+Which number is this? ٢|Two, ithnāni
+Write the Arabic figure for five.|٥
+How many small cups has the figure for three?|Two
+Draw as many windows as this figure says: ٣|The pupil draws three windows.
+C: Put the cards away. Draw a figure very slowly on the back of a pupil with one finger; he or she says which one it is. Then partners do it once for each other.
+T: Write one line of each figure from one to five.
+Write the figure for your hands, the figure for the legs of a goat and the figure for your nose.|٢ ، ٤ ، ١
+Make a small number card for a door at home and say the number in Arabic.
+=== N 1 8 | 3 | نَكْتُبُ الْأَرْقَامَ: ٦ إِلَى ١٠ | We write the Arabic figures from 6 to 10 | 30
+O: read the Arabic figures from 6 to 10 and zero
+write these figures in the right shape
+put the figures from 1 to 10 in order
+M: Figures 1 and 2, number cards from 1 to 10, sand trays or slates, books and pencils.
+P: Pupils write the figures from 1 to 5. They count in Arabic.
+I: Walk along a chalk street on the floor and count the houses in Arabic: "... arbaʿatun, khamsatun." Stop and look about. "Five houses are not enough. New families come to our street! Which numbers do they need?" Pupils call them in Arabic.
+S: New houses. Show Figure 1, the second part of the street. Say the numbers from the right; pupils count the windows, five above and the others below.
+six, sittatun: ٦
+seven, sabʿatun: ٧
+eight, thamāniyatun: ٨
+nine, tisʿatun: ٩
+ten, ʿasharatun: ١٠
+S: Nothing is a dot. Show an empty hand. "No windows, no house: zero!" The sign for zero is only a dot.
+zero, ṣifrun: ٠
+Ask, "Which figure looks like our zero but is not?" (The five.) Ten is a one with a dot at its right side. We write the one first and then the dot, as in English.
+S: Watch the pen. Show Figure 2. Write and say what you do.
+٦ a short way to the right, then down
+٧ down and up, like a cup for water
+٨ up and down, like a tent
+٩ a small ring, then down
+Pupils write in the air, in the sand and then one short line of each figure in the book.
+S: Cup and tent. Seven and eight are easy to mix up. Cup the hands for seven: water can stay in. Put the finger tips together for eight: rain runs off. Call the two numbers in Arabic in any order; pupils show them.
+S: The whole street. Ten pupils take the cards from one to ten and mix. The class puts them in order, beginning at the right. Everybody reads the line in Arabic. Then one house turns its card round; pupils write the missing figure on their slate.
+B: ٦ ٧ ٨ ٩ ١٠
+six, sittatun: ٦
+seven, sabʿatun: ٧
+eight, thamāniyatun: ٨
+nine, tisʿatun: ٩
+ten, ʿasharatun: ١٠
+zero, ṣifrun: ٠
+(Pupils copy the first line.)
+E: Which number is this? ٧|Seven, sabʿatun
+Which number is this? ٩|Nine, tisʿatun
+Write the Arabic figure for eight.|٨
+Write ten with Arabic figures.|١٠
+Which figure is missing? ٤ ، ٥ ، __ ، ٧|٦
+What is this sign? ٠|Zero
+C: Count down for a rocket in Arabic from ten, all in a crouch. Point to the figure for each number. At the dot for zero all jump up and wave.
+T: Write one line of each figure from six to nine.
+Write the numbers from one to ten in Arabic figures, beginning at the right.|١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ١٠
+Count the spoons or cups at home and write the number in Arabic figures.

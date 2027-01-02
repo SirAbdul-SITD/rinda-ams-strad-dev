@@ -1,0 +1,494 @@
+=== N 2 1 | 1 | عِبَارَاتٌ عَرَبِيَّةٌ: الْعَوْدَةُ مِنَ السَّفَرِ | Arabic expressions: welcome back from the pilgrimage or a journey | 40
+C1: These are greetings of the Arabic language. Explain the pilgrimage in two neutral sentences and ask nobody to share a belief. Every student may practise with the general welcome for travellers; the pilgrim's greeting is then read for its meaning.
+O: greet a person who has come back from the pilgrimage in Arabic
+greet any traveller who has come home safely
+answer such a greeting
+ask two questions about a journey
+M: Chalkboard, Figure 1, a bag for the traveller.
+P: Students know congratulations, kāna and the past verb "he came back".
+I: A student goes out with a bag and comes in again as a traveller who was away for three weeks. Ask, "What do we say in this town when somebody comes home from a long journey?" Collect greetings in the languages of the class. Then ask which journeys are so special that the whole street comes to greet.
+S: What is the pilgrimage? Tell it in simple facts. Muslims who are able make a journey to Mecca at least once in their life; it is called al-ḥajj. Members of other faiths, too, travel to places that are holy to them, for example Christians to Jerusalem. Friends and neighbours of every faith come to greet when a traveller is home again.
+the pilgrimage: الْحَجُّ
+a pilgrim: حَاجٌّ / حَاجَّةٌ
+a journey: رِحْلَةٌ
+Mecca: مَكَّةُ
+S: Two greetings. Write, explain and repeat slowly.
+حَجًّا مَبْرُورًا وَسَعْيًا مَشْكُورًا!
+This is said to a pilgrim: "an accepted pilgrimage and a rewarded effort". It is said after the ḥajj only.
+الْحَمْدُ لِلَّهِ عَلَى السَّلَامَةِ!
+"Praise be to God for the safe arrival." This is for every traveller, from Mecca, from Jos or from hospital; Arabs of different faiths use it.
+The answer can be short:
+شُكْرًا. بَارَكَ اللهُ فِيكَ.
+"Thank you. May God bless you." To a girl or a woman we say fīki.
+S: A visit in the evening. Draw Figure 1. Read twice. Ask in English who visits whom and how the journey was.
+يُوسُفُ: السَّلَامُ عَلَيْكُمْ يَا عَمِّي!
+الْعَمُّ: وَعَلَيْكُمُ السَّلَامُ يَا يُوسُفُ!
+يُوسُفُ: حَجًّا مَبْرُورًا وَسَعْيًا مَشْكُورًا!
+الْعَمُّ: شُكْرًا. بَارَكَ اللهُ فِيكَ.
+الْجَارُ: الْحَمْدُ لِلَّهِ عَلَى السَّلَامَةِ! كَيْفَ كَانَتِ الرِّحْلَةُ؟
+الْعَمُّ: كَانَتْ طَوِيلَةً وَجَمِيلَةً. تَفَضَّلُوا!
+al-jār is the neighbour; tafaḍḍalū means "please, come in" to several people.
+S: Ask the traveller. Two more questions, with answers:
+مَتَى رَجَعْتَ؟
+رَجَعْتُ أَمْسِ.
+مَنْ كَانَ مَعَكَ؟
+كَانَتْ أُمِّي مَعِي.
+When did you come back? I came back yesterday. Who was with you? My mother was with me.
+S: Act. Groups of four choose their traveller: a pilgrim, a grandmother from the village, a brother from the university. They greet, ask two questions and offer water. Each group uses the greeting that fits its traveller.
+B: the pilgrimage: الْحَجُّ
+a pilgrim: حَاجٌّ / حَاجَّةٌ
+a journey: رِحْلَةٌ
+To a pilgrim:
+حَجًّا مَبْرُورًا وَسَعْيًا مَشْكُورًا!
+To every traveller:
+الْحَمْدُ لِلَّهِ عَلَى السَّلَامَةِ!
+Answer: Thank you. May God bless you. (to a man, to a woman)
+شُكْرًا. بَارَكَ اللهُ فِيكَ. / شُكْرًا. بَارَكَ اللهُ فِيكِ.
+How was the journey?
+كَيْفَ كَانَتِ الرِّحْلَةُ؟
+It was long and beautiful.
+كَانَتْ طَوِيلَةً وَجَمِيلَةً.
+When did you come back?
+مَتَى رَجَعْتَ؟
+I came back yesterday.
+رَجَعْتُ أَمْسِ.
+We greet, we listen to the story of the journey, and we do not stay too long, because the traveller is tired.
+E: Which greeting is for every traveller?|الْحَمْدُ لِلَّهِ عَلَى السَّلَامَةِ!
+After which journey does one say ḥajjan mabrūran?|After the pilgrimage to Mecca
+What does this question mean? كَيْفَ كَانَتِ الرِّحْلَةُ؟|How was the journey?
+Write in Arabic: I came back yesterday.|رَجَعْتُ أَمْسِ.
+What does one answer to a good greeting of this kind?|For example: شُكْرًا. بَارَكَ اللهُ فِيكَ.
+Why does khabar kāna end in -an here? كَانَتْ طَوِيلَةً.|Because kāna gives its second part fatḥa.
+C: The traveller of the beginning comes in again with the bag. This time the whole class stands up and greets in Arabic, and the traveller answers.
+T: Learn the greeting for every traveller by heart and use it once this week.
+Write a talk of four lines with somebody who has come back from Abuja.|For example: الْحَمْدُ لِلَّهِ عَلَى السَّلَامَةِ! شُكْرًا. كَيْفَ كَانَتِ الرِّحْلَةُ؟ كَانَتْ جَمِيلَةً.
+Ask an older person about the longest journey of his or her life. Tell it in three English sentences.
+=== A j2-arabic-2-07 2 2 | 3
+W previous_knowledge
+Students have counted to twelve in Arabic in Primary and can read a clock in English.
+R introduction
+"All of them ask the same question."
+=>
+"All of them ask the same question." Count once together in Arabic from one to twelve and write the words one to five on the board:
+وَاحِدٌ، اِثْنَانِ، ثَلَاثَةٌ، أَرْبَعَةٌ، خَمْسَةٌ
+=== N 2 3 | 3 | فِي الْمَطَارِ (١): قَاعَةُ الْوُصُولِ | At the airport: words for those who arrive | 40
+O: name eight people, places and things of an airport in Arabic
+point to the five stations of an arriving traveller in order
+build phrases with two nouns such as "the hall of the bags"
+say when and where an aeroplane landed
+M: Chalkboard, Figure 1, chairs and cards with the names of the stations.
+P: Students can tell the time and know the iḍāfa.
+I: Make the sound of a landing aeroplane with the class: very soft, louder, the wheels touch the ground, silence. "Welcome! You have landed. Your feet are on the ground, but you are not yet outside. What must happen before you can hug your family?" Collect ideas. Nobody has to have flown before.
+S: The words. Say, repeat and let students find the words they can already half understand.
+an aeroplane: طَائِرَةٌ
+an airport: مَطَارٌ
+it landed: هَبَطَتْ
+the traveller, the travellers: الْمُسَافِرُ / الْمُسَافِرُونَ
+a passport: جَوَازُ سَفَرٍ
+an officer: مُوَظَّفٌ / مُوَظَّفَةٌ
+a row, a queue: صَفٌّ
+customs: الْجَمَارِكُ
+ṣaff is also the row of students in a school yard.
+S: Halls of an airport. Arabic builds these names as iḍāfa: first the hall, then what it is for.
+قَاعَةُ الْوُصُولِ
+قَاعَةُ الْحَقَائِبِ
+مُوَظَّفُ الْجَوَازَاتِ
+بَابُ الْمَطَارِ
+The arrivals hall, the hall of the bags, the passport officer, the gate of the airport. Ask for the two rules: no al- and no tanwīn on the first word, kasra on the second. al-ḥaqāʾib is the plural of ḥaqība.
+S: Five stations. Draw Figure 1. A finger travels from right to left; the class names each station. Then cover the words and ask, "What comes after the passport officer?"
+1 الطَّائِرَةُ
+2 مُوَظَّفُ الْجَوَازَاتِ
+3 قَاعَةُ الْحَقَائِبِ
+4 الْجَمَارِكُ
+5 بَابُ الْمَطَارِ
+At the customs an officer may look into the bags, because some goods are forbidden or must be paid for. All this belongs to a journey from another country. After a flight inside Nigeria the way is shorter.
+S: When and where? Join the clock with the aeroplane.
+هَبَطَتِ الطَّائِرَةُ فِي مَطَارِ أَبُوجَا.
+هَبَطَتِ الطَّائِرَةُ فِي السَّاعَةِ الْعَاشِرَةِ.
+مَتَى هَبَطَتِ الطَّائِرَةُ؟
+The aeroplane landed at the airport of Abuja, at ten o'clock. When did the aeroplane land? Write four times and four towns on the board; pairs ask and answer.
+S: Airport of chairs. Place the cards of the stations in the room. Five students walk the way with their school bags while the class says each station. Change the travellers twice.
+B: an aeroplane: طَائِرَةٌ
+an airport: مَطَارٌ
+the travellers: الْمُسَافِرُونَ
+a passport: جَوَازُ سَفَرٍ
+a queue: صَفٌّ
+The way of those who arrive:
+1 the aeroplane: الطَّائِرَةُ
+2 the passport officer: مُوَظَّفُ الْجَوَازَاتِ
+3 the hall of the bags: قَاعَةُ الْحَقَائِبِ
+4 the customs: الْجَمَارِكُ
+5 the gate of the airport: بَابُ الْمَطَارِ
+The aeroplane landed at ten o'clock.
+هَبَطَتِ الطَّائِرَةُ فِي السَّاعَةِ الْعَاشِرَةِ.
+When did the aeroplane land?
+مَتَى هَبَطَتِ الطَّائِرَةُ؟
+The names of halls and officers are iḍāfa: the first word has no al-, the second ends in kasra.
+E: What does this mean? قَاعَةُ الْحَقَائِبِ|The hall of the bags
+Write in Arabic: an airport.|مَطَارٌ
+Where does the traveller go first after leaving the aeroplane?|To the passport officer: مُوَظَّفُ الْجَوَازَاتِ
+What does this question mean? مَتَى هَبَطَتِ الطَّائِرَةُ؟|When did the aeroplane land?
+Put "the gate" and "the airport" together in Arabic.|بَابُ الْمَطَارِ
+Write in Arabic: at two o'clock.|فِي السَّاعَةِ الثَّانِيَةِ
+C: Call a station; the class calls the next one. At "the gate of the airport" everybody waves and says "ahlan wa-sahlan".
+T: Draw the way of the traveller with five stations and write the Arabic names.
+Write three sentences: the aeroplane landed in Kano, in Lagos, in Cairo, each with another hour.|For example: هَبَطَتِ الطَّائِرَةُ فِي كَانُو فِي السَّاعَةِ الْوَاحِدَةِ.
+Find the two nouns and translate: سَاعَةُ الْوُصُولِ ، جَوَازُ الْمُسَافِرِ|the hour of arrival; the passport of the traveller
+=== N 2 4 | 3 | نَصٌّ: فِي الْمَطَارِ (٢) | Reading a text: Umar and his mother arrive | 40
+O: read a text of nine sentences about an airport aloud
+answer five questions on the text
+find the past verbs of the text and say who acts
+tell the text in the right order with the help of five words
+M: Chalkboard, the text on cardboard, the drawing of the five stations from the last lesson.
+P: Students know the words of the airport, the five stations and the past verb.
+I: Write five hours on the board and ask, "An aeroplane comes from Cairo. At which hour does it land?" Each row bets on one hour. "Listen to the text and you will know which row has won."
+S: Listen for one thing. Read the text once while the books are closed. The students listen only for the hour. The winning row may choose the first reader.
+جَاءَ عُمَرُ وَأُمُّهُ مِنَ الْقَاهِرَةِ.
+هَبَطَتِ الطَّائِرَةُ فِي أَبُوجَا فِي السَّاعَةِ الثَّالِثَةِ.
+وَقَفَ الْمُسَافِرُونَ فِي صَفٍّ وَاحِدٍ.
+نَظَرَ الْمُوَظَّفُ إِلَى الْجَوَازِ وَقَالَ: أَهْلًا وَسَهْلًا!
+ثُمَّ ذَهَبَ عُمَرُ إِلَى قَاعَةِ الْحَقَائِبِ وَأَخَذَ الْحَقِيبَةَ.
+فِي الْجَمَارِكِ فَتَحَتِ الْأُمُّ الْحَقِيبَةَ.
+قَالَتِ الْمُوَظَّفَةُ: شُكْرًا! مَعَ السَّلَامَةِ!
+خَرَجَ عُمَرُ وَأُمُّهُ مِنَ الْمَطَارِ.
+كَانَ الْأَبُ عِنْدَ الْبَابِ.
+S: Read and understand. Uncover the text. Umar and his mother came from Cairo. The aeroplane landed in Abuja at three o'clock. The travellers stood in one queue. The officer looked at the passport and said, "Welcome!" Then Umar went to the hall of the bags and took the bag. At the customs the mother opened the bag. The officer said, "Thank you! Goodbye!" Umar and his mother went out of the airport. The father was at the door. Read in turn, one sentence each.
+S: Verbs in the past. Students underline them and name the person. Write the list on the board; they know most of them.
+he stood: وَقَفَ
+he looked at: نَظَرَ إِلَى
+he took: أَخَذَ
+he opened: فَتَحَ
+he went out: خَرَجَ
+Show two verbs with -at: habaṭat, because the aeroplane is feminine, and fataḥat, because the mother opens. Before al- we say -ati.
+S: Questions. Pairs ask and answer, then the class.
+مِنْ أَيْنَ جَاءَ عُمَرُ؟
+مَتَى هَبَطَتِ الطَّائِرَةُ؟
+أَيْنَ أَخَذَ عُمَرُ الْحَقِيبَةَ؟
+مَنْ فَتَحَ الْحَقِيبَةَ؟
+مَنْ كَانَ عِنْدَ الْبَابِ؟
+S: Tell it again. Rub out the text and leave five words: the aeroplane, a queue, the passport, the bag, the door. Students tell the story sentence by sentence; each says one. Then they look at their drawing of the five stations and check if one is missing.
+B: فِي الْمَطَارِ
+جَاءَ عُمَرُ وَأُمُّهُ مِنَ الْقَاهِرَةِ.
+هَبَطَتِ الطَّائِرَةُ فِي أَبُوجَا فِي السَّاعَةِ الثَّالِثَةِ.
+وَقَفَ الْمُسَافِرُونَ فِي صَفٍّ وَاحِدٍ.
+نَظَرَ الْمُوَظَّفُ إِلَى الْجَوَازِ وَقَالَ: أَهْلًا وَسَهْلًا!
+أَخَذَ عُمَرُ الْحَقِيبَةَ.
+فِي الْجَمَارِكِ فَتَحَتِ الْأُمُّ الْحَقِيبَةَ.
+خَرَجَ عُمَرُ وَأُمُّهُ مِنَ الْمَطَارِ.
+كَانَ الْأَبُ عِنْدَ الْبَابِ.
+he stood: وَقَفَ
+he looked at: نَظَرَ إِلَى
+he took: أَخَذَ
+he opened: فَتَحَ
+he went out: خَرَجَ
+The text has five stations: aeroplane, passport officer, hall of the bags, customs, gate. fataḥat ends in -at, because a woman acts; before al- we say fataḥati.
+E: From where did Umar and his mother come?|From Cairo: مِنَ الْقَاهِرَةِ
+When did the aeroplane land? Answer in Arabic.|فِي السَّاعَةِ الثَّالِثَةِ
+How did the travellers stand?|In one queue: فِي صَفٍّ وَاحِدٍ
+Who opened the bag at the customs?|The mother: الْأُمُّ
+What does this verb mean? خَرَجَ|He went out
+Put "open" into the right form: ____ فَاطِمَةُ الْبَابَ.|فَتَحَتْ فَاطِمَةُ الْبَابَ.
+C: Read the text a last time and make two mistakes on purpose, for example "at nine o'clock" or "the father opened the bag". Whoever hears a mistake stands up and repairs it in Arabic.
+T: Copy the text from the board and read it twice aloud.
+Change the traveller: a girl, Salma, comes alone. Write the first five sentences new.|For example: جَاءَتْ سَلْمَى مِنَ الْقَاهِرَةِ. هَبَطَتِ الطَّائِرَةُ فِي أَبُوجَا. وَقَفَتْ سَلْمَى فِي الصَّفِّ. نَظَرَ الْمُوَظَّفُ إِلَى جَوَازِهَا. أَخَذَتْ سَلْمَى حَقِيبَتَهَا.
+Write how the traveller and the father might greet each other, in two Arabic lines.|For example: الْحَمْدُ لِلَّهِ عَلَى السَّلَامَةِ! شُكْرًا يَا أَبِي!
+=== N 2 5 | 3 | فِي الْمَطَارِ (٣): نَقِفُ فِي الصَّفِّ | At the airport: signs, questions and good order | 40
+O: read six Arabic signs of public places
+answer the questions of an officer politely
+ask for the exit and the hall of the bags
+give two reasons why people stand in a queue
+M: Chalkboard, Figure 1, paper passports folded from half sheets.
+P: Students have read the text about Umar and his mother at the airport.
+I: Put one sweet, or a piece of chalk, on the desk and say, "Who wants it may come!" Stop the crowd before anybody is pushed. "Now do it again in one row." Ask, "What was different? Who was lost in the first try?" (The small and the quiet ones.)
+S: Six signs. Draw Figure 1. Students read and guess from the small pictures.
+entrance: الدُّخُولُ
+exit: الْخُرُوجُ
+information: الِاسْتِعْلَامَاتُ
+waiting hall: قَاعَةُ الِانْتِظَارِ
+stop! قِفْ!
+stand in the queue: قِفْ فِي الصَّفِّ
+dukhūl comes from dakhala, he went in; khurūj comes from kharaja, he went out. Say "I am going home"; the class points to the right sign.
+S: Questions of the officer. Read with two voices, then pairs repeat.
+الْمُوَظَّفُ: جَوَازُكِ مِنْ فَضْلِكِ.
+هَاجَرُ: تَفَضَّلْ.
+الْمُوَظَّفُ: مِنْ أَيْنَ جِئْتِ؟
+هَاجَرُ: جِئْتُ مِنَ الْقَاهِرَةِ.
+الْمُوَظَّفُ: كَمْ يَوْمًا كُنْتِ هُنَاكَ؟
+هَاجَرُ: كُنْتُ هُنَاكَ سَبْعَةَ أَيَّامٍ.
+الْمُوَظَّفُ: هَلْ هٰذِهِ حَقِيبَتُكِ؟
+هَاجَرُ: نَعَمْ، إِنَّهَا حَقِيبَتِي.
+الْمُوَظَّفُ: شُكْرًا. أَهْلًا وَسَهْلًا!
+Your passport, please. Here you are. Where did you come from? I came from Cairo. How many days were you there? I was there seven days. Is this your bag? Yes, it is indeed my bag. Thank you. Welcome!
+S: Ask the way. Three useful questions with one pattern:
+أَيْنَ الْخُرُوجُ مِنْ فَضْلِكَ؟
+أَيْنَ قَاعَةُ الْحَقَائِبِ؟
+أَيْنَ الصَّفُّ؟
+Answers: "here", "there", "behind this door".
+هُنَا
+هُنَاكَ
+خَلْفَ هٰذَا الْبَابِ
+S: Why a queue? Discuss where else people queue: bank, clinic, bus stop, tap. Collect reasons: it is fair, nobody is pushed, children and old people are safe, the officer can work faster. We also obey signs and officers, because the rules protect everybody; an officer, for his or her part, treats all people alike. We let a sick or a very old person go first. At an airport nobody carries a bag for a stranger.
+S: The passport desk. Turn two desks round. Students fold a passport and write name and country in Arabic in it. They queue, show it, answer two questions and go to the exit. The officer changes after five travellers.
+B: entrance: الدُّخُولُ
+exit: الْخُرُوجُ
+information: الِاسْتِعْلَامَاتُ
+waiting hall: قَاعَةُ الِانْتِظَارِ
+Stop! قِفْ!
+Your passport, please. (to a boy, to a girl)
+جَوَازُكَ مِنْ فَضْلِكَ. / جَوَازُكِ مِنْ فَضْلِكِ.
+Where did you come from? (to a boy, to a girl)
+مِنْ أَيْنَ جِئْتَ؟ / مِنْ أَيْنَ جِئْتِ؟
+I came from Cairo.
+جِئْتُ مِنَ الْقَاهِرَةِ.
+Is this your bag?
+هَلْ هٰذِهِ حَقِيبَتُكَ؟ / هَلْ هٰذِهِ حَقِيبَتُكِ؟
+Where is the exit, please?
+أَيْنَ الْخُرُوجُ مِنْ فَضْلِكَ؟
+We stand in the queue because it is fair and safe. We let the sick and the very old go first.
+E: What does this sign mean? الْخُرُوجُ|Exit
+Which sign do you need to go into a building? Write it in Arabic.|الدُّخُولُ
+What does the officer want? جَوَازُكَ مِنْ فَضْلِكَ.|The passport
+Answer in Arabic: مِنْ أَيْنَ جِئْتَ؟|For example: جِئْتُ مِنْ كَانُو.
+Give two reasons for a queue.|For example: it is fair; nobody is pushed.
+What does this question mean? كَمْ يَوْمًا كُنْتَ هُنَاكَ؟|How many days were you there?
+C: Put the piece of chalk on the desk once more. The class forms one row without a word. Count the seconds and compare with the crowd of the beginning.
+T: Draw three signs for your school with Arabic words, for example entrance, exit and "stand in the queue".
+Write the talk with the officer for a boy and change the town and the days.|The forms for a boy: جَوَازُكَ مِنْ فَضْلِكَ. مِنْ أَيْنَ جِئْتَ؟ كَمْ يَوْمًا كُنْتَ هُنَاكَ؟ هَلْ هٰذِهِ حَقِيبَتُكَ؟
+Watch a queue in your town and write in two English sentences what goes well and what does not.
+=== N 2 6 | 7 | أَنَّ وَلٰكِنَّ | The sisters of inna: that and but | 40
+O: join two sentences with anna, "that"
+join two sentences with lākinna, "but"
+give the noun after both words fatḥa
+tell inna and anna apart by their place in the sentence
+M: Chalkboard, Figure 1, coloured chalk.
+P: Students know inna with nouns and with joined pronouns.
+I: Say, "Our classroom is small." Let the class protest or agree, then add, "... but?" Students finish the sentence in English: but it is clean, but we laugh a lot. "The word 'but' turns the sentence round like a key. In Arabic it is a sister of inna, and sisters do the same work."
+S: Two sisters. Write them beside inna. All three end in -nna, and after all three the noun takes fatḥa.
+indeed: إِنَّ
+that: أَنَّ
+but: لٰكِنَّ
+In lākinna the long ā is spoken, but no alif is written in the line; a small alif stands above.
+S: anna in the middle. Two sentences become one.
+الْمُدَرِّسُ فِي الْفَصْلِ.
+أَعْرِفُ أَنَّ الْمُدَرِّسَ فِي الْفَصْلِ.
+الطَّائِرَةُ كَبِيرَةٌ.
+سَمِعْتُ أَنَّ الطَّائِرَةَ كَبِيرَةٌ.
+The teacher is in the class. I know that the teacher is in the class. The aeroplane is big. I heard that the aeroplane is big. inna opens a sentence, hamza below; anna stands in the middle after verbs such as "I know" and "I heard", hamza above. Note one exception for later: after qāla, "he said", Arabic uses inna.
+S: lākinna joins opposites. Draw Figure 1. It stands between two sentences that do not seem to fit together.
+الْبَيْتُ صَغِيرٌ، لٰكِنَّ الْحَدِيقَةَ كَبِيرَةٌ.
+الطَّعَامُ قَلِيلٌ، لٰكِنَّ الطَّعَامَ لَذِيذٌ.
+The house is small, but the garden is big. The food is little, but the food is tasty. In the second sentence we can put a pronoun, as after inna:
+الطَّعَامُ قَلِيلٌ، لٰكِنَّهُ لَذِيذٌ.
+S: Finish it. Read the first half; students finish with lākinna. Accept every correct idea.
+الْكِتَابُ قَدِيمٌ، لٰكِنَّهُ ...
+الْمَدْرَسَةُ بَعِيدَةٌ، لٰكِنَّهَا ...
+السَّيَّارَةُ جَمِيلَةٌ، لٰكِنَّ الطَّرِيقَ ...
+The book is old, but it ... The school is far, but it ... The car is beautiful, but the road ...
+S: News round. One student whispers a sentence to a neighbour, for example "al-bābu maftūḥun". The neighbour tells the class: samiʿtu anna l-bāba maftūḥun. The class checks the fatḥa. Go round until ten have spoken.
+سَمِعْتُ أَنَّ الْبَابَ مَفْتُوحٌ.
+B: Sisters of inna: the noun behind them takes fatḥa, the khabar keeps ḍamma.
+that: أَنَّ
+I know that the teacher is in the class.
+أَعْرِفُ أَنَّ الْمُدَرِّسَ فِي الْفَصْلِ.
+I heard that the aeroplane is big.
+سَمِعْتُ أَنَّ الطَّائِرَةَ كَبِيرَةٌ.
+but: لٰكِنَّ
+The house is small, but the garden is big.
+الْبَيْتُ صَغِيرٌ، لٰكِنَّ الْحَدِيقَةَ كَبِيرَةٌ.
+The food is little, but it is tasty.
+الطَّعَامُ قَلِيلٌ، لٰكِنَّهُ لَذِيذٌ.
+inna stands at the beginning, hamza below the alif. anna stands in the middle, hamza above the alif. lākinna joins two sentences that are opposites.
+E: What does this word mean? لٰكِنَّ|But
+Which word fits? أَعْرِفُ (إِنَّ / أَنَّ) الْبَابَ مَفْتُوحٌ.|أَعْرِفُ أَنَّ الْبَابَ مَفْتُوحٌ.
+Put the right sign on the noun: سَمِعْتُ أَنَّ (الْمُدِيرُ) مَرِيضٌ.|سَمِعْتُ أَنَّ الْمُدِيرَ مَرِيضٌ.
+What does this sentence mean? الْوَلَدُ صَغِيرٌ، لٰكِنَّهُ قَوِيٌّ.|The boy is small, but he is strong.
+Write in Arabic: but the garden|لٰكِنَّ الْحَدِيقَةَ
+Where does the hamza of anna stand?|Above the alif
+C: Each student says one honest sentence with lākinna about the school day: what was hard, but good. Write the three best on the board and read them together.
+T: Write three sentences with "I know that" and two with lākinna.|For example: أَعْرِفُ أَنَّ الْكِتَابَ جَدِيدٌ. الطَّرِيقُ طَوِيلٌ، لٰكِنَّهُ جَمِيلٌ.
+Join with lākinna: الْقَمِيصُ قَدِيمٌ. الْقَمِيصُ نَظِيفٌ.|الْقَمِيصُ قَدِيمٌ، لٰكِنَّهُ نَظِيفٌ.
+Look through the text about the airport and add one sentence with lākinna.|For example: الْحَقِيبَةُ كَبِيرَةٌ، لٰكِنَّهَا خَفِيفَةٌ.
+=== A j2-arabic-1-07 2 7 | 6
+W previous_knowledge
+Students know the verbs "play" and "like", the word malʿab and the iḍāfa.
+=== N 2 8 | 6 | التَّرْجَمَةُ (١): الْمَلْعَبُ | Translation: a text about the playground into English | 40
+O: translate a text of seven sentences from Arabic into good English
+state four rules for the way from Arabic into English
+choose the right English word with the help of the whole sentence
+compare two translations and say which is better
+M: Chalkboard, Figure 1, the text on cardboard, paper.
+P: Students know the names of sports, the past verb, mā and lākinna.
+I: Write this "translation" on the board: "Played Yusuf ball the foot." Ask, "Every word is there. Why does nobody talk like this?" The class repairs it. "A translator carries the meaning, not the words one by one. Today you are the translators."
+S: Read the whole text first. Nobody writes yet. Read twice and ask in English: Where are we? Who plays what? Who does not play?
+فِي مَدِينَتِنَا مَلْعَبٌ وَاسِعٌ.
+يَوْمَ السَّبْتِ ذَهَبْتُ مَعَ أَصْدِقَائِي إِلَى الْمَلْعَبِ.
+لَعِبَ يُوسُفُ كُرَةَ الْقَدَمِ.
+وَلَعِبَتْ هُدَى الْكُرَةَ الطَّائِرَةَ.
+أُخْتِي مَا لَعِبَتْ، لٰكِنَّهَا جَلَسَتْ تَحْتَ شَجَرَةٍ وَقَرَأَتْ كِتَابًا.
+كَانَ الْجَوُّ جَمِيلًا.
+فِي الْمَسَاءِ رَجَعْنَا إِلَى بُيُوتِنَا.
+Explain two words: wāsiʿ means wide, al-jaww the weather.
+S: Four rules for the way into English. Draw Figure 1 and find an example for each in the text.
+1 The verb moves behind the doer: "played Yusuf" becomes "Yusuf played".
+2 The describing word moves before the noun: "a playground wide" becomes "a wide playground".
+3 English needs small words that Arabic does not write: is, are, a, an, there is.
+4 Two nouns side by side need "of", or one English word: "ball of the foot" is football.
+S: Translate. Do the first sentence together. Word for word it says "In our town a playground wide". Good English: "There is a wide playground in our town." Pairs translate the rest, one sentence each in turn. Walk round and ask, "Would your friend say it like this?"
+S: Compare. Two pairs read their translations. Put this one beside them:
+There is a wide playground in our town. On Saturday I went to the playground with my friends. Yusuf played football, and Huda played volleyball. My sister did not play, but she sat under a tree and read a book. The weather was beautiful. In the evening we went back to our homes.
+Different words may be equally good: field or playground, lovely or beautiful. Wrong is only what changes the meaning.
+S: One word, several meanings. Show that the sentence decides.
+قَرَأَتْ كِتَابًا
+قَرَأَتِ الْكِتَابَ
+She read a book; she read the book. Students find out which small sign makes the difference: al- or tanwīn.
+B: wide: وَاسِعٌ
+the weather: الْجَوُّ
+There is a wide playground in our town.
+فِي مَدِينَتِنَا مَلْعَبٌ وَاسِعٌ.
+Yusuf played football.
+لَعِبَ يُوسُفُ كُرَةَ الْقَدَمِ.
+My sister did not play, but she read a book.
+أُخْتِي مَا لَعِبَتْ، لٰكِنَّهَا قَرَأَتْ كِتَابًا.
+The weather was beautiful.
+كَانَ الْجَوُّ جَمِيلًا.
+In the evening we went back to our homes.
+فِي الْمَسَاءِ رَجَعْنَا إِلَى بُيُوتِنَا.
+From Arabic into English:
+1 The doer comes before the verb.
+2 The describing word comes before the noun.
+3 Add is, are, a, an, there is.
+4 For two nouns use "of" or one word.
+Read the whole text first. At the end read only your English: does it sound natural?
+E: Translate: لَعِبَ أَخِي كُرَةَ السَّلَّةِ.|My brother played basketball.
+Translate: فِي الْمَدْرَسَةِ حَدِيقَةٌ جَمِيلَةٌ.|There is a beautiful garden in the school.
+Translate: مَا رَجَعْنَا أَمْسِ.|We did not come back yesterday.
+Which English word must be added here? الْجَوُّ جَمِيلٌ.|is: The weather is beautiful.
+Repair the translation "a tree big".|a big tree
+What does a translator do first?|He or she reads the whole text.
+C: Return to the funny sentence of the beginning. Let the class make another one from the text, word for word, and laugh about it. Then somebody gives the right translation at once.
+T: Write a clean copy of your translation.
+Translate into English: ذَهَبَتْ سَلْمَى إِلَى السُّوقِ الْكَبِيرِ. كَانَ السُّوقُ مَفْتُوحًا.|Salma went to the big market. The market was open.
+Say one sentence in a language of your home and translate it into English word for word. Write what you have to change.
+=== N 2 9 | 6 | التَّرْجَمَةُ (٢): إِلَى الْعَرَبِيَّةِ | Translation: a short text into Arabic | 40
+O: translate six English sentences into Arabic
+avoid five common mistakes of English speakers
+check a translation with a list of five questions
+translate the Arabic text back into English and compare the meaning
+M: Chalkboard, Figure 1, paper, exercise books with vocabulary.
+P: Students have translated a text into English and know four rules about order and small words.
+I: Read a sign that somebody translated carelessly: "Here is the meat of my mother fresh." Ask what the trader wanted to say. (My mother's meat is fresh? My mother sells fresh meat here?) "Bad translations sell nothing. Today we go the other way, into Arabic, and there are five holes in the road."
+S: Five holes. Draw Figure 1. Write the English sentence, let the class try, then give the answer.
+The market is big.
+السُّوقُ كَبِيرٌ.
+I have a brother.
+عِنْدِي أَخٌ.
+a new shirt
+قَمِيصٌ جَدِيدٌ
+The girl went.
+ذَهَبَتِ الْبِنْتُ.
+my mother's bag
+حَقِيبَةُ أُمِّي
+Hole 1: no word for "is". Hole 2: "have" is ʿindī, with me. Hole 3: the describing word goes behind. Hole 4: a feminine doer needs -at. Hole 5: in an iḍāfa the thing comes first, then the owner.
+S: The text. Read it in English and let students mark the holes before they write.
+My mother went to the market yesterday. She did not find fish, but she found fresh meat. The market was far. My sister was with her. I have a new shirt now! It is indeed beautiful.
+New words: meat, laḥm; fish, samak; fresh, ṭāzaj; now, al-āna.
+لَحْمٌ طَازَجٌ
+سَمَكٌ
+الْآنَ
+S: Translate in pairs. Each pair writes one sentence on a strip; the class puts the strips together. Then compare.
+ذَهَبَتْ أُمِّي إِلَى السُّوقِ أَمْسِ.
+مَا وَجَدَتْ سَمَكًا، لٰكِنَّهَا وَجَدَتْ لَحْمًا طَازَجًا.
+كَانَ السُّوقُ بَعِيدًا.
+كَانَتْ أُخْتِي مَعَهَا.
+عِنْدِي قَمِيصٌ جَدِيدٌ الْآنَ!
+إِنَّهُ جَمِيلٌ.
+S: Check like a professional. Five questions: 1 Is the verb masculine or feminine? 2 Does the describing word stand behind the noun and copy it? 3 Did I write something for "is"? Out with it! 4 Which signs do kāna and inna give? 5 Is anything missing? Partners check each other's work with a pencil.
+S: Translate back. One student reads an Arabic sentence, another says it in English without looking at the board. If the meaning is still the same, the translation was good.
+B: Five holes on the way into Arabic:
+1 no word for "is": السُّوقُ كَبِيرٌ.
+2 "I have" is ʿindī: عِنْدِي أَخٌ.
+3 the describing word goes behind: قَمِيصٌ جَدِيدٌ
+4 a feminine doer needs -at: ذَهَبَتِ الْبِنْتُ.
+5 first the thing, then the owner: حَقِيبَةُ أُمِّي
+My mother went to the market yesterday.
+ذَهَبَتْ أُمِّي إِلَى السُّوقِ أَمْسِ.
+She did not find fish, but she found fresh meat.
+مَا وَجَدَتْ سَمَكًا، لٰكِنَّهَا وَجَدَتْ لَحْمًا طَازَجًا.
+The market was far.
+كَانَ السُّوقُ بَعِيدًا.
+I have a new shirt now.
+عِنْدِي قَمِيصٌ جَدِيدٌ الْآنَ.
+At the end we translate back and compare.
+E: Translate: The house is new.|الْبَيْتُ جَدِيدٌ.
+Translate: I have a book.|عِنْدِي كِتَابٌ.
+Translate: a big school|مَدْرَسَةٌ كَبِيرَةٌ
+Translate: Maryam went to the house.|ذَهَبَتْ مَرْيَمُ إِلَى الْبَيْتِ.
+Translate: my brother's pen|قَلَمُ أَخِي
+Repair: الْبِنْتُ جَلَسَ.|الْبِنْتُ جَلَسَتْ.
+C: Write the sentence "My father's car is new" on the board. Count how many of the five holes it has (two: no "is", thing before owner). The class translates it in one voice.
+سَيَّارَةُ أَبِي جَدِيدَةٌ.
+T: Translate: My sister was ill yesterday. She is in the house now, but she is happy.|كَانَتْ أُخْتِي مَرِيضَةً أَمْسِ. هِيَ فِي الْبَيْتِ الْآنَ، لٰكِنَّهَا سَعِيدَةٌ.
+Write four English sentences about your last market day and translate them into Arabic.
+Copy the five holes and add an example of your own for each.
+=== N 2 10 | 1 | عِبَارَاتٌ عَرَبِيَّةٌ: عِنْدَ الْحَرِيقِ | Arabic expressions: when there has been a fire | 40
+C1: Ask beforehand if a student has lost home or family in a fire; such a student decides whether to take part. No flame is lit in this lesson. Teach clearly: get out, call for help, never go back in. The fire number 112 is for real emergencies only.
+O: say words of sympathy to a family after a fire
+offer help in Arabic with two sentences
+name four words about a fire
+list four safe steps in the right order
+M: Chalkboard, Figure 1, paper for a help list.
+P: Students know words of sorrow such as "my heart is with you", commands and the past verb.
+I: Stand in silence for a moment, then say quietly, "A family in our street has lost its kitchen to a fire. Everybody is alive. You meet the mother in the morning. What is your first sentence?" Let three students try in English. Talk about what comforts and what does not.
+S: The words. Say and repeat.
+a fire (an accident): حَرِيقٌ
+smoke: دُخَانٌ
+the firefighters: رِجَالُ الْإِطْفَاءِ
+help, aid: مُسَاعَدَةٌ
+S: Words of sympathy. Three sentences, from general to special.
+الْحَمْدُ لِلَّهِ عَلَى سَلَامَتِكُمْ.
+قُلُوبُنَا مَعَكُمْ.
+عَوَّضَكُمُ اللهُ خَيْرًا.
+"Praise be to God that you are safe." "Our hearts are with you." "May God give you something good in its place." Among Muslims one also hears this short sentence:
+كَفَّارَةٌ إِنْ شَاءَ اللهُ.
+It expresses the hope that the loss may wipe out faults. It is said only to Muslims who know it, and never as a reproach. To all families the first two sentences fit.
+S: Offer help. Words are good, hands are better. Read the talk with two voices.
+الْجَارَةُ: الْحَمْدُ لِلَّهِ عَلَى سَلَامَتِكُمْ!
+الْأُمُّ: شُكْرًا لَكُمْ. كُلُّنَا بِخَيْرٍ.
+الْجَارَةُ: هَلْ تَحْتَاجُونَ إِلَى مُسَاعَدَةٍ؟
+الْأُمُّ: نَعَمْ. لَيْسَ عِنْدَنَا طَعَامٌ.
+الْجَارَةُ: تَفَضَّلُوا إِلَى بَيْتِنَا. نَحْنُ مَعَكُمْ.
+Praise be to God that you are safe! Thank you. We are all well. Do you need help? Yes. We have no food. Please, come to our house. We are with you.
+S: What to do in a fire. Draw Figure 1 and act the four steps without any real fire.
+1 اُخْرُجْ مِنَ الْبَيْتِ!
+2 قِفْ بَعِيدًا!
+3 اِتَّصِلْ بِرِجَالِ الْإِطْفَاءِ!
+4 لَا تَرْجِعْ إِلَى الْبَيْتِ!
+Go out of the house; stand far away; call the firefighters; do not go back into the house. In smoke one goes low, because the better air is near the floor. Nobody goes back for a phone or a bag. Burning oil is never put out with water.
+S: The help list. Groups write what a family needs in the first three days: a place to sleep, food, clothes, school books. Beside two things they write the Arabic word. What can students give without money?
+طَعَامٌ
+مَلَابِسُ
+B: a fire: حَرِيقٌ
+smoke: دُخَانٌ
+the firefighters: رِجَالُ الْإِطْفَاءِ
+help: مُسَاعَدَةٌ
+Praise be to God that you are safe.
+الْحَمْدُ لِلَّهِ عَلَى سَلَامَتِكُمْ.
+Our hearts are with you.
+قُلُوبُنَا مَعَكُمْ.
+May God give you something good in its place.
+عَوَّضَكُمُ اللهُ خَيْرًا.
+Do you need help?
+هَلْ تَحْتَاجُونَ إِلَى مُسَاعَدَةٍ؟
+We are with you.
+نَحْنُ مَعَكُمْ.
+In a fire: 1 go out, 2 stand far away, 3 call for help, 4 do not go back. In smoke we go low. No thing is worth a life.
+E: What does this word mean? حَرِيقٌ|A fire
+Say in Arabic: Our hearts are with you.|قُلُوبُنَا مَعَكُمْ.
+What does this question mean? هَلْ تَحْتَاجُونَ إِلَى مُسَاعَدَةٍ؟|Do you need help?
+What is the first thing to do when a house burns?|Go out of the house: اُخْرُجْ مِنَ الْبَيْتِ!
+May you go back for your phone?|No, never.
+Why do we go low in smoke?|The better air is near the floor.
+C: Each student says to the neighbour one sentence of sympathy and one offer of help, calmly and with a look into the eyes. End with the first rule: everybody points to the door and says "ukhruj".
+T: Write a short message to a family after a fire: two Arabic sentences and two English ones.|For example: الْحَمْدُ لِلَّهِ عَلَى سَلَامَتِكُمْ. نَحْنُ مَعَكُمْ.
+Draw the two ways out of your home and show them to your family.
+Put into the right order: call for help, stand far away, go out of the house.|Go out of the house, stand far away, call for help.

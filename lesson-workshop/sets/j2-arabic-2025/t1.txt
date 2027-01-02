@@ -1,0 +1,363 @@
+=== K j2-arabic-2-01 1 1 | 2
+=== K j2-arabic-2-02 1 2 | 2
+=== K j2-arabic-3-04 1 3 | 2,3
+=== A j2-arabic-3-05 1 4 | 2
+R previous_knowledge
+Students know the separate pronouns, the iḍāfa and forms such as ismī, ismuhu, faṣlunā.
+=>
+Students know the separate pronouns, the iḍāfa of last week and single forms such as ismī and ṣadīquka.
+R presentation
+It opens, as in the dual.
+=>
+It is now written as an open tā, because it no longer stands at the end.
+=== N 1 5 | 2 | قِصَّةٌ: الرَّجُلُ وَالْحِمَارُ (١) | The man and the donkey: we hear the story | 40
+O: say eight new words of the story in Arabic
+follow a short Arabic story that is told aloud
+put four pictures of the story in the right order
+tell in English what was lost and where the man looked
+M: Chalkboard, Figure 1, four large sheets of paper with one picture each (copied from Figure 1).
+P: Students know the past verb with all common persons, mā for "did not" and the joined pronouns.
+I: Put your pen behind your ear and look for it everywhere: under the desk, in the bag, behind the door. Ask the class for help. When somebody laughs and points to the ear, say, "It is not always bad to lose something. Sometimes we get a story from it. Today a man loses something much bigger than a pen."
+S: The words of the story. Say, show and repeat.
+a donkey: حِمَارٌ
+he left (a thing behind): تَرَكَ
+he looked for: بَحَثَ عَنْ
+he found: وَجَدَ
+he got lost: ضَاعَ
+a well: بِئْرٌ
+a farm: مَزْرَعَةٌ
+he laughs: يَضْحَكُ
+Play "he lost it": hide a piece of chalk. One student looks for it, the class says baḥatha ʿan; when it is found, all call wajada.
+S: Four pictures. Draw Figure 1 or hang up the four sheets. Ask in English what the students see in each picture and let them guess the story before they hear it. Write two guesses on the board. Show that the pictures run from right to left, as Arabic does.
+S: Listen twice. Books are closed. Tell the story slowly, with your hands and your face, and point to the picture that fits.
+كَانَ فِي قَرْيَةٍ رَجُلٌ لَهُ حِمَارٌ أَسْوَدُ.
+ذَهَبَ الرَّجُلُ إِلَى السُّوقِ وَتَرَكَ الْحِمَارَ أَمَامَ الْبَابِ.
+رَجَعَ الرَّجُلُ، وَالْحِمَارُ لَيْسَ هُنَاكَ.
+بَحَثَ عَنْهُ فِي السُّوقِ وَفِي الْمَزْرَعَةِ وَعِنْدَ الْبِئْرِ.
+مَا وَجَدَهُ.
+رَجَعَ إِلَى الْبَيْتِ وَهُوَ يَضْحَكُ.
+In a village there was a man who had a black donkey. The man went to the market and left the donkey in front of the door. The man came back, and the donkey was not there. He looked for it in the market, on the farm and at the well. He did not find it. He came back to the house laughing. Give the English only after the second time.
+S: Order and answer. Take the sheets down and mix them. Four students hold them; the class sends them to their places with the words "first" and "then". Ask in Arabic; short answers are enough.
+أَيْنَ تَرَكَ الرَّجُلُ الْحِمَارَ؟
+أَيْنَ بَحَثَ عَنْهُ؟
+هَلْ وَجَدَهُ؟
+S: Why does he laugh? The story stops here on purpose. Each student writes one English sentence: "He laughs because ..." Collect five ideas and keep them on a sheet. The next lesson will show who was near.
+B: a donkey: حِمَارٌ
+he left: تَرَكَ
+he looked for: بَحَثَ عَنْ
+he found: وَجَدَ
+he got lost: ضَاعَ
+a well: بِئْرٌ
+a farm: مَزْرَعَةٌ
+in front of the door: أَمَامَ الْبَابِ
+he laughs: يَضْحَكُ
+A man had a black donkey.
+كَانَ لِرَجُلٍ حِمَارٌ أَسْوَدُ.
+He left the donkey in front of the door.
+تَرَكَ الْحِمَارَ أَمَامَ الْبَابِ.
+He looked for it at the well.
+بَحَثَ عَنْهُ عِنْدَ الْبِئْرِ.
+He did not find it.
+مَا وَجَدَهُ.
+baḥatha always takes ʿan: he looked for him, baḥatha ʿanhu. The ending -hu means "him" and also "it".
+E: What does this word mean? بِئْرٌ|A well
+Write in Arabic: he found.|وَجَدَ
+Where did the man leave the donkey? Answer in Arabic.|أَمَامَ الْبَابِ
+Name two places where he looked for it.|Two of these: the market, the farm, the well.
+What does this sentence mean? مَا وَجَدَهُ.|He did not find it.
+Which little word belongs to baḥatha?|ʿan: عَنْ
+C: Hold up the four pictures once more in the wrong order. Students stand up when the order is right again. Ask who has a better idea now why the man laughs, and promise the answer.
+T: Write the eight new verbs and nouns of Step 1 with their meanings.
+Draw one of the four pictures and write one Arabic sentence of the story under it.|For example, under the third picture: بَحَثَ عَنْهُ عِنْدَ الْبِئْرِ.
+Ask at home: what was the biggest thing that somebody in the family ever lost, and was it found?
+=== N 1 6 | 2 | قِصَّةٌ: الرَّجُلُ وَالْحِمَارُ (٢) | The man and the donkey: we read the story | 40
+O: read the whole story aloud with the vowel signs
+answer four Arabic questions on the text
+find past verbs and joined pronouns in the story
+explain the joke of the story in English
+M: Chalkboard, the text on cardboard, the sheet with the guesses of the last lesson.
+P: Students have heard the first part of the story and know its eight new words.
+I: Read out the guesses from the last lesson: "He laughs because ..." Each time the class shows with thumbs whether it believes it. Do not say which is right. "The answer stands in the last line of our text. Whoever finds it first keeps it secret."
+S: Silent reading. Uncover the text. Students read with a finger from right to left and mark words they cannot read.
+كَانَ فِي قَرْيَةٍ رَجُلٌ لَهُ حِمَارٌ أَسْوَدُ.
+ذَهَبَ الرَّجُلُ إِلَى السُّوقِ وَتَرَكَ الْحِمَارَ أَمَامَ الْبَابِ.
+رَجَعَ الرَّجُلُ، وَالْحِمَارُ لَيْسَ هُنَاكَ.
+بَحَثَ عَنْهُ فِي السُّوقِ وَفِي الْمَزْرَعَةِ وَعِنْدَ الْبِئْرِ.
+مَا وَجَدَهُ.
+رَجَعَ إِلَى الْبَيْتِ وَهُوَ يَضْحَكُ.
+قَالَتِ امْرَأَتُهُ: هَلْ وَجَدْتَ الْحِمَارَ؟
+قَالَ: لَا، مَا وَجَدْتُهُ.
+قَالَتْ: لِمَاذَا تَضْحَكُ؟
+قَالَ: ضَاعَ الْحِمَارُ، وَأَنَا مَا كُنْتُ عَلَيْهِ. أَنَا مَا ضِعْتُ!
+S: Reading aloud. First you read and the class echoes line by line. Then rows read in turn, then single students. Watch three places: qālati mraʾatuhu is spoken in one breath; biʾr has a stop in the middle; ḍāʿa begins with a heavy ḍād.
+S: The new half. His wife said, "Did you find the donkey?" He said, "No, I did not find it." She said, "Why are you laughing?" He said, "The donkey got lost, and I was not on it. I did not get lost!" Ask why this is funny. (If he had sat on the donkey, he thinks, he would be lost as well. But with its rider the donkey would perhaps never have got lost.)
+S: Questions in Arabic. Students answer with words from the text.
+مَاذَا ضَاعَ؟
+إِلَى أَيْنَ ذَهَبَ الرَّجُلُ؟
+مَنْ سَأَلَ الرَّجُلَ؟
+لِمَاذَا يَضْحَكُ؟
+Accept a short answer first, for example "the donkey". Strong students then give the whole sentence.
+ضَاعَ الْحِمَارُ.
+S: Detectives of grammar. Pairs look for three things: all verbs in the past; the places with mā; the words with -hu at the end. Show on the board what -hu stands for.
+his wife: امْرَأَتُهُ
+for it, for him: عَنْهُ
+he found it: وَجَدَهُ
+I found it: وَجَدْتُهُ
+on it: عَلَيْهِ
+B: The second half of the story:
+قَالَتِ امْرَأَتُهُ: هَلْ وَجَدْتَ الْحِمَارَ؟
+قَالَ: لَا، مَا وَجَدْتُهُ.
+قَالَتْ: لِمَاذَا تَضْحَكُ؟
+قَالَ: ضَاعَ الْحِمَارُ، وَأَنَا مَا كُنْتُ عَلَيْهِ. أَنَا مَا ضِعْتُ!
+he said, she said: قَالَ / قَالَتْ
+his wife: امْرَأَتُهُ
+I found it: وَجَدْتُهُ
+on it: عَلَيْهِ
+I did not get lost: مَا ضِعْتُ
+The ending -hu means "his" after a noun and "him" or "it" after a verb or a preposition.
+Notice the verb ḍāʿa: he got lost, ḍāʿa; I got lost, ḍiʿtu. The long ā becomes a short i.
+E: Who asked the man a question? Answer in Arabic.|امْرَأَتُهُ
+Did the man find his donkey?|No.
+What does this mean? لِمَاذَا تَضْحَكُ؟|Why are you laughing?
+Write in Arabic: I did not find it.|مَا وَجَدْتُهُ.
+What does -hu mean in this word? امْرَأَتُهُ|His (his wife)
+Why is the man happy? Answer in English.|He was not on the donkey, so he did not get lost with it.
+C: Divide the class: one half is the man, the other half the wife. They say the talk of the last four lines without looking at the board. The last sentence is called as loudly as the next class allows.
+T: Copy the last four lines of the story with all vowel signs.
+Write the persons of these verbs in English: وَجَدْتُ ، قَالَتْ ، تَرَكَ ، رَجَعْنَا|I found, she said, he left, we came back
+Read the story aloud to somebody at home and explain it in your own language.
+=== N 1 7 | 2 | نُمَثِّلُ وَنَكْتُبُ: ضَاعَ الْحِمَارُ | The man and the donkey: we play and write | 40
+O: play the story with four roles in Arabic
+write a short notice about a lost thing
+retell the story in five short sentences
+say how one stays calm and acts well after a loss
+M: Chalkboard, Figure 1, a cloth, a rope, half sheets of paper, the text of the last lesson.
+P: Students can read the story of the man and the donkey and explain its joke.
+I: Write on the board: "LOST!" and ask which words must follow so that a stranger can really help. Collect: what it is, its colour, where it was, whom to call. "The man in our story never wrote a notice. We will do it for him."
+S: Four roles. Teller, man, wife and a neighbour who is new. The teller reads the sentences of the story; the others speak.
+الرَّجُلُ: أَيْنَ حِمَارِي؟ يَا جَارِي، هَلْ رَأَيْتَ حِمَارِي؟
+الْجَارُ: لَا، مَا رَأَيْتُهُ. هَلْ هُوَ عِنْدَ الْبِئْرِ؟
+الرَّجُلُ: لَا، مَا وَجَدْتُهُ هُنَاكَ.
+الْمَرْأَةُ: لِمَاذَا تَضْحَكُ؟
+الرَّجُلُ: ضَاعَ الْحِمَارُ، وَأَنَا مَا ضِعْتُ!
+hal raʾayta means "did you see", mā raʾaytuhu "I did not see it". Nobody plays the donkey against his or her will; an empty rope is enough.
+S: The notice. Draw Figure 1. Students read it and find the five pieces of information.
+ضَاعَ حِمَارٌ أَسْوَدُ.
+كَانَ أَمَامَ بَيْتِي يَوْمَ الثُّلَاثَاءِ.
+هَلْ رَأَيْتَهُ؟
+مِنْ فَضْلِكَ اِتَّصِلْ بِسَالِمٍ.
+A black donkey got lost. It was in front of my house on Tuesday. Did you see it? Please call Salim. Students then write a notice for a lost bag, book or cat and change the colour, the place and the day. For a feminine thing black is sawdāʾu and the verb is ḍāʿat.
+ضَاعَتْ حَقِيبَةٌ سَوْدَاءُ.
+Remind them: a real notice shows the number of an adult, not of a child.
+S: Five sentences. Students retell the story in writing. Give the verbs as a ladder: kāna, taraka, baḥatha, mā wajada, qāla. One possible answer:
+كَانَ لِرَجُلٍ حِمَارٌ.
+تَرَكَ الرَّجُلُ الْحِمَارَ أَمَامَ الْبَابِ.
+بَحَثَ عَنْهُ فِي كُلِّ مَكَانٍ.
+مَا وَجَدَهُ.
+قَالَ: أَنَا مَا ضِعْتُ!
+S: What the story teaches. Discuss two sides. The man is funny, but one thing he does well: he does not shout or blame anybody, he sees what he still has. One thing he did badly: he left the animal alone without a rope and without water. Write two Arabic words beside the two sides.
+patience: الصَّبْرُ
+joy: الْفَرَحُ
+Students say one thing that they would do after a loss: look again in quiet, ask others, tell an adult, and accept what cannot be changed.
+B: Did you see my donkey?
+هَلْ رَأَيْتَ حِمَارِي؟
+I did not see it: مَا رَأَيْتُهُ.
+A notice:
+ضَاعَ حِمَارٌ أَسْوَدُ.
+كَانَ أَمَامَ بَيْتِي يَوْمَ الثُّلَاثَاءِ.
+هَلْ رَأَيْتَهُ؟
+مِنْ فَضْلِكَ اِتَّصِلْ بِسَالِمٍ.
+in every place, everywhere: فِي كُلِّ مَكَانٍ
+patience: الصَّبْرُ
+A good notice says: what was lost, its colour, the place, the day, whom to call.
+The story teaches: after a loss we stay calm, look well and are thankful for what we still have. And we take care of our animals and our things.
+E: What does this question mean? هَلْ رَأَيْتَ حِمَارِي؟|Did you see my donkey?
+Write in Arabic: I did not see it.|مَا رَأَيْتُهُ.
+What does this mean? فِي كُلِّ مَكَانٍ|In every place, everywhere
+Name three things that a good notice must say.|For example: what was lost, its colour, the place.
+Put ḍāʿa or ḍāʿat into the gap: ____ الْحَقِيبَةُ.|ضَاعَتِ الْحَقِيبَةُ.
+What did the man do well, and what did he do badly?|For example: he stayed calm and cheerful; he left the donkey alone without a rope.
+C: The best play comes to the front once more, with the cloth as the door of the house. Afterwards hang the notices on the wall. Each student reads one of another student and says in Arabic whether he or she has seen the thing.
+T: Write a clean copy of your notice and add a small drawing.
+Learn one role of the play by heart.
+Write in Arabic: He looked for the book. He did not find it. He laughed.|بَحَثَ عَنِ الْكِتَابِ. مَا وَجَدَهُ. ضَحِكَ.
+=== N 1 8 | 1 | عِبَارَاتٌ عَرَبِيَّةٌ: أَلْفُ مُبَارَكٍ! | Arabic expressions: words for a winner | 40
+O: congratulate the winner of a competition in Arabic
+wish somebody luck before a competition
+say kind words to somebody who has not won
+play a short talk after a competition
+M: Chalkboard, Figure 1, a paper cup or a paper medal as the prize.
+P: Students know mubārak, aḥsanta and the past verb.
+I: Hold a competition of thirty seconds: who can write the most Arabic words that begin with mīm? Give the paper medal to the winner. Ask the class, "What did you call out? What did you think when you did not win?" Both answers are needed today.
+S: Before and after. Say, repeat, act.
+a competition: مُسَابَقَةٌ
+a prize: جَائِزَةٌ
+the winner: الْفَائِزُ / الْفَائِزَةُ
+he won, she won: فَازَ / فَازَتْ
+Good luck! حَظًّا سَعِيدًا!
+A thousand congratulations! أَلْفُ مُبَارَكٍ!
+We are proud of you. (to a boy, to a girl)
+نَحْنُ فَخُورُونَ بِكَ. / نَحْنُ فَخُورُونَ بِكِ.
+We wish you success. (to a boy, to a girl)
+نَتَمَنَّى لَكَ النَّجَاحَ. / نَتَمَنَّى لَكِ النَّجَاحَ.
+Say ḥaẓẓan with the heavy ẓ. "Good luck" comes before the competition, "a thousand congratulations" after it.
+S: A talk after the competition. Draw Figure 1. Read twice; the class listens with closed books. Ask in English who won and what Ibrahim did.
+هُدَى: مَنْ فَازَ فِي الْمُسَابَقَةِ؟
+إِبْرَاهِيمُ: فَازَتْ زَيْنَبُ! أَخَذَتِ الْجَائِزَةَ الْأُولَى.
+هُدَى: أَلْفُ مُبَارَكٍ يَا زَيْنَبُ!
+زَيْنَبُ: شُكْرًا يَا هُدَى! أَنَا سَعِيدَةٌ جِدًّا.
+إِبْرَاهِيمُ: نَحْنُ فَخُورُونَ بِكِ.
+زَيْنَبُ: وَأَنْتَ كَتَبْتَ قِصَّةً جَمِيلَةً يَا إِبْرَاهِيمُ!
+إِبْرَاهِيمُ: شُكْرًا! سَأَكْتُبُ قِصَّةً أَجْمَلَ.
+Who won in the competition? Zaynab won. She took the first prize. A thousand congratulations, Zaynab! Thank you, Huda, I am very happy. We are proud of you. And you wrote a beautiful story, Ibrahim. Thank you, I shall write a more beautiful one. sa- before the present verb speaks about the future.
+S: The one who did not win. Ask what helps and what hurts at such a moment. Laughing and "I told you" hurt. These words help:
+لَا بَأْسَ!
+كَتَبْتَ قِصَّةً جَمِيلَةً.
+إِلَى الْمَرَّةِ الْقَادِمَةِ!
+Never mind! You wrote a beautiful story. Until the next time! Zaynab, the winner, praises Ibrahim. That shows a good heart.
+S: Which words fit? Read situations in English; the class answers in Arabic: your sister runs a race tomorrow; your school won the quiz; your friend came last in the race; your cousin won a reading prize.
+S: Play it. Groups of three choose a competition, such as running, spelling or cooking, and play a talk with at least three of the new expressions. The winner must thank the others.
+B: a competition: مُسَابَقَةٌ
+a prize: جَائِزَةٌ
+the winner: الْفَائِزُ / الْفَائِزَةُ
+he won, she won: فَازَ / فَازَتْ
+Before the competition: Good luck!
+حَظًّا سَعِيدًا!
+After it: A thousand congratulations!
+أَلْفُ مُبَارَكٍ!
+We are proud of you. (to a boy, to a girl)
+نَحْنُ فَخُورُونَ بِكَ. / نَحْنُ فَخُورُونَ بِكِ.
+We wish you success. (to a boy, to a girl)
+نَتَمَنَّى لَكَ النَّجَاحَ. / نَتَمَنَّى لَكِ النَّجَاحَ.
+To somebody who has not won: Never mind!
+لَا بَأْسَ!
+Until the next time!
+إِلَى الْمَرَّةِ الْقَادِمَةِ!
+E: What do we say before a competition?|حَظًّا سَعِيدًا!
+What does this mean? أَلْفُ مُبَارَكٍ!|A thousand congratulations!
+Write in Arabic: Zaynab won.|فَازَتْ زَيْنَبُ.
+Say to a girl in Arabic: We are proud of you.|نَحْنُ فَخُورُونَ بِكِ.
+Your friend has lost a race. Say one kind Arabic sentence.|For example: لَا بَأْسَ! إِلَى الْمَرَّةِ الْقَادِمَةِ!
+What does this word mean? جَائِزَةٌ|A prize
+C: The winner of the first minute gives the paper medal to somebody who tried hard today and says why in English. The class answers with "alfu mubārakin".
+T: Write a card with four Arabic words or sentences for a winner whom you know.|For example: أَلْفُ مُبَارَكٍ! نَحْنُ فَخُورُونَ بِكَ.
+Learn the talk after the competition with a partner.
+Put the sentence into the feminine: هُوَ الْفَائِزُ.|هِيَ الْفَائِزَةُ.
+=== N 1 9 | 7 | إِنَّ (١) | Inna: the first noun takes fatḥa | 40
+O: say where inna stands and what it expresses
+put inna before a nominal sentence with the right signs
+name the two parts of the sentence after inna
+compare the work of inna with the work of kāna
+M: Chalkboard, Figure 1, coloured chalk.
+P: Students know the nominal sentence with two ḍammas and kāna, which gives its khabar fatḥa.
+I: Say flatly, "The rice is hot." Then bang the pot, or the desk, and say with big eyes, "The rice really IS hot!" Ask what has been added. (The speaker wants to be believed.) "Arabic has a small word for this, and it stands right at the front. It is an engine, like kāna, but it pulls in another way."
+S: From one sentence to the other. Write under each other and read.
+الْبَيْتُ كَبِيرٌ.
+إِنَّ الْبَيْتَ كَبِيرٌ.
+The house is big. Indeed, the house is big. inna makes the sentence strong: indeed, really, truly. English often leaves it out.
+S: What has changed? Draw Figure 1. The first noun had ḍamma; now it has fatḥa. The second part had ḍamma; it keeps it. Names for the notebook: the first noun is called ism inna, the second part khabar inna.
+ism inna: اِسْمُ إِنَّ
+khabar inna: خَبَرُ إِنَّ
+Students colour the two signs on the board, fatḥa in one colour, ḍamma in another.
+S: Four more sentences. Say the sentence without inna, the class answers with inna.
+الْكِتَابُ جَدِيدٌ.
+إِنَّ الْكِتَابَ جَدِيدٌ.
+السَّيَّارَةُ سَرِيعَةٌ.
+إِنَّ السَّيَّارَةَ سَرِيعَةٌ.
+الْمُعَلِّمُ فِي الْفَصْلِ.
+إِنَّ الْمُعَلِّمَ فِي الْفَصْلِ.
+أَحْمَدُ مَرِيضٌ.
+إِنَّ أَحْمَدَ مَرِيضٌ.
+The book is new. The car is fast. The teacher is in the class: here the khabar is a group of words and nothing in it changes. Ahmad is ill.
+S: kāna and inna. They work the other way round.
+كَانَ الْبَيْتُ كَبِيرًا.
+إِنَّ الْبَيْتَ كَبِيرٌ.
+After kāna the first noun keeps ḍamma and the second part takes fatḥa. After inna the first noun takes fatḥa and the second part keeps ḍamma. Students find a sign with the hands: for kāna the left hand goes up, for inna the right hand.
+S: Look at the writing. inna begins with alif and a hamza below it, and its nūn has shadda. At the beginning of a sentence it is inna, never anna. Students write the word three times. Then each pair makes one sentence about something in the room that they want everybody to believe.
+B: inna (indeed, truly) stands before a nominal sentence and makes it strong.
+الْبَيْتُ كَبِيرٌ.
+إِنَّ الْبَيْتَ كَبِيرٌ.
+The first noun, ism inna, takes fatḥa.
+The second part, khabar inna, keeps ḍamma.
+The car is fast.
+إِنَّ السَّيَّارَةَ سَرِيعَةٌ.
+Ahmad is ill.
+إِنَّ أَحْمَدَ مَرِيضٌ.
+The teacher is in the class.
+إِنَّ الْمُعَلِّمَ فِي الْفَصْلِ.
+Compare with kāna:
+كَانَ الْبَيْتُ كَبِيرًا.
+kāna changes the second part, inna changes the first. We write inna with hamza below the alif and with shadda on the nūn.
+E: Which sign does the first noun take after inna?|Fatḥa
+Put inna before the sentence: الْوَلَدُ طَوِيلٌ.|إِنَّ الْوَلَدَ طَوِيلٌ.
+Put inna before the sentence: الْحَقِيبَةُ ثَقِيلَةٌ.|إِنَّ الْحَقِيبَةَ ثَقِيلَةٌ.
+What does this sentence mean? إِنَّ الْمَاءَ بَارِدٌ.|Indeed, the water is cold.
+Repair: إِنَّ الْبَابُ مَفْتُوحٌ.|إِنَّ الْبَابَ مَفْتُوحٌ.
+What is the Arabic name of the second part after inna?|khabar inna: خَبَرُ إِنَّ
+C: Say six short sentences, some with inna, some with kāna. Students lift the left hand for kāna and the right hand for inna and call out which part takes fatḥa. Finish with a sentence that you truly mean: inna l-faṣla mumtāzun, the class is excellent.
+إِنَّ الْفَصْلَ مُمْتَازٌ.
+T: Write five nominal sentences and put inna before each.|For example: الْقَلَمُ قَدِيمٌ. إِنَّ الْقَلَمَ قَدِيمٌ.
+Write twice, once with kāna and once with inna: الشَّارِعُ نَظِيفٌ.|كَانَ الشَّارِعُ نَظِيفًا. إِنَّ الشَّارِعَ نَظِيفٌ.
+Underline ism inna and circle khabar inna in your sentences.
+=== N 1 10 | 7 | إِنَّ (٢): إِنَّنِي وَإِنَّهُ | Inna with joined pronouns: indeed I, indeed he | 40
+O: join inna with seven pronouns
+change a noun after inna into a pronoun
+say six sentences about people with inna and a pronoun
+choose the right form for a boy, a girl and a group
+M: Chalkboard, Figure 1, seven name cards with pronouns.
+P: Students know inna with a noun in fatḥa and the joined pronouns of the noun.
+I: Describe a student without the name: "Indeed he is tall. Indeed he is in the last row. Indeed he is cheerful, as always." The class guesses. "I said 'indeed he' three times. In Arabic these two words melt into one."
+S: They melt together. inna wants fatḥa on its noun. A pronoun cannot show a fatḥa; instead it takes the joined form that we know from "he helps him". Draw Figure 1 and read it in rhythm.
+إِنَّنِي طَالِبٌ.
+إِنَّكَ طَالِبٌ.
+إِنَّكِ طَالِبَةٌ.
+إِنَّهُ طَالِبٌ.
+إِنَّهَا طَالِبَةٌ.
+إِنَّنَا طُلَّابٌ.
+إِنَّهُمْ طُلَّابٌ.
+Indeed I am a student; you (boy), you (girl), he, she; we are students, they are students. The second part keeps ḍamma. A girl says of herself: innanī ṭālibatun. A shorter form of "indeed I" is innī; both are right.
+إِنِّي طَالِبٌ.
+S: From the noun to the pronoun. Say the first sentence, the class answers with the second.
+إِنَّ الطَّبِيبَ فِي الْمُسْتَشْفَى.
+إِنَّهُ فِي الْمُسْتَشْفَى.
+إِنَّ زَيْنَبَ مَرِيضَةٌ.
+إِنَّهَا مَرِيضَةٌ.
+إِنَّ الْأَوْلَادَ فِي الْمَلْعَبِ.
+إِنَّهُمْ فِي الْمَلْعَبِ.
+The doctor is in the hospital, he is in the hospital. Zaynab is ill, she is ill. The boys are on the playground, they are on the playground.
+S: Things have a gender, too. For a book we say innahu, for a bag innahā, although English says "it" both times. Hold up school things; the class calls the whole sentence.
+إِنَّهُ كِتَابٌ جَدِيدٌ.
+إِنَّهَا حَقِيبَةٌ كَبِيرَةٌ.
+S: Who is it? Seven students hold the pronoun cards. Read an English sentence such as "Indeed we are ready"; the right card steps forward and its holder says the Arabic word.
+S: Praise chain. Each student says one good and true thing about the neighbour with innaka or innaki. Offer words for the board.
+hard-working: مُجْتَهِدٌ / مُجْتَهِدَةٌ
+kind: لَطِيفٌ / لَطِيفَةٌ
+strong: قَوِيٌّ / قَوِيَّةٌ
+Only friendly words are allowed.
+B: indeed I: إِنَّنِي
+indeed you (boy): إِنَّكَ
+indeed you (girl): إِنَّكِ
+indeed he: إِنَّهُ
+indeed she: إِنَّهَا
+indeed we: إِنَّنَا
+indeed they: إِنَّهُمْ
+The joined pronoun is the ism of inna. The khabar keeps ḍamma.
+He is in the hospital.
+إِنَّهُ فِي الْمُسْتَشْفَى.
+She is ill.
+إِنَّهَا مَرِيضَةٌ.
+You are hard-working. (to a boy, to a girl)
+إِنَّكَ مُجْتَهِدٌ. / إِنَّكِ مُجْتَهِدَةٌ.
+For "indeed I" there is also a short form, innī:
+إِنِّي طَالِبٌ.
+A book is "he" in Arabic, a bag is "she".
+E: What does this word mean? إِنَّنَا|Indeed we
+Write in Arabic: indeed she.|إِنَّهَا
+Put a pronoun for the noun: إِنَّ الْوَلَدَ فِي الْبَيْتِ.|إِنَّهُ فِي الْبَيْتِ.
+Say to a girl in Arabic: You are kind.|إِنَّكِ لَطِيفَةٌ.
+What does this sentence mean? إِنَّهُمْ فِي السُّوقِ.|They are at the market.
+Repair: إِنَّهَا مَرِيضٌ.|إِنَّهَا مَرِيضَةٌ.
+C: Play the guessing game of the beginning in Arabic. Describe a student with three sentences that begin with innahu or innahā. Whoever guesses the name gives the next riddle.
+T: Write one sentence with each of the seven forms.|For example: إِنَّنِي فِي الْبَيْتِ. إِنَّكَ مُجْتَهِدٌ. إِنَّكِ لَطِيفَةٌ. إِنَّهُ طَوِيلٌ. إِنَّهَا مُعَلِّمَةٌ. إِنَّنَا أَصْدِقَاءُ. إِنَّهُمْ فِي الْمَلْعَبِ.
+Describe your best friend in three sentences with innahu or innahā.
+Write in Arabic: Indeed the bag is heavy. Indeed it is heavy.|إِنَّ الْحَقِيبَةَ ثَقِيلَةٌ. إِنَّهَا ثَقِيلَةٌ.
