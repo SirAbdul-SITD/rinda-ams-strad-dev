@@ -62,6 +62,9 @@ $tab = !$post && $ask === '' && ($_GET['tab'] ?? '') === 'work' ? 'work' : 'stre
 if ($tab === 'stream' && $ask === '' && !$post) {
     cr_saw($pdo, $user_id, $sid); // before the page starts, so the number on the menu is right
 }
+if ($post) {
+    cr_saw_post($pdo, $user_id, $post);
+}
 $hidden = '<input type="hidden" name="csrf_token" value="' . sp_h($_SESSION['csrf_token']) . '">';
 $askLink = static fn(array $i): string => cr_asks($pdo, $student, $subject) ? '<a href="' . sp_h($url . '&ask=' . $i['key']) . '"><i class="fe fe-help-circle" aria-hidden="true"></i>Ask the teacher</a>' : '';
 

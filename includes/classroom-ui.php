@@ -67,6 +67,9 @@ if (!function_exists('cr_ui_html')) {
                 sp_back($at, 'Your comment is there.');
             }
             if ($do === 'save') {
+                if ($post && (int) $post['staff_id'] !== $viewer['id']) {
+                    sp_back($at, 'Only the teacher who wrote it can change it.', 'warning');
+                }
                 require_once __DIR__ . '/keep-message.php';
                 keep_message_guard();
                 cr_save_post($pdo, $subject, $viewer['id'], $viewer['name'], $_POST, is_array($_FILES['file'] ?? null) && is_string($_FILES['file']['name'] ?? null) ? $_FILES['file'] : null, $post);
@@ -116,8 +119,8 @@ if (!function_exists('cr_ui_html')) {
         $edit = cr_ui_num('edit');
         if (!$viewer['office'] && ($edit || isset($_GET['new']))) {
             $p = $edit ? cr_post($pdo, $sid, $edit, true) : null;
-            if ($edit && !$p) {
-                sp_back($url, 'That announcement is no longer there.', 'warning');
+            if ($edit && (!$p || (int) $p['staff_id'] !== $viewer['id'])) {
+                sp_back($url, $p ? 'Only the teacher who wrote it can change it.' : 'That announcement is no longer there.', 'warning');
             }
             return $out . $back($url, $where) . cr_ui_form($pdo, $p, $where, $draft) . '</div>';
         }
@@ -241,7 +244,7 @@ if (!function_exists('cr_ui_html')) {
         $hidden = sp_token() . '<input type="hidden" name="post" value="' . $id . '">';
         $foot = [];
         if (!$p['deleted_at']) {
-            if (!$viewer['office']) {
+            if (!$viewer['office'] && (int) $p['staff_id'] === $viewer['id']) {
                 $foot[] = '<a href="' . sp_h($url . '&edit=' . $id) . '"><i class="fe fe-edit-3" aria-hidden="true"></i>Change</a>';
             }
             $foot[] = '<form method="post" onsubmit="return confirm(\'Remove this announcement for everybody?\')">' . $hidden . '<input type="hidden" name="do" value="remove"><button class="btn btn-sm btn-outline-danger">Remove</button></form>';
@@ -298,9 +301,11 @@ if (!function_exists('cr_ui_html')) {
             return $out . '<section class="block">' . ui_empty('No class pages yet', 'They show here once the chosen classes have subjects.', 'grid') . '</section>';
         }
         $n = [];
-        foreach (cr_posts($pdo, array_keys($subjects)) as $p) {
-            $n[(int) $p['subject_id']][0] = ($n[(int) $p['subject_id']][0] ?? 0) + 1;
-            $n[(int) $p['subject_id']][1] = ($n[(int) $p['subject_id']][1] ?? 0) + (int) $p['comments'];
+        $st = $pdo->prepare("SELECT p.subject_id, COUNT(DISTINCT p.id) AS posts, COUNT(c.id) AS comments FROM class_posts p LEFT JOIN class_comments c ON c.post_id = p.id AND c.deleted_at IS NULL
+            WHERE p.deleted_at IS NULL AND (p.session IS NULL OR p.session = '' OR p.session = ?) GROUP BY p.subject_id");
+        $st->execute([asg_current_term($pdo)[0]]);
+        foreach ($st as $r) {
+            $n[(int) $r['subject_id']] = [(int) $r['posts'], (int) $r['comments']];
         }
         $by = [];
         foreach ($subjects as $id => $s) {

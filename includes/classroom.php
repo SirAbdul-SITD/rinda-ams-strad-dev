@@ -351,7 +351,7 @@ if (!function_exists('cr_ready')) {
     /** Keeps a comment of a student ($student) or a teacher ($staffId). The caller has checked that they may see the post. */
     function cr_add_comment(PDO $pdo, array $subject, array $post, $raw, string $name, ?array $student, ?int $staffId = null): void
     {
-        if ($student && !cr_comments_open($pdo, $post)) {
+        if (!cr_comments_open($pdo, $post)) {
             throw new CrError('Comments are closed here.');
         }
         $body = cr_clean($raw, CR_COMMENT_MAX, 'your comment');
@@ -376,10 +376,11 @@ if (!function_exists('cr_ready')) {
             $q = '?s=' . $subject['id'] . '&post=' . (int) $post['id'];
             $where = $subject['subject'] . ', ' . $subject['class'];
             if ($student) {
-                $to = isset($subject['teachers'][(int) $post['staff_id']]) || !$subject['teachers'] ? [(int) $post['staff_id']] : array_keys($subject['teachers']);
-                notice($pdo, 'class_comment', 'staff', $to, 'New comments', [$where . ': ' . $name . ' wrote under your announcement.', 'Open the app to read them.'],
+                $own = isset(cr_staff_subjects($pdo, (int) $post['staff_id'])[$subject['id']]); // the writer may have left the class since
+                $to = $own ? [(int) $post['staff_id']] : array_keys($subject['teachers']);
+                notice($pdo, 'class_comment', 'staff', $to, 'New comments', [$where . ': ' . $name . ' wrote under ' . ($own ? 'your' : 'an') . ' announcement.', 'Open the app to read them.'],
                     ['staffs' => 'academics/class-pages.php' . $q, 'admin' => 'academics/class-pages.php' . $q], 'post' . (int) $post['id']);
-            } elseif (cr_comments_open($pdo, $post)) {
+            } else {
                 $st = $pdo->prepare('SELECT DISTINCT student_id FROM class_comments WHERE post_id = ? AND student_id IS NOT NULL AND deleted_at IS NULL');
                 $st->execute([(int) $post['id']]);
                 $ids = array_intersect(array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN)), oc_class_students($pdo, $subject['class_id']));
@@ -597,6 +598,7 @@ if (!function_exists('cr_ready')) {
             'super-admin' => ['assignments.php', 'file.php', 'tests.php', 'online-classes.php']][$viewer['kind']];
         [$session, $term] = asg_current_term($pdo);
         $id = $subject['id'];
+        $mine = static fn($staffId): bool => $viewer['office'] || (int) $staffId === $viewer['id']; // tests and online classes open only for their own teacher
         $out = [];
         foreach (cr_posts($pdo, [$id], $old, $viewer['office']) as $p) {
             $out[] = cr_post_item($p);
@@ -609,48 +611,56 @@ if (!function_exists('cr_ready')) {
                 error_log("classroom $what: " . $e->getMessage());
             }
         };
-        $try('homework', static function () use ($pdo, $id, $to, $this_, &$out): void {
+        $try('homework', static function () use ($pdo, $id, $to, $this_, $viewer, &$out): void {
             asg_ensure($pdo);
             foreach (array_filter(asg_list($pdo, ['subject_id' => $id]), $this_) as $a) {
                 $all = (int) $a['pupils'];
                 $in = min($all, max((int) $a['handed_in'], (int) $a['marked']));
                 $out[] = cr_item('hw' . (int) $a['id'], 'homework', (int) strtotime((string) ($a['created_at'] ?? '')), (string) $a['title'], 'Homework · ' . lcfirst(asg_due($a['due_date'])[0]) . " · $in of $all handed in",
-                    'clipboard', $to[0] . '?id=' . (int) $a['id'], ['tone' => 'accent', 'due' => $a['due_date'] ? (int) strtotime($a['due_date'] . ' 23:59:59') : null, 'part' => $all ? (int) round($in / $all * 100) : 0]);
+                    'clipboard', $viewer['office'] || asg_teacher_can($pdo, $a, $viewer['id']) ? $to[0] . '?id=' . (int) $a['id'] : '', ['tone' => 'accent', 'due' => $a['due_date'] ? (int) strtotime($a['due_date'] . ' 23:59:59') : null, 'part' => $all ? (int) round($in / $all * 100) : 0]);
             }
         });
-        $try('materials', static function () use ($pdo, $subject, $to, $term, &$out): void {
+        $try('materials', static function () use ($pdo, $subject, $to, $term, $viewer, &$out): void {
             lms_ensure($pdo);
             $st = $pdo->prepare("SELECT * FROM files WHERE (for_students = 1 OR audience = 'parents') AND TRIM(subject) = ? ORDER BY uploaded_at DESC");
             $st->execute([$subject['subject']]);
             foreach (cr_files($st->fetchAll(PDO::FETCH_ASSOC), $subject) as $f) {
+                if (!$viewer['office'] && !lms_staff_can_see($f, $viewer['id'])) {
+                    continue;
+                }
                 $i = cr_file_item($f, $to[1] . '?id=' . (int) $f['id'], (int) $term);
                 $out[] = ['sub' => $i['sub'] . ($f['for_students'] ? '' : ' · parents only'), 'out' => true] + $i;
             }
         });
         if (sp_feature($pdo, 'tests')) {
-            $try('tests', static function () use ($pdo, $subject, $id, $to, $this_, &$out): void {
+            $try('tests', static function () use ($pdo, $subject, $id, $to, $this_, $mine, $viewer, &$out): void {
                 require_once __DIR__ . '/cbt.php';
                 foreach (array_filter(cbt_list($pdo, ['class_id' => $subject['class_id'], 'subject' => $subject['subject']]), $this_) as $t) {
                     if ((int) $t['subject_id'] !== $id) {
                         continue;
                     }
                     $state = cbt_state($t);
+                    if ($state === 'draft' && !$mine($t['teacher_id'])) {
+                        continue;
+                    }
                     $made = (int) strtotime((string) $t['created_at']);
                     $n = (int) $t['started'];
                     $out[] = cr_item('test' . (int) $t['id'], 'test', $t['opens_at'] !== null && $state !== 'upcoming' ? max($made, min(time(), (int) $t['opens_at'])) : $made, (string) $t['title'],
-                        ($t['kind'] === 'practice' ? 'Practice test' : 'Test') . ' · ' . ($state === 'upcoming' ? 'opens ' . cbt_when($t['opens_at']) : ($state === 'draft' ? 'only you see it until you open it' : $n . ($n === 1 ? ' student has' : ' students have') . ' taken it')),
-                        'edit-3', $to[2] . '?id=' . (int) $t['id'], ['tone' => $state === 'closed' ? 'ok' : 'accent', 'badge' => ['draft' => ['Draft', 'secondary'], 'open' => ['Open', 'success'], 'upcoming' => null, 'closed' => null][$state]]);
+                        ($t['kind'] === 'practice' ? 'Practice test' : 'Test') . ' · ' . ($state === 'upcoming' ? 'opens ' . cbt_when($t['opens_at']) : ($state === 'draft' ? ($viewer['office'] ? 'not open to students yet' : 'only you see it until you open it') : $n . ($n === 1 ? ' student has' : ' students have') . ' taken it')),
+                        'edit-3', $mine($t['teacher_id']) ? $to[2] . '?id=' . (int) $t['id'] : '', ['tone' => $state === 'closed' ? 'ok' : 'accent', 'badge' => ['draft' => ['Draft', 'secondary'], 'open' => ['Open', 'success'], 'upcoming' => null, 'closed' => null][$state]]);
                 }
             });
         }
         if (oc_ready($pdo)) {
-            $try('online classes', static function () use ($pdo, $id, $to, $session, $old, &$out): void {
-                $rows = [];
+            $try('online classes', static function () use ($pdo, $id, $to, $session, $old, $mine, &$out): void {
+                $rows = $who = [];
                 foreach (oc_select($pdo, "o.subject_id = ? AND o.status = 'on'" . ($old ? '' : ' AND (o.session IS NULL OR o.session = ? OR o.ends_at > ?)'), $old ? [$id] : [$id, $session, time()]) as $r) {
+                    $who[(int) $r['id']] = $r['teacher_id'];
                     $rows[] = ['made' => (int) strtotime((string) $r['created_at'])] + oc_public($r, time(), false);
                 }
                 foreach (cr_online_items($rows, $to[3]) as $i) {
-                    $out[] = ['href' => $to[3] . '?id=' . substr($i['key'], 2)] + $i;
+                    $n = (int) substr($i['key'], 2);
+                    $out[] = ['href' => $mine($who[$n]) ? $to[3] . '?id=' . $n : ''] + $i;
                 }
             });
         }
@@ -719,13 +729,31 @@ if (!function_exists('cr_ready')) {
         return array_map('strtotime', $st->fetchAll(PDO::FETCH_KEY_PAIR));
     }
 
-    function cr_saw(PDO $pdo, int $studentId, int $subjectId): void
+    /** Reading one announcement, from its notice: it counts as seen when no older one still waits. */
+    function cr_saw_post(PDO $pdo, int $studentId, array $post): void
+    {
+        $seen = cr_seen($pdo, $studentId)[(int) $post['subject_id']] ?? 0;
+        $at = (int) strtotime((string) $post['created_at']);
+        $newer = false;
+        foreach ($at > $seen ? cr_posts($pdo, [(int) $post['subject_id']]) : [] as $p) {
+            $t = (int) strtotime((string) $p['created_at']);
+            if ($t < $at && $t > max($seen, time() - 7 * 86400)) {
+                return;
+            }
+            $newer = $newer || $t > $at;
+        }
+        if ($at > $seen) {
+            cr_saw($pdo, $studentId, (int) $post['subject_id'], $newer ? $at : time());
+        }
+    }
+
+    function cr_saw(PDO $pdo, int $studentId, int $subjectId, ?int $at = null): void
     {
         if (defined('EARLY_PAGE')) {
             return; // made ready before the tap: nobody has looked yet
         }
         try {
-            $pdo->prepare('INSERT INTO class_visits (student_id, subject_id, seen_at) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE seen_at = VALUES(seen_at)')->execute([$studentId, $subjectId, date('Y-m-d H:i:s')]);
+            $pdo->prepare('INSERT INTO class_visits (student_id, subject_id, seen_at) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE seen_at = VALUES(seen_at)')->execute([$studentId, $subjectId, date('Y-m-d H:i:s', $at ?? time())]);
         } catch (Throwable $e) {
             error_log('classroom visit: ' . $e->getMessage());
         }

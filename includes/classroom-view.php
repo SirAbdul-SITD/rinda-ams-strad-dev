@@ -100,15 +100,21 @@ if (!function_exists('cr_css')) {
 
     function cr_work_html(array $i): string
     {
-        return '<a class="cr-work" href="' . sp_h($i['href']) . '"' . ($i['out'] ? ' target="_blank" rel="noopener noreferrer"' : '') . '><span class="row-ico' . ($i['tone'] !== '' ? ' is-' . $i['tone'] : '') . '"><i class="fe fe-' . sp_h($i['icon']) . '" aria-hidden="true"></i></span>'
+        $link = $i['href'] !== ''; // a teacher sees that a colleague gave something, without opening it
+        return ($link ? '<a class="cr-work" href="' . sp_h($i['href']) . '"' . ($i['out'] ? ' target="_blank" rel="noopener noreferrer"' : '') . '>' : '<div class="cr-work">') . '<span class="row-ico' . ($i['tone'] !== '' ? ' is-' . $i['tone'] : '') . '"><i class="fe fe-' . sp_h($i['icon']) . '" aria-hidden="true"></i></span>'
             . '<span><strong>' . sp_h($i['title']) . '</strong><small>' . sp_h($i['sub']) . '</small></span>'
-            . ($i['badge'] ? '<span class="badge badge-' . $i['badge'][1] . '">' . sp_h($i['badge'][0]) . '</span>' : '<i class="fe fe-chevron-right" aria-hidden="true"></i>') . '</a>';
+            . ($i['badge'] ? '<span class="badge badge-' . $i['badge'][1] . '">' . sp_h($i['badge'][0]) . '</span>' : ($link ? '<i class="fe fe-chevron-right" aria-hidden="true"></i>' : '')) . ($link ? '</a>' : '</div>');
     }
 
     /** The words of a teacher, with web addresses made into links. */
     function cr_body(string $text): string
     {
-        return (string) preg_replace_callback('#https?://[^\s<>"]+[^\s<>".,;:!?)\]]#iu', static fn($m) => '<a href="' . $m[0] . '" target="_blank" rel="noopener noreferrer">' . $m[0] . '</a>', sp_h($text));
+$out = '';
+        foreach ((array) preg_split('#(https?://[^\s<>"\']+[^\s<>"\'.,;:!?)\]])#iu', $text, -1, PREG_SPLIT_DELIM_CAPTURE) as $n => $part) {
+            $part = sp_h($part);
+            $out .= $n % 2 ? '<a href="' . $part . '" target="_blank" rel="noopener noreferrer">' . $part . '</a>' : $part;
+        }
+        return $out;
     }
 
     /** An announcement. $menu: ready-made HTML at its right. $foot: list of ready-made lines. */

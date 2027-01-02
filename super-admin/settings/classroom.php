@@ -81,7 +81,7 @@ rinda_ui_menu();
       <section class="block">
         <header class="block-head"><h2>On or off</h2><span class="badge badge-<?= $isOn ? 'success' : 'secondary' ?>"><?= $isOn ? 'On' : 'Off' ?></span></header>
         <div class="block-body">
-          <?= $switch('on', 'Use classroom style', 'Students and teachers get their classes as pages. Homework, materials and tests stay where they are. Turn it off at any time: nothing is deleted.', $isOn) ?>
+          <?= $switch('on', 'Use classroom style', 'Students and teachers get their classes as pages. Homework, materials and tests stay where they are. Work is shown by week, with the topic from your scheme of work. Turn it off at any time: nothing is deleted.', $isOn) ?>
         </div>
       </section>
       <section class="block">
