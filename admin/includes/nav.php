@@ -5,6 +5,7 @@
  */
 require_once __DIR__ . '/../../includes/admin-permissions.php';
 require_once __DIR__ . '/../../includes/online-classes.php';
+require_once __DIR__ . '/../../includes/classroom.php';
 require_once __DIR__ . '/../../includes/lesson-library-on.php';
 $canTypes = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'assessment_types');
 $canGrade = ($GLOBALS['pdo'] ?? null) instanceof PDO && admin_can($GLOBALS['pdo'], 'grading');
@@ -89,6 +90,7 @@ return [
             ['label' => 'Curriculum', 'href' => 'academics/curriculum.php', 'icon' => 'layers',
              'match' => ['academics/nigerian-curriculum.php', 'academics/view-plan.php', 'academics/view-content.php', 'curriculum/']],
             ...oc_menu($GLOBALS['pdo'] ?? null, 'academics/online-classes.php'),
+            ...(cr_ready($GLOBALS['pdo'] ?? null) ? [['label' => 'Class pages', 'href' => 'academics/class-pages.php', 'icon' => 'grid']] : []),
             ['heading' => 'Materials'],
             ['label' => 'All materials', 'href' => 'resources/materials.php', 'icon' => 'folder'],
             ['label' => 'Add material', 'href' => 'resources/upload.php', 'icon' => 'plus'],

@@ -554,7 +554,7 @@ function cbt_ui_form(PDO $pdo, array $viewer, ?array $t): string
         $kept += ['shuffle_questions' => 0, 'shuffle_options' => 0, 'show_answers' => 0];
     }
     $time = static fn($at): string => $at === null || $at === '' ? '' : (is_numeric($at) ? date('Y-m-d\TH:i', (int) $at) : (string) $at);
-    $v = $kept + ($t ?? []) + ['title' => '', 'kind' => 'test', 'subject_id' => '', 'instructions' => '', 'minutes' => 30, 'opens_at' => null, 'closes_at' => null, 'shuffle_questions' => 1, 'shuffle_options' => 1, 'show_answers' => 1, 'ca_assessment_id' => ''];
+    $v = $kept + ($t ?? []) + ['title' => '', 'kind' => 'test', 'subject_id' => is_string($_GET['subject_id'] ?? null) ? (int) $_GET['subject_id'] : '', 'instructions' => '', 'minutes' => 30, 'opens_at' => null, 'closes_at' => null, 'shuffle_questions' => 1, 'shuffle_options' => 1, 'show_answers' => 1, 'ca_assessment_id' => ''];
     $out = '';
     if (!$t) {
         $out = '<div class="phead"><div><h1 class="page-title">New test</h1><p>Give the test a name and a time. On the next page you add the questions.</p></div><div class="phead-actions"><a class="btn btn-secondary" href="' . sp_h($viewer['self']) . '">Cancel</a></div></div>';

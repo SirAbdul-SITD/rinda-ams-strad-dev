@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
                 // too. These tables only exist once Assignments or the fee ledger has been used,
                 // so a missing table means none.
                 foreach (['mark_absences' => 'absences in tests or exams (ABS)', 'assignment_scores' => 'homework marks', 'assignment_submissions' => 'homework handed in', 'parent_fee_notices' => 'fee notices sent to parents',
-                    'cbt_attempts' => 'online tests', 'student_messages' => 'messages with teachers', 'library_loans' => 'library books', 'service_payments' => 'school service payments', 'election_candidates' => 'a place in an election'] as $table => $label) {
+                    'cbt_attempts' => 'online tests', 'student_messages' => 'messages with teachers', 'class_comments' => 'comments in class pages', 'library_loans' => 'library books', 'service_payments' => 'school service payments', 'election_candidates' => 'a place in an election'] as $table => $label) {
                     try {
                         $c = $pdo->prepare("SELECT COUNT(*) FROM `$table` WHERE student_id = ?");
                         $c->execute([$id]);
@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
                     }
                     // The sign-in and practice go too: a later student who gets the same number must not find them.
                     $own = array_merge($portalTables ? ['student_accounts', 'practice_rounds', 'student_badges', 'club_members', 'homework_drafts', 'practice_subjects'] : [],
-                        !empty(sp_settings($pdo)['oc_tables']) ? ['online_class_joins'] : []); // also when online classes are off again
+                        !empty(sp_settings($pdo)['oc_tables']) ? ['online_class_joins'] : [], !empty(sp_settings($pdo)['cr_tables']) ? ['class_visits', 'class_questions'] : []); // also when online classes are off again
                     foreach ($own as $table) {
                         try {
                             $pdo->prepare("DELETE FROM `$table` WHERE student_id = ?")->execute([$id]);

@@ -12,11 +12,12 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/online-classes.php';
+require_once __DIR__ . '/classroom.php';
 require_once __DIR__ . '/ui.php';
 require_once __DIR__ . '/activity-log.php';
 
 if (!function_exists('sp_school_page')) {
-    /** page => [title, file, function prefix, feature it needs ('' = only the portal itself, 'oc' = online classes, 'any' = always there)] */
+    /** page => [title, file, function prefix, feature it needs ('' = only the portal itself, 'oc' = online classes, 'cr' = class pages, 'any' = always there)] */
     define('SP_SCHOOL_PAGES', [
         'pins' => ['Student PINs', 'student-pins-ui.php', 'pins', ''],
         'tests' => ['Online tests', 'cbt-ui.php', 'cbt', 'tests'],
@@ -27,6 +28,7 @@ if (!function_exists('sp_school_page')) {
         'elections' => ['Elections', 'elections-ui.php', 'elections', 'elections'],
         'library' => ['Library', 'library-ui.php', 'library', 'library'],
         'online' => ['Online classes', 'online-classes-ui.php', 'oc', 'oc'],
+        'classroom' => ['Class pages', 'classroom-ui.php', 'cr', 'cr'],
         'parent-slips' => ['Sign-in slips for parents', 'parent-slips-ui.php', 'pslips', 'any'],
         'parent-requests' => ['Requests from parents', 'parent-requests-ui.php', 'preq', 'any'],
         'register' => ['Attendance register', 'attendance-register-ui.php', 'areg', 'any'],
@@ -64,7 +66,7 @@ if (!function_exists('sp_school_page')) {
     {
         global $pdo, $user_id, $full_name, $school_name;
         [$title, $file, $fn, $feature] = SP_SCHOOL_PAGES[$page];
-        if (!($feature === 'any' || ($feature === 'oc' ? oc_ready($pdo) : ($feature === '' ? sp_ready($pdo) : sp_feature($pdo, $feature))))) {
+        if (!($feature === 'any' || ($feature === 'oc' ? oc_ready($pdo) : ($feature === 'cr' ? cr_ready($pdo) : ($feature === '' ? sp_ready($pdo) : sp_feature($pdo, $feature)))))) {
             header('Location: ../' . (ui_nav()['home'] ?? 'index.php'));
             exit;
         }
