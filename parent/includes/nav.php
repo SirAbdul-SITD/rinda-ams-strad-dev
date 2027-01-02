@@ -10,6 +10,21 @@ $islamiyyahMenu = islamiyyah_in_menu($GLOBALS['pdo'] ?? null, (int) ($GLOBALS['u
     ? [['label' => 'Islamiyyah', 'href' => 'dashboard/islamiyyah.php', 'icon' => 'moon', 'match' => ['dashboard/subscribe-islamiyyah.php']]]
     : [];
 
+// Class pages (Settings > Classroom), when the school lets parents read them.
+require_once __DIR__ . '/../../includes/classroom.php';
+$classPages = [];
+if (($GLOBALS['pdo'] ?? null) instanceof PDO && !empty($GLOBALS['user_id'])) {
+    try {
+        $classPages = cr_menu($GLOBALS['pdo'], 'dashboard/class-pages.php', cr_parent_classes($GLOBALS['pdo'], (int) $GLOBALS['user_id']));
+    } catch (Throwable $e) {
+        error_log('parent class pages: ' . $e->getMessage());
+    }
+    foreach ($classPages as &$x) {
+        $x['label'] = 'Class pages';
+    }
+    unset($x);
+}
+
 return [
     'home' => 'dashboard/index.php',
 
@@ -40,6 +55,7 @@ return [
             ['label' => 'Results', 'href' => 'dashboard/past-results.php', 'icon' => 'award', 'match' => ['dashboard/results.php', 'dashboard/perfomance.php']],
             ['label' => 'Homework', 'href' => 'dashboard/assignments.php', 'icon' => 'clipboard'],
             ['label' => 'Learning Materials', 'href' => 'dashboard/materials.php', 'icon' => 'folder'],
+            ...$classPages,
             ...oc_menu($GLOBALS['pdo'] ?? null, 'dashboard/online-classes.php'),
             ['label' => 'Timetable', 'href' => 'dashboard/timetable.php', 'icon' => 'clock'],
             ['label' => 'Attendance', 'href' => 'dashboard/attendance.php', 'icon' => 'check-square'],

@@ -11,14 +11,18 @@ $practice = $on('practice') && $level >= 7;
 require_once __DIR__ . '/../../includes/entrance-practice.php';
 $entrance = ($GLOBALS['pdo'] ?? null) instanceof PDO && ce_open($GLOBALS['pdo'], $GLOBALS['student'] ?? []);
 
+require_once __DIR__ . '/../../includes/classroom.php';
+// Classroom style: the subjects as pages. On the bottom bar they take the place of Tests, which are inside them (and stay in the menu).
+$classes = cr_menu($GLOBALS['pdo'] ?? null, 'dashboard/classes.php', isset($GLOBALS['student']) ? oc_student_classes($GLOBALS['student']) : [], ['match' => ['dashboard/class.php'], 'badge' => 'classes']);
+
 return [
     'home' => 'dashboard/index.php',
 
     'tabs' => [
         ['label' => 'Home', 'icon' => 'home', 'href' => 'dashboard/index.php'],
         ['label' => 'Homework', 'icon' => 'clipboard', 'href' => 'dashboard/homework.php', 'badge' => 'homework'],
-        $on('tests') ? ['label' => 'Tests', 'icon' => 'edit-3', 'href' => 'dashboard/tests.php', 'match' => ['dashboard/test.php', 'dashboard/test-result.php'], 'badge' => 'tests']
-            : ['label' => 'Materials', 'icon' => 'folder', 'href' => 'dashboard/materials.php'],
+        $classes ? ['label' => 'Classes'] + $classes[0] : ($on('tests') ? ['label' => 'Tests', 'icon' => 'edit-3', 'href' => 'dashboard/tests.php', 'match' => ['dashboard/test.php', 'dashboard/test-result.php'], 'badge' => 'tests']
+            : ['label' => 'Materials', 'icon' => 'folder', 'href' => 'dashboard/materials.php']),
         ['label' => 'Results', 'icon' => 'award', 'href' => 'dashboard/results.php', 'match' => ['dashboard/result.php', 'dashboard/progress.php']],
     ],
 
@@ -35,7 +39,7 @@ return [
         'dashboard' => ['label' => '', 'icon' => 'home', 'menu' => array_merge(
             [['label' => 'Home', 'href' => 'dashboard/index.php', 'icon' => 'home']],
             $if($on('messages'), ['label' => 'Messages', 'href' => 'dashboard/messages.php', 'icon' => 'mail', 'badge' => 'messages']),
-            [['heading' => 'Learning'],
+            [['heading' => 'Learning'], ...$classes,
              ['label' => 'Homework', 'href' => 'dashboard/homework.php', 'icon' => 'clipboard', 'badge' => 'homework'],
              ['label' => 'Learning materials', 'href' => 'dashboard/materials.php', 'icon' => 'folder', 'match' => ['dashboard/material.php']]],
             $if($on('tests'), ['label' => 'Tests', 'href' => 'dashboard/tests.php', 'icon' => 'edit-3', 'match' => ['dashboard/test.php', 'dashboard/test-result.php'], 'badge' => 'tests']),

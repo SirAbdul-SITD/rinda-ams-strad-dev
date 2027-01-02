@@ -73,11 +73,24 @@ if (!function_exists('student_news')) {
         return $kept[$id] = $out;
     }
 
+    /** Announcements in the class pages that the student has not seen (classroom style). */
+    function student_new_posts(PDO $pdo, int $id): int
+    {
+        try {
+            require_once __DIR__ . '/classroom.php';
+            $me = cr_ready($pdo) ? ($GLOBALS['student'] ?? sp_student($pdo, $id)) : null;
+            return $me ? cr_unseen_posts($pdo, $me) : 0;
+        } catch (Throwable $e) {
+            error_log('student_new_posts: ' . $e->getMessage());
+            return 0;
+        }
+    }
+
     /** Numbers for the menu badges. */
     function student_counts(PDO $pdo, int $id): array
     {
         $n = student_news($pdo, $id);
-        return ['online' => count($n['online']), 'homework' => count($n['homework']), 'tests' => count($n['tests']), 'messages' => count($n['messages'])];
+        return ['classes' => count($n['tests']) + student_new_posts($pdo, $id), 'online' => count($n['online']), 'homework' => count($n['homework']), 'tests' => count($n['tests']), 'messages' => count($n['messages'])];
     }
 
     function student_bell_dot(PDO $pdo, int $id): string

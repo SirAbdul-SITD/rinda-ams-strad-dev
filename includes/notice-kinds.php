@@ -25,6 +25,8 @@ return [
     'vote_open' => $k('Students', 'An election is open', 'check-circle', $waiting),
     'vote_results' => $k('Students', 'Election results, or being named as a candidate', 'check-circle'),
     'student_message' => $k('Students', 'Message from a teacher', 'mail', $waiting),
+    'class_post' => $k('Students', 'New announcement in a class page', 'message-square'),
+    'class_reply' => $k('Students', 'A teacher commented where the student did', 'message-circle'),
 
     // ---------- Students and parents
     'online_class' => $k('Students, parents and teachers', 'Online class set, changed or cancelled', 'video'),
@@ -44,6 +46,7 @@ return [
     'service' => $k('Parents', 'Meals, shuttle and other services: signed up, removed, paid', 'coffee', $waiting),
     'order' => $k('Parents', 'Shop order: news and receipt', 'shopping-bag', $waiting),
     'library_late' => $k('Parents', 'Library: a child has a late book', 'book'),
+    'class_post_parent' => $k('Parents', 'New announcement in a class page of a child', 'message-square', true, false),
     'child_club' => $k('Parents', 'Child joined or left a club, or its meeting changed', 'users', true, false),
     'child_class' => $k('Parents', 'Child moved to another class', 'fast-forward', true, false),
     'child_linked' => $k('Parents', 'Child linked to or removed from the account', 'user-plus'),
@@ -56,6 +59,7 @@ return [
     // ---------- Teachers and staff
     'staff_message' => $k('Teachers and staff', 'Message from the school', 'mail', $inbox),
     'message_from_student' => $k('Teachers and staff', 'Message from a student', 'message-circle'),
+    'class_comment' => $k('Teachers and staff', 'A student comments under an announcement', 'message-circle', true, false),
     'homework_in' => $k('Teachers and staff', 'Homework handed in', 'clipboard'),
     'test_done' => $k('Teachers and staff', 'Online test handed in with answers to mark', 'edit-3', true, false),
     'club_ask' => $k('Teachers and staff', 'A student asks to join a club, or leaves it', 'users'),

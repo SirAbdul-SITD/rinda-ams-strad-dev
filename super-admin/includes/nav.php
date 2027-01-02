@@ -8,6 +8,7 @@
  * belong to an item, so the right item is highlighted on them.
  */
 require_once __DIR__ . '/../../includes/online-classes.php';
+require_once __DIR__ . '/../../includes/classroom.php';
 require_once __DIR__ . '/../../includes/lesson-library-on.php';
 require_once __DIR__ . '/../../includes/setup-guide.php';
 $setupGuide = ($GLOBALS['pdo'] ?? null) instanceof PDO && setup_guide_on($GLOBALS['pdo']); // only at a new school
@@ -156,6 +157,7 @@ return [
             ['label' => 'Curriculum', 'href' => 'lms/curriculum.php', 'icon' => 'layers',
              'match' => ['lms/nigerian-curriculum.php', 'lms/view-plan.php', 'lms/view-content.php']],
             ...oc_menu($GLOBALS['pdo'] ?? null, 'lms/online-classes.php'),
+            ...(cr_ready($GLOBALS['pdo'] ?? null) ? [['label' => 'Class pages', 'href' => 'lms/class-pages.php', 'icon' => 'grid']] : []),
             ['heading' => 'Materials'],
             ['label' => 'All materials', 'href' => 'lms/materials.php', 'icon' => 'folder',
              'match' => ['lms/audio.php', 'lms/videos.php', 'lms/documents.php', 'lms/file-manager.php']],
@@ -233,6 +235,7 @@ return [
             ['label' => 'Look & colours', 'href' => 'settings/appearance.php', 'icon' => 'droplet'],
             ['label' => 'Student portal', 'href' => 'settings/student-portal.php', 'icon' => 'smartphone'],
             ['label' => 'Online classes', 'href' => 'settings/online-classes.php', 'icon' => 'video'],
+            ['label' => 'Classroom', 'href' => 'settings/classroom.php', 'icon' => 'grid'],
             ['label' => 'Store', 'href' => 'settings/store.php', 'icon' => 'shopping-bag'],
             ['label' => 'Notifications', 'href' => 'settings/notifications.php', 'icon' => 'bell'],
             ['label' => 'Promotions', 'href' => 'settings/promotions.php', 'icon' => 'trending-up'],

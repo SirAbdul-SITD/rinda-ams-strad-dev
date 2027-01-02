@@ -88,6 +88,7 @@
 
 
 
+            <?php require_once __DIR__ . '/../../includes/classroom-ui.php'; echo cr_ui_staff_cards($pdo, (int) $user_id); ?>
             <div class="row my-4">
 
               <!-- Small table -->

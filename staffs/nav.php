@@ -11,7 +11,7 @@ return [
     'tabs' => [
         ['label' => 'Today', 'icon' => 'home', 'href' => 'academics/index.php'],
         ['label' => 'Classes', 'icon' => 'users', 'href' => 'academics/classes.php',
-         'match' => ['academics/students.php', 'academics/student.php', 'academics/subjects.php', 'academics/mark_attendance.php', 'academics/view_attendance.php', 'academics/attendance-register.php', 'academics/timetable.php']],
+         'match' => ['academics/class-pages.php', 'academics/students.php', 'academics/student.php', 'academics/subjects.php', 'academics/mark_attendance.php', 'academics/view_attendance.php', 'academics/attendance-register.php', 'academics/timetable.php']],
         ['label' => 'Marks', 'icon' => 'check-circle', 'href' => 'assessments/index.php', 'match' => ['assessments/']],
         ['label' => 'Messages', 'icon' => 'mail', 'href' => 'academics/messages.php', 'badge' => 'all_messages', 'match' => ['academics/message-class.php']],
     ],
@@ -32,7 +32,7 @@ return [
             ['label' => 'My Students', 'href' => 'academics/students.php', 'icon' => 'users',
              'match' => ['academics/student.php', 'academics/manage_parents.php', 'academics/message-parent.php']],
             ['label' => 'My Subjects', 'href' => 'academics/subjects.php', 'icon' => 'server'],
-            ['label' => 'My Classes', 'href' => 'academics/classes.php', 'icon' => 'home'],
+            ['label' => 'My Classes', 'href' => 'academics/classes.php', 'icon' => 'home', 'match' => ['academics/class-pages.php']],
             ['label' => 'My Timetable', 'href' => 'academics/timetable.php', 'icon' => 'clock'],
             ['label' => 'Mark Student Attendance', 'href' => 'academics/mark_attendance.php', 'icon' => 'calendar', 'match' => ['academics/view_attendance.php']],
             ['label' => 'Attendance register', 'href' => 'academics/attendance-register.php', 'icon' => 'file-text'],

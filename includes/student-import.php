@@ -30,7 +30,7 @@ const SIMPORT_WORDS = [
     'parent_fee_notices' => 'fee notices', 'assignment_scores' => 'homework', 'assignment_submissions' => 'homework', 'cbt_attempts' => 'online tests',
     'practice_rounds' => 'exam practice', 'student_badges' => 'badges', 'student_messages' => 'messages with teachers', 'club_members' => 'a club',
     'election_candidates' => 'an election', 'election_voters' => 'an election', 'library_loans' => 'library books', 'student_promotion_log' => 'a promotion',
-    'online_class_joins' => 'online classes', 'application_extra' => 'an application', 'parent_child_requests' => 'a request to link a child',
+    'online_class_joins' => 'online classes', 'class_comments' => 'comments in class pages', 'class_visits' => 'class pages', 'class_questions' => 'questions to teachers', 'application_extra' => 'an application', 'parent_child_requests' => 'a request to link a child',
     'service_parent_signups' => 'school services', 'breakfast_members' => 'school services', 'lunch_members' => 'school services', 'hostel_members' => 'the hostel',
     'iep_members' => 'school services', 'islamiyyah_members' => 'Islamiyyah', 'shadow_members' => 'school services', 'shuttle_members' => 'the school bus',
     'student_courses' => 'a course', 'parent_messages' => 'messages from the school', 'message_inbound' => 'messages to the school',

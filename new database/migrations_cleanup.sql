@@ -2027,3 +2027,57 @@ SET @rinda_sql := IF(@rinda_has_column = 0, 'ALTER TABLE lesson_note_origins ADD
 PREPARE rinda_stmt FROM @rinda_sql;
 EXECUTE rinda_stmt;
 DEALLOCATE PREPARE rinda_stmt;
+
+-- Class pages (Settings > Classroom): announcements, comments, last look, questions (the same tables as in includes/classroom.php).
+
+CREATE TABLE IF NOT EXISTS class_posts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  subject_id INT NOT NULL,
+  class_id INT NOT NULL,
+  staff_id INT NOT NULL,
+  author VARCHAR(150) NOT NULL DEFAULT '',
+  body TEXT NOT NULL,
+  file_path VARCHAR(255) NULL,
+  file_name VARCHAR(255) NULL,
+  comments_off TINYINT(1) NOT NULL DEFAULT 0,
+  session VARCHAR(20) NULL,
+  term INT NULL,
+  created_at DATETIME NOT NULL,
+  edited_at DATETIME NULL,
+  deleted_at DATETIME NULL,
+  deleted_by VARCHAR(150) NULL,
+  KEY idx_subject (subject_id, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS class_comments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  post_id INT NOT NULL,
+  student_id INT NULL,
+  staff_id INT NULL,
+  author VARCHAR(150) NOT NULL DEFAULT '',
+  body TEXT NOT NULL,
+  created_at DATETIME NOT NULL,
+  deleted_at DATETIME NULL,
+  deleted_by VARCHAR(150) NULL,
+  KEY idx_post (post_id, id),
+  KEY idx_student (student_id, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS class_visits (
+  student_id INT NOT NULL,
+  subject_id INT NOT NULL,
+  seen_at DATETIME NOT NULL,
+  PRIMARY KEY (student_id, subject_id),
+  KEY idx_subject (subject_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS class_questions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  subject_id INT NOT NULL,
+  item VARCHAR(20) NOT NULL DEFAULT '',
+  student_id INT NOT NULL,
+  staff_id INT NOT NULL,
+  asked_at DATETIME NOT NULL,
+  KEY idx_subject (subject_id, item),
+  KEY idx_student (student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

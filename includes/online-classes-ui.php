@@ -246,7 +246,7 @@ function oc_ui_form(PDO $pdo, array $viewer, ?array $r): string
     $back = $self . ($r ? '?id=' . $id : '');
     [$kept, $clash] = oc_ui_kept($id);
     $live = $r && oc_state($r) === 'live';
-    $v = $kept + ['title' => $r['title'] ?? '', 'subject_id' => $r['subject_id'] ?? '', 'teacher_id' => $r['teacher_id'] ?? '', 'date' => $r ? date('Y-m-d', (int) $r['starts_at']) : '', 'time' => $r ? date('H:i', (int) $r['starts_at']) : '', 'minutes' => $r['minutes'] ?? 40, 'meet_link' => '', 'repeat' => '', 'until' => '', 'scope' => 'one'];
+    $v = $kept + ['title' => $r['title'] ?? '', 'subject_id' => $r['subject_id'] ?? (is_string($_GET['subject_id'] ?? null) ? (int) $_GET['subject_id'] : ''), 'teacher_id' => $r['teacher_id'] ?? '', 'date' => $r ? date('Y-m-d', (int) $r['starts_at']) : '', 'time' => $r ? date('H:i', (int) $r['starts_at']) : '', 'minutes' => $r['minutes'] ?? 40, 'meet_link' => '', 'repeat' => '', 'until' => '', 'scope' => 'one'];
     $out = '<div class="phead"><div><h1 class="page-title">' . ($r ? 'Change this class' : 'New online class') . '</h1><p>' . ($r ? sp_h($r['class'] . ' · ' . ucfirst(oc_when($r['starts_at']))) : 'Make the meeting in Google Meet or Zoom first, then paste its link here.') . '</p></div><div class="phead-actions"><a class="btn btn-secondary" href="' . sp_h($back) . '">' . ($r ? 'Back' : 'Cancel') . '</a></div></div>';
     $subjects = oc_subjects($pdo, $office ? null : $viewer['id']);
     if ($r) {

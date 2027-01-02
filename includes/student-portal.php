@@ -38,14 +38,14 @@ if (!function_exists('sp_ready')) {
         return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
     }
 
-    /** All sp_ settings (and oc_, of online classes), read once for each page. */
+    /** All sp_ settings (and oc_ of online classes, cr_ of class pages), read once for each page. */
     function sp_settings(PDO $pdo, bool $again = false): array
     {
         static $s = null;
         if ($s === null || $again) {
             $s = [];
             try {
-                foreach ($pdo->query("SELECT name, value FROM app_settings WHERE name LIKE 'sp\\_%' OR name LIKE 'oc\\_%'") as $r) {
+                foreach ($pdo->query("SELECT name, value FROM app_settings WHERE name LIKE 'sp\\_%' OR name LIKE 'oc\\_%' OR name LIKE 'cr\\_%'") as $r) {
                     $s[$r['name']] = (string) $r['value'];
                 }
             } catch (Throwable $e) {

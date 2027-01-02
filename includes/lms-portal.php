@@ -376,12 +376,20 @@ if (!function_exists('lms_portal_post')) {
         $d = $_SESSION['lms_draft'] ?? [];
         unset($_SESSION['lms_draft']);
         $kind = in_array($d['kind'] ?? '', ['file', 'link', 'note'], true) ? $d['kind'] : 'file';
+        $guard = $d ? 'unsaved' : '';
+        if (!$d) { // opened from a class page: the class and subject are filled in
+            $from = static fn(string $k): string => is_string($_GET[$k] ?? null) ? mb_substr(trim($_GET[$k]), 0, 100) : '';
+            $d = array_filter(['class' => in_array($from('class'), lms_portal_classes($pdo), true) ? $from('class') : '', 'subject' => in_array($from('subject'), lms_portal_subjects($pdo), true) ? $from('subject') : '']);
+            if ($d && $from('students') === '1') {
+                $_SESSION['lms_draft_students'] = true;
+            }
+        }
         ob_start(); ?>
 <div class="container-fluid">
   <div class="row justify-content-center"><div class="col-12 col-lg-9">
     <div class="d-flex align-items-center my-3"><h2 class="page-title mb-0 mr-auto">Add material</h2><a class="btn btn-outline-secondary" href="<?= $h(lms_portal_url($viewer, 'list')) ?>">Back to materials</a></div>
     <?= lms_portal_flash() ?>
-    <form method="post" enctype="multipart/form-data" class="card shadow-sm" id="lmsAddForm" data-guard="<?= $d ? 'unsaved' : '' ?>" action="<?= $h(lms_portal_url($viewer, 'add')) ?>">
+    <form method="post" enctype="multipart/form-data" class="card shadow-sm" id="lmsAddForm" data-guard="<?= $guard ?>" action="<?= $h(lms_portal_url($viewer, 'add')) ?>">
       <input type="hidden" name="csrf_token" value="<?= $h(lms_portal_csrf()) ?>"><input type="hidden" name="lms_action" value="upload">
       <div class="card-body">
         <div class="form-group">
